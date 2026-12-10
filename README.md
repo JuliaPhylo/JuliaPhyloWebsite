@@ -2,16 +2,19 @@
 
 This directory contains the Quarto source for the JuliaPhylo website. 
 
-## notes for developers
+## Notes for website maintainers
 
 The website is created using quarto + gihub pages. See the quarto documentation
 on this
 [here](https://quarto.org/docs/publishing/github-pages.html#publish-command).
 
 To render the website locally, first install [quarto](https://quarto.org).
-There are 3 steps to publish a new version of the website:
-update the `task-view.qmd`, commit/push it,
-then publish the website. Here is how.
+There are three steps to publish a new version of the website:
+
+1. Create or update `task-view.qmd` by generating it.
+2. Commit and push the document.
+3. Publish the website. 
+
 
 1. Edit the package records in `packagedata/`, then regenerate `task-view.qmd`
    with the Julia project in `_annex/packageviews/`. Its field vocabulary,
