@@ -81,7 +81,7 @@ Duplicate identifiers or titles, compared without case, and duplicate real UUIDs
 The `notregistered` sentinel may appear in multiple records.
 
 Records are sorted by lowercase title, then original title, then identifier.
-This order applies within task sections, the review list, and the alphabetical index.
+This order applies within task sections and the alphabetical index.
 Task assignments follow the vocabulary hierarchy:
 
 ```yaml
@@ -104,10 +104,8 @@ Quoted and unquoted YAML dates are kept as strings and checked as calendar dates
 without deriving activity thresholds.
 Malformed required fields, duplicate YAML mapping keys, and multiple YAML documents fail.
 
-The review list distinguishes missing package descriptions, missing task descriptions,
-no task assignments, and records not yet human-curated.
-Uncurated records can have valid assignments and still appear under those tasks.
 Every valid inventory record appears in the default alphabetical index.
+Records appear under their assigned tasks regardless of human-curation status.
 
 `date-updated` describes the recorded codebase update, `date-curated` describes
 human review of the YAML record, and `date-generated` describes this document.

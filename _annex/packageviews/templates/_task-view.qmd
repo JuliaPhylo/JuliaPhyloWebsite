@@ -27,17 +27,6 @@ No packages currently listed.
 {{% end %}}
 
 {{% end %}}
-## Needs manual review {#manual-review}
-
-The following records have missing descriptions or task assignments, or have not yet been marked as human-curated. Their recorded task assignments are still shown above, and every record remains in the alphabetical index.
-
-{{% if isempty(review) %}}
-No records currently need review.
-{{% end %}}
-{{% for entry in review %}}
-- {{{ entry.link }}} — {{{ entry.review_summary }}}
-{{% end %}}
-
 ## References
 
 ### Julia packages {#package-index}
@@ -52,6 +41,6 @@ No records currently need review.
 - [JuliaBioinformaticsJLLs catalogue](https://github.com/diegozea/JuliaBioinformaticsJLLs)
 - [JuliaPhylo organization](https://github.com/JuliaPhylo)
 - [JuliaPhylo analysis pipelines](https://juliaphylo.github.io/PhyloUtilities/)
-- [Phylogenetic network comparative methods tutorial](https://juliaphylo.github.io/networkPCM-tutorial/)
+- [Comparative methods on networks tutorial](https://juliaphylo.github.io/networkPCM-tutorial/)
 
 [Back to the package overview](index.qmd#packages).
