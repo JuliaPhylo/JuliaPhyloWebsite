@@ -3,7 +3,7 @@ title: "Julia phylogenetics task view"
 description: "Julia packages for phylogenetics, organized by analysis task."
 toc: true
 toc-depth: 3
-date-generated: "2026-12-09T21:58:09"
+date-generated: "2026-12-09T23:47:30"
 package-listing:
   number-of-packages: 127
   number-of-packages-in-inventory: 127
