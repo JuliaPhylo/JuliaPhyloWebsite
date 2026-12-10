@@ -110,6 +110,8 @@ poetry.lock
 # For full static replicable snapshot running,
 # this needs to be committed
 Manifest.toml
+!/_annex/packageviews/Manifest.toml
+!/_annex/packageviews/test/Manifest.toml
 
 # Julia compiled packages (cache)
 .julia/compiled/

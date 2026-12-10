@@ -13,23 +13,38 @@ There are 3 steps to publish a new version of the website:
 update the `task-view.qmd`, commit/push it,
 then publish the website. Here is how.
 
-1. Update the task view page: this requires updating `task-view.qmd`
-  with any updates made previously on some package data in any of the
-  `packagedata/*.yaml` files.
-  To perform this step, run `fixit` script, which takes as input
-   - the skeleton `_task-view-template.qmd`,
-     which does not contain any package data
-   - the content of `packagedata/*.yaml`.
+1. Edit the package records in `packagedata/`, then regenerate `task-view.qmd`
+   with the Julia project in `_annex/packageviews/`. Its field vocabulary,
+   body template, and front matter template are editable inputs.
+   Edit those inputs instead of the generated page.
 
-   The script's output is to overwrite `task-view.qmd` with
-   updated package information, listed under their appropriate tasks & subtasks.
+   Install Julia 1.13.4 and instantiate the committed environment once:
 
-   Run the script like this (from the root directory of this repo):
    ```sh
-   fixit
+   julia --project=_annex/packageviews/ -e 'using Pkg; Pkg.instantiate()'
    ```
 
-2. Render the site localy to check that it's how you want it to be.
+   Generate the page from the repository root:
+
+   ```sh
+   julia --project=_annex/packageviews/ _annex/packageviews/src/generate_taskview.jl
+   ```
+
+   Generation uses local files and makes no network requests.
+   The default log level is Info (`-vv`); use `-vvv` for Debug.
+   Check whether the page matches its inputs without overwriting it:
+
+   ```sh
+   julia --project=_annex/packageviews/ _annex/packageviews/src/generate_taskview.jl --check
+   ```
+
+   The check ignores only the `date-generated` front matter line.
+   For identical bytes across runs, supply the same explicit local timestamp
+   with `--date-generated YYYY-MM-DDTHH:mm:ss`.
+   See [the template and vocabulary reference](_annex/packageviews/docs/taskview-template-schemes.md)
+   for path overrides, template syntax, field definitions, and publication counts.
+
+2. Render the site locally to check that it's how you want it to be.
    For this, run
 
    ```sh
@@ -38,7 +53,7 @@ then publish the website. Here is how.
 
    This will create (or update) a `_site/` folder
    (which should *not* be committed on the main branch).
-   Check it out by opening `_site/index.html` in a browser.
+   Check it out by opening `_site/index.html` and `_site/task-view.html` in a browser.
 
    Commit the `task-view.qmd` created in step 1 once you are happy
    (on the main branch).
@@ -48,3 +63,19 @@ then publish the website. Here is how.
    ```sh
    quarto publish gh-pages
    ```
+
+## Verify generator changes
+
+Instantiate the test environment once, then run the suite:
+
+```sh
+julia --project=_annex/packageviews/test/ -e 'using Pkg; Pkg.instantiate()'
+julia --project=_annex/packageviews/test/ _annex/packageviews/test/runtests.jl
+```
+
+Check Julia formatting with the pinned Runic version:
+
+```sh
+julia --project=_annex/packageviews/test/ -m Runic --check \
+  _annex/packageviews/src/ _annex/packageviews/test/
+```
