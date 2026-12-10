@@ -45,8 +45,6 @@ end
         @test document == generate_fixture(directory)
         later = generate_fixture(directory; timestamp = DateTime(2030, 1, 1))
         @test later != document
-        @test PackageViews.without_generation_date(later) == PackageViews.without_generation_date(document)
-        @test PackageViews.without_generation_date(document * "\n") != PackageViews.without_generation_date(document)
         custom = joinpath(directory, "custom.qmd")
         write(custom, "{{{ packages[1].link }}}\n{{{ packages[1].link }}}\n")
         filtered = frontmatter(generate_fixture(directory; body = custom))["package-listing"]

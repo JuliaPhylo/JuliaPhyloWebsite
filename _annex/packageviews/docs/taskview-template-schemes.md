@@ -21,7 +21,6 @@ julia --project=_annex/packageviews/ _annex/packageviews/src/generate_taskview.j
 | `--date-generated` | Current local time, to the second |
 | `-v`, `-vv`, `-vvv` | `-vv`, Info logging |
 | `--quiet` | Disabled; enables error-only logging |
-| `--check` | Disabled; compares without writing |
 | `--help` | Prints command help |
 
 Default paths resolve relative to the repository containing the script.
@@ -243,7 +242,7 @@ All `by-*` breakdowns describe the full inventory, independent of template filte
 Assigned means at least one leaf task assignment, even with a missing description.
 Description presence means a nonempty general `message`.
 
-## Reproducibility and checks
+## Reproducibility and tests
 
 The committed `Project.toml` and `Manifest.toml` lock generation dependencies;
 the manifest records Julia 1.13.4. Use that version for byte-for-byte reproduction.
@@ -256,11 +255,6 @@ For identical bytes, supply the same `--date-generated YYYY-MM-DDTHH:mm:ss` valu
 and keep data, vocabulary, templates, Julia, and the manifest unchanged.
 Record that timestamp input alongside the revision when preserving a reproducible build.
 No timezone offset is attached because the field intentionally records local wall time.
-
-`--check` returns zero when the output matches, ignoring only the top-level
-`date-generated` line; otherwise it returns one without writing.
-A timestamp displayed in a custom body template remains part of that comparison:
-use a fixed timestamp in that case.
 
 Tests cover input normalization and failures, ordering and anchors, exact delimiters,
 publication filtering and deduplication, metadata merging, determinism, safe writes,

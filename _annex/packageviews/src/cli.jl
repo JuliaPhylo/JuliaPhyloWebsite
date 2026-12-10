@@ -29,9 +29,6 @@ function parse_options(arguments::AbstractVector{String})::GenerationOptions
         default = joinpath(project_home, "templates", "_task-view.frontmatter.yaml")
         "--date-generated"
         help = "Fixed local timestamp YYYY-MM-DDTHH:mm:ss; default: current local time"
-        "--check"
-        help = "Compare with existing output, ignoring only date-generated; do not write"
-        action = :store_true
         "--verbose", "-v"
         help = "Repeat for more logging: -v Warn, -vv Info (default), -vvv Debug"
         action = :count_invocations
@@ -48,7 +45,7 @@ function parse_options(arguments::AbstractVector{String})::GenerationOptions
     return GenerationOptions(
         abspath(parsed["output"]), abspath(parsed["data-source"]), abspath(parsed["fields-config"]),
         abspath(parsed["body-template"]), abspath(parsed["frontmatter-template"]),
-        timestamp, parsed["check"], log_level,
+        timestamp, log_level,
     )
 end
 
@@ -86,16 +83,6 @@ function run_generation(options::GenerationOptions)::Int
     @info "Loaded package inventory" packages = length(records)
     @debug "Generation inputs" options.data_source options.fields_config options.body_template options.frontmatter_template
     document = generate_document(records, fields, options.body_template, options.frontmatter_template, options.date_generated)
-    if options.check
-        matches = isfile(options.output) &&
-            without_generation_date(read(options.output, String)) == without_generation_date(document)
-        if matches
-            @info "Task view is current" output = options.output
-            return 0
-        end
-        @error "Task view differs from its inputs; regenerate it" output = options.output
-        return 1
-    end
     write_atomic(options.output, document)
     @info "Generated task view" output = options.output
     return 0

@@ -19,8 +19,6 @@ end
         arguments = ["--data-source", directory, "--output", output, "--date-generated", "2026-12-09T12:34:56", "--quiet"]
         @test PackageViews.main(arguments) == 0
         original = read(output, String)
-        @test PackageViews.main([arguments; "--check"]) == 0
-        @test read(output, String) == original
         bad = joinpath(directory, "broken.qmd")
         write(bad, "{{{ missing_variable }}}")
         with_logger(NullLogger()) do
@@ -29,11 +27,6 @@ end
             @test PackageViews.main([arguments; "--output"; joinpath(directory, "Alpha.yaml")]) == 1
             @test PackageViews.main([arguments; "--output"; bad; "--body-template"; bad]) == 1
         end
-        write(output, original * "Changed.\n")
-        redirect_stderr(devnull) do
-            @test PackageViews.main([arguments; "--check"]) == 1
-        end
-        @test read(output, String) == original * "Changed.\n"
         # Test the actual entry point from another working directory.
         code, stdout, stderr = run_cli(
             [
@@ -46,8 +39,6 @@ end
         @test isempty(stdout)
         @test occursin("Debug", stderr)
         @test read(joinpath(directory, "cli.qmd"), String) == original
-        code, _, _ = run_cli(["--output", "cli.qmd", "--data-source", directory, "--check", "--quiet"], directory)
-        @test code == 0
         code, stdout, _ = run_cli(["--help"], directory)
         @test code == 0
         @test occursin("--frontmatter-template", stdout)

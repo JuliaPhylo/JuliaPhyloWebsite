@@ -35,13 +35,6 @@ There are three steps to publish a new version of the website:
 
    Generation uses local files and makes no network requests.
    The default log level is Info (`-vv`); use `-vvv` for Debug.
-   Check whether the page matches its inputs without overwriting it:
-
-   ```sh
-   julia --project=_annex/packageviews/ _annex/packageviews/src/generate_taskview.jl --check
-   ```
-
-   The check ignores only the `date-generated` front matter line.
    For identical bytes across runs, supply the same explicit local timestamp
    with `--date-generated YYYY-MM-DDTHH:mm:ss`.
    See [the template and vocabulary reference](_annex/packageviews/docs/taskview-template-schemes.md)

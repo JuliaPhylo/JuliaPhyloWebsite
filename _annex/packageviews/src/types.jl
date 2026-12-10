@@ -66,6 +66,5 @@ struct GenerationOptions
     body_template::String
     frontmatter_template::String
     date_generated::DateTime
-    check::Bool
     log_level::LogLevel
 end

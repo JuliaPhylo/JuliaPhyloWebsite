@@ -72,14 +72,3 @@ function generate_document(
     frontmatter["package-listing"] = listing
     return normalize_document("---\n" * YAML.write(frontmatter) * "---\n\n" * lstrip(body, '\n'))
 end
-
-"Remove only the generated timestamp line for --check; every other byte still matters."
-function without_generation_date(document::AbstractString)::String
-    parts = split(document, "\n---\n"; limit = 2)
-    length(parts) == 2 && startswith(parts[1], "---\n") ||
-        throw(ArgumentError("Existing output has no YAML front matter"))
-    metadata = parse_yaml_mapping(parts[1][5:end], "existing output front matter")
-    haskey(metadata, "date-generated") || throw(ArgumentError("Existing output has no date-generated"))
-    header = replace(parts[1], r"(?m)^date-generated: [^\n]*(?:\n|$)" => "")
-    return header * "\n---\n" * parts[2]
-end
