@@ -16,9 +16,14 @@ There are three steps to publish a new version of the website:
 3. Publish the website. 
 
 
-1. Edit the package records in `packagedata/`, then regenerate `task-view.qmd`
+1. Edit the package records in [packagedata/](./packagedata/),
+   then regenerate `task-view.qmd`
    with the Julia project in `_annex/packageviews/`. Its field vocabulary,
    body template, and front matter template are editable inputs.
+   Package data fields are documented in
+   [packagedata-notes.md](./_annex/packageviews/docs/packagedata-notes.md)
+   and formalized in
+   [taskview.fields.yaml](./_annex/packageviews/config/taskview.fields.yaml).
    Edit those inputs instead of the generated page.
 
    Install Julia 1.13.4 and instantiate the committed environment once:

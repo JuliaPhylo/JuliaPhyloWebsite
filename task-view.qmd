@@ -3,7 +3,7 @@ title: "Julia phylogenetics task view"
 description: "Julia packages for phylogenetics, organized by analysis task."
 toc: true
 toc-depth: 3
-date-generated: "2026-12-09T23:47:30"
+date-generated: "2026-12-11T14:26:23"
 package-listing:
   number-of-packages: 127
   number-of-packages-in-inventory: 127
@@ -20,13 +20,21 @@ package-listing:
     missing: 9
 ---
 
-This index covers Julia packages and binary wrappers related to phylogenetics, organized by the task assignments recorded in the package inventory. The [CRAN Phylogenetics Task View](https://cran.r-project.org/web/views/Phylogenetics.html) provided the starting point for the task vocabulary.
+This index covers Julia packages and binary wrappers related to phylogenetics,
+organized by the task assignments recorded in the package inventory.
+The [CRAN Phylogenetics Task View](https://cran.r-project.org/web/views/Phylogenetics.html)
+provided the starting point for the task vocabulary.
 
 ## Overview
 
-The inventory contains 127 packages and binary wrappers. A package can appear under several tasks and is counted once in the alphabetical index.
+The inventory contains 127 packages and binary wrappers.
+A package can appear under several tasks and is counted once in the alphabetical index.
 
-Descriptions and dates below report the supplied inventory data. A recorded code update is an observation about the software repository, not a live activity check or the date this page was generated. The [JuliaPhylo]{.package-kind} label identifies repositories whose recorded URL belongs to the [JuliaPhylo organization](https://github.com/JuliaPhylo). The [binary wrapper]{.package-kind} label identifies JLL packages.
+The [JuliaPhylo]{.package-kind} label identifies packages that belong
+to the [JuliaPhylo organization](https://github.com/JuliaPhylo).
+The [binary wrapper]{.package-kind} label identifies JLL packages
+(which allow Julia users to seamlessly utilize external libraries, such as RAxML,
+without needing to install and compile them from source).
 
 ## Scope
 
@@ -374,7 +382,11 @@ No packages currently listed.
 - [SeqGen\_jll.jl](<https://github.com/JuliaBinaryWrappers/SeqGen_jll.jl>) [binary wrapper]{.package-kind} — installs the Seq-Gen sequence-simulation executable.
 - [Taxonomy.jl](<https://github.com/banhbio/Taxonomy.jl>) — handles the NCBI Taxonomy database with taxon traversal, name lookup, lineage, rank, and lowest-common-ancestor queries.
 
-## References
+## Alphabetical index
+
+Descriptions and dates below report the supplied inventory data.
+A recorded code update is an observation about the software repository,
+not a live activity check or the date this page was generated.
 
 ### Julia packages {#package-index}
 

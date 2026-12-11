@@ -1,11 +1,19 @@
 {{# The generator supplies ordered sections and Markdown-safe package entries. #}}
-This index covers Julia packages and binary wrappers related to phylogenetics, organized by the task assignments recorded in the package inventory. The [CRAN Phylogenetics Task View](https://cran.r-project.org/web/views/Phylogenetics.html) provided the starting point for the task vocabulary.
+This index covers Julia packages and binary wrappers related to phylogenetics,
+organized by the task assignments recorded in the package inventory.
+The [CRAN Phylogenetics Task View](https://cran.r-project.org/web/views/Phylogenetics.html)
+provided the starting point for the task vocabulary.
 
 ## Overview
 
-The inventory contains {{{ inventory_count }}} packages and binary wrappers. A package can appear under several tasks and is counted once in the alphabetical index.
+The inventory contains {{{ inventory_count }}} packages and binary wrappers.
+A package can appear under several tasks and is counted once in the alphabetical index.
 
-Descriptions and dates below report the supplied inventory data. A recorded code update is an observation about the software repository, not a live activity check or the date this page was generated. The [JuliaPhylo]{.package-kind} label identifies repositories whose recorded URL belongs to the [JuliaPhylo organization](https://github.com/JuliaPhylo). The [binary wrapper]{.package-kind} label identifies JLL packages.
+The [JuliaPhylo]{.package-kind} label identifies packages that belong
+to the [JuliaPhylo organization](https://github.com/JuliaPhylo).
+The [binary wrapper]{.package-kind} label identifies JLL packages
+(which allow Julia users to seamlessly use external libraries, such as RAxML,
+without needing to install and compile them from source).
 
 ## Scope
 
@@ -27,7 +35,11 @@ No packages currently listed.
 {{% end %}}
 
 {{% end %}}
-## References
+## Alphabetical index
+
+Descriptions and dates below report the supplied inventory data.
+A recorded code update is an observation about the software repository,
+not a live activity check or the date this page was generated.
 
 ### Julia packages {#package-index}
 

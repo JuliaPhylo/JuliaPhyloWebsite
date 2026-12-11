@@ -1,8 +1,12 @@
-This folder contains one file per package or binary wrapper
+The [packagedata](../../../packagedata/) folder contains one file per package or binary wrapper
 to be listed in the task view.
 The format follows that of the `cff`
 [Citation File Format](https://zenodo.org/records/5171937) and its
-[schema guide](https://github.com/citation-file-format/citation-file-format/blob/main/schema-guide.md),
+[schema guide](https://github.com/citation-file-format/citation-file-format/blob/main/schema-guide.md).
+
+The configuration of fields used by the
+[task view generator](../src/generate_taskview.jl) is formalized in
+[taskview.fields.yaml](../config/taskview.fields.yaml).
 
 We adopt the same fields and subfields are required
 by `cff`, as much as possible, but
@@ -17,6 +21,8 @@ see
 [valid-keys](https://github.com/citation-file-format/citation-file-format/blob/main/schema-guide.md#valid-keys)
 
 # fields
+
+Fields are formalized in [taskview.fields.yaml](../config/taskview.fields.yaml).
 
 Required fields also required by citation file format:
 
