@@ -1,14 +1,16 @@
 # JuliaPhylo website source
 
-This directory contains the Quarto source for the JuliaPhylo website. 
+This directory contains the Quarto source for the JuliaPhylo website.  
+This `readme` file contains notes for website maintainers.
 
-## Notes for website maintainers
+## How to render and publish the website
 
-The website is created using quarto + gihub pages. See the quarto documentation
-on this
+Some website content is updated with a julia script.
+Then, the website is created using quarto + gihub pages.
+See the quarto documentation on this
 [here](https://quarto.org/docs/publishing/github-pages.html#publish-command).
 
-To render the website locally, first install [quarto](https://quarto.org).
+To update + render the website locally, first install [quarto](https://quarto.org).
 There are three steps to publish a new version of the website:
 
 1. Create or update `task-view.qmd` by generating it.

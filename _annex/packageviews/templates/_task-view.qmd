@@ -47,7 +47,7 @@ not a live activity check or the date this page was generated.
 - {{{ entry.link }}}{{{ entry.badges }}} — {{% if isempty(entry.description) %}}No package description recorded.{{% else %}}{{{ entry.description }}}{{% end %}}{{% if !isempty(entry.activity) %}} *{{{ entry.activity }}}*{{% end +%}}
 {{% end %}}
 
-### Other resources
+## Other resources
 
 - [CRAN Phylogenetics Task View](https://cran.r-project.org/web/views/Phylogenetics.html)
 - [JuliaBioinformaticsJLLs catalogue](https://github.com/diegozea/JuliaBioinformaticsJLLs)

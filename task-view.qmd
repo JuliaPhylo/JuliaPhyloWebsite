@@ -3,7 +3,7 @@ title: "Julia phylogenetics task view"
 description: "Julia packages for phylogenetics, organized by analysis task."
 toc: true
 toc-depth: 3
-date-generated: "2026-12-11T14:26:23"
+date-generated: "2026-12-11T14:37:52"
 package-listing:
   number-of-packages: 127
   number-of-packages-in-inventory: 127
@@ -33,7 +33,7 @@ A package can appear under several tasks and is counted once in the alphabetical
 The [JuliaPhylo]{.package-kind} label identifies packages that belong
 to the [JuliaPhylo organization](https://github.com/JuliaPhylo).
 The [binary wrapper]{.package-kind} label identifies JLL packages
-(which allow Julia users to seamlessly utilize external libraries, such as RAxML,
+(which allow Julia users to seamlessly use external libraries, such as RAxML,
 without needing to install and compile them from source).
 
 ## Scope
@@ -518,7 +518,7 @@ not a live activity check or the date this page was generated.
 - [TreeTools.jl](<https://github.com/PierreBarrat/TreeTools.jl>) — Reads and writes rooted phylogenetic or genealogical trees in Newick format. *Recorded code update: 2026-10-09.*
 - [Whale.jl](<https://github.com/arzwa/Whale.jl>) — Jointly infers gene-tree topologies and their reconciliations to a species tree. *Recorded code update: 2025-04-29.*
 
-### Other resources
+## Other resources
 
 - [CRAN Phylogenetics Task View](https://cran.r-project.org/web/views/Phylogenetics.html)
 - [JuliaBioinformaticsJLLs catalogue](https://github.com/diegozea/JuliaBioinformaticsJLLs)
