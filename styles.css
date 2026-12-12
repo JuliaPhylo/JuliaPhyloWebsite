@@ -54,8 +54,10 @@ h1, h2, h3 {
 }
 
 .site-hero {
+  --hero-logo-size: 330px;
+  --hero-circle-shift: calc(var(--hero-logo-size) * 0.15);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(160px, 330px);
+  grid-template-columns: minmax(0, 1fr) minmax(160px, var(--hero-logo-size));
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
   max-width: 1160px;
@@ -63,8 +65,8 @@ h1, h2, h3 {
   padding: clamp(2.5rem, 6vw, 5.5rem);
   color: #fff;
   background:
-    radial-gradient(circle at 90% 15%, rgb(116 164 109 / 30%) 0 9rem, transparent 9.2rem),
-    radial-gradient(circle at 75% 95%, rgb(112 75 130 / 45%) 0 12rem, transparent 12.2rem),
+    radial-gradient(circle at calc(90% + var(--hero-circle-shift)) 15%, rgb(116 164 109 / 30%) 0 9rem, transparent 9.2rem),
+    radial-gradient(circle at calc(75% + var(--hero-circle-shift)) 95%, rgb(112 75 130 / 45%) 0 12rem, transparent 12.2rem),
     linear-gradient(135deg, #183d43, #285b62);
   border-radius: 22px;
   overflow: hidden;
@@ -106,7 +108,7 @@ h1, h2, h3 {
 .site-hero .hero-logo-badge {
   display: grid;
   place-items: center;
-  width: min(100%, 330px);
+  width: min(100%, var(--hero-logo-size));
   aspect-ratio: 1;
   margin: 0 auto;
   padding: 2.25rem;
@@ -114,7 +116,7 @@ h1, h2, h3 {
   border: 9px solid rgb(255 255 255 / 18%);
   border-radius: 50%;
   box-shadow: 0 24px 55px rgb(0 0 0 / 18%);
-  transform: translate(-1.25rem, -1.25rem);
+  transform: translate(calc(var(--hero-circle-shift) - 1.25rem), -1.25rem);
 }
 
 .site-hero .hero-logo {
@@ -314,15 +316,15 @@ h1, h2, h3 {
 
 @media (max-width: 800px) {
   .site-hero {
+    --hero-logo-size: 195px;
     grid-template-columns: minmax(0, 1fr);
     margin: 1rem 1rem 0;
   }
 
   .site-hero .hero-logo-badge {
-    width: min(100%, 195px);
     padding: 1.3125rem;
     border-width: 6px;
-    transform: translate(-0.5rem, -0.75rem);
+    transform: translate(calc(var(--hero-circle-shift) - 0.5rem), -0.75rem);
   }
 
   .package-grid {
