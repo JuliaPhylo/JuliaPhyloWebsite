@@ -55,7 +55,7 @@ h1, h2, h3 {
 
 .site-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(160px, 260px);
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 330px);
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
   max-width: 1160px;
@@ -106,13 +106,15 @@ h1, h2, h3 {
 .site-hero .hero-logo-badge {
   display: grid;
   place-items: center;
-  width: min(100%, 220px);
+  width: min(100%, 330px);
   aspect-ratio: 1;
   margin: 0 auto;
-  padding: 1.5rem;
-  background: rgb(255 255 255 / 80%);
+  padding: 2.25rem;
+  background: rgb(255 255 255 / 50%);
+  border: 9px solid rgb(255 255 255 / 18%);
   border-radius: 50%;
   box-shadow: 0 24px 55px rgb(0 0 0 / 18%);
+  transform: translate(-1.25rem, -1.25rem);
 }
 
 .site-hero .hero-logo {
@@ -317,8 +319,10 @@ h1, h2, h3 {
   }
 
   .site-hero .hero-logo-badge {
-    width: 130px;
-    padding: 0.875rem;
+    width: min(100%, 195px);
+    padding: 1.3125rem;
+    border-width: 6px;
+    transform: translate(-0.5rem, -0.75rem);
   }
 
   .package-grid {
