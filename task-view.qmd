@@ -1,0 +1,529 @@
+---
+title: "Julia phylogenetics task view"
+description: "Julia packages for phylogenetics, organized by analysis task."
+toc: true
+toc-depth: 3
+date-generated: "2026-12-11T14:37:52"
+package-listing:
+  number-of-packages: 127
+  number-of-packages-in-inventory: 127
+  number-of-unique-packages-published: 127
+  number-of-packages-not-published: 0
+  by-type:
+    package: 110
+    jll: 17
+  by-task-assignment:
+    assigned: 108
+    unassigned: 19
+  by-description:
+    present: 118
+    missing: 9
+---
+
+This index covers Julia packages and binary wrappers related to phylogenetics,
+organized by the task assignments recorded in the package inventory.
+The [CRAN Phylogenetics Task View](https://cran.r-project.org/web/views/Phylogenetics.html)
+provided the starting point for the task vocabulary.
+
+## Overview
+
+The inventory contains 127 packages and binary wrappers.
+A package can appear under several tasks and is counted once in the alphabetical index.
+
+The [JuliaPhylo]{.package-kind} label identifies packages that belong
+to the [JuliaPhylo organization](https://github.com/JuliaPhylo).
+The [binary wrapper]{.package-kind} label identifies JLL packages
+(which allow Julia users to seamlessly use external libraries, such as RAxML,
+without needing to install and compile them from source).
+
+## Scope
+
+The focus is on Julia software and command-line programs packaged as Julia artifacts that support modeling and analyses for phylogenetics and phylogeny-based evolutionary studies.
+
+
+## Phylogenies {#phylogenies}
+
+
+[]{#reading-trees}
+
+### Reading phylogenies {#read-phylogenies}
+
+- [AsciiTrees.jl](<https://github.com/Mikumikunisiteageru/AsciiTrees.jl>) — reads Newick phylogenetic trees and expands them as plain text.
+- [Gotree\_jll.jl](<https://github.com/JuliaBinaryWrappers/Gotree_jll.jl>) [binary wrapper]{.package-kind} — installs Gotree for working with phylogenetic trees in formats including Newick, Nexus, and PhyloXML.
+- [LineagesIO.jl](<https://github.com/jeetsukumaran/LineagesIO.jl>) — reads rooted trees and networks from Newick and phylogeny CSV sources.
+- [MetaPhylo.jl](<https://github.com/banhbio/MetaPhylo.jl>) — parses Newick into phylogenetic tree structures built with Graphs and AbstractTrees.
+- [NewickTree.jl](<https://github.com/arzwa/NewickTree.jl>) — parses Newick strings into tree structures and writes those trees back to Newick.
+- [NewickTreeTools.jl](<https://github.com/aramanlab/NewickTreeTools.jl>) — reads Newick trees for traversal, distance calculations, clustering, and output.
+- [Phylo.jl](<https://github.com/EcoJulia/Phylo.jl>) — reads phylogenetic trees from Newick and Nexus files.
+- [PhyloBits.jl](<https://github.com/nmatzke/PhyloBits.jl>) — provides phylogenetic tree tables and a dependency-light PhyloNetworks tree reader.
+- [PhyloNetworks.jl](<https://github.com/JuliaPhylo/PhyloNetworks.jl>) [JuliaPhylo]{.package-kind} — read and write trees and networks in (extended) newick and nexus format.
+- [PhyloTools.jl](<https://github.com/shaul-pollak/PhyloTools.jl>) — reads Newick trees for rooting, clustering, and plotting workflows.
+- [PhyloTrees.jl](<https://github.com/jangevaare/PhyloTrees.jl>) — provides tools for working with rooted phylogenetic trees.
+- [TreeOfLife.jl](<https://github.com/Mikumikunisiteageru/TreeOfLife.jl>) — parses and serializes cladograms and chronograms in Newick format.
+- [TreeSim.jl](<https://github.com/michaeltmeehan/TreeSim.jl>) — represents, validates, traverses, and summarizes rooted trees for outbreak-modeling workflows.
+- [TreeTools.jl](<https://github.com/PierreBarrat/TreeTools.jl>) — reads and writes rooted phylogenetic or genealogical trees in Newick format.
+
+[]{#manipulating-trees}
+
+### Manipulating phylogenies {#manipulate-phylogenies}
+
+- [AbstractTrees.jl](<https://github.com/JuliaCollections/AbstractTrees.jl>) — provides child and descendant access plus preorder, postorder, and leaf traversal for tree-like structures.
+- [Gotree\_jll.jl](<https://github.com/JuliaBinaryWrappers/Gotree_jll.jl>) [binary wrapper]{.package-kind} — installs Gotree for manipulating, annotating, rerooting, and reformatting phylogenetic trees.
+- [MCPhyloTree.jl](<https://github.com/erathorn/MCPhyloTree.jl>) — supplies basic tree functionality for MCPhylo.jl.
+- [MetaPhylo.jl](<https://github.com/banhbio/MetaPhylo.jl>) — stores phylogenetic metadata and supports node and branch queries.
+- [NewickTree.jl](<https://github.com/arzwa/NewickTree.jl>) — provides tree nodes with traversal and query operations for Newick trees.
+- [NewickTreeTools.jl](<https://github.com/aramanlab/NewickTreeTools.jl>) — traverses, cuts, clusters, and writes Newick trees.
+- [Phylo.jl](<https://github.com/EcoJulia/Phylo.jl>) — creates phylogenetic trees manually and supports operations on the resulting phylogenies.
+- [Phylogenies.jl](<https://github.com/BioJulia/Phylogenies.jl>) — defines an abstract phylogeny interface, a concrete implementation, and higher-level methods.
+- [PhyloNetworks.jl](<https://github.com/JuliaPhylo/PhyloNetworks.jl>) [JuliaPhylo]{.package-kind} — reroot, prune leaves, remove hybrid edges, apply network rearrangements, extract displayed trees or networks.
+- [PhyloTools.jl](<https://github.com/shaul-pollak/PhyloTools.jl>) — midpoint-roots and clusters trees represented with NewickTree.jl.
+- [PhyloTrees.jl](<https://github.com/jangevaare/PhyloTrees.jl>) — provides node and branch operations, distances, and postorder traversal for rooted trees.
+- [TimeTrees.jl](<https://github.com/tgvaughan/TimeTrees.jl>) — represents and manipulates fully resolved phylogenetic time trees, including non-contemporaneous leaves.
+- [TreeOfLife.jl](<https://github.com/Mikumikunisiteageru/TreeOfLife.jl>) — provides MRCA, monophyly, and other operations on cladograms and chronograms.
+- [TreeTools.jl](<https://github.com/PierreBarrat/TreeTools.jl>) — navigates, prunes, reroots, traverses, and annotates rooted trees.
+
+[]{#visualizing-trees}
+
+### Visualizing phylogenies {#visualize-phylogenies}
+
+- [AsciiTrees.jl](<https://github.com/Mikumikunisiteageru/AsciiTrees.jl>) — renders Newick phylogenetic trees as plain text.
+- [BasicTreePlots.jl](<https://github.com/BenjaminDoran/BasicTreePlots.jl>) — provides Makie recipes for trees that implement the AbstractTrees interface.
+- [D3Trees.jl](<https://github.com/sisl/D3Trees.jl>) — provides interactive D3 visualization for large trees with styles, tooltips, expansion, and lazy loading.
+- [Gotree\_jll.jl](<https://github.com/JuliaBinaryWrappers/Gotree_jll.jl>) [binary wrapper]{.package-kind} — installs Gotree for drawing and annotating phylogenetic trees from the command line.
+- [LineagesMakie.jl](<https://github.com/jeetsukumaran/LineagesMakie.jl>) — draws rooted lineage graphs with Makie using layouts, labels, clade annotations, and scale bars.
+- [NewickTree.jl](<https://github.com/arzwa/NewickTree.jl>) — includes a Plots recipe.
+- [PalmTree.jl](<https://github.com/arzwa/PalmTree.jl>) — draws and annotates NewickTree trees with Luxor.
+- [Phylo.jl](<https://github.com/EcoJulia/Phylo.jl>) — plots phylogenies and associated traits with Plots recipes.
+- [PhyloMakie.jl](<https://github.com/JuliaPhylo/PhyloMakie.jl>) [JuliaPhylo]{.package-kind} — plots PhyloNetworks trees and networks with Makie and supports edge-length scaling, gamma display, tip labels, colors, and widths.
+- [PhyloPlots.jl](<https://github.com/JuliaPhylo/PhyloPlots.jl>) [JuliaPhylo]{.package-kind} — plots PhyloNetworks trees and networks via R through RCall.
+- [PhyloTools.jl](<https://github.com/shaul-pollak/PhyloTools.jl>) — plots NewickTree trees with Makie, including labels and orientation controls.
+- [PhyloTrees.jl](<https://github.com/jangevaare/PhyloTrees.jl>) — provides a Plots recipe for rooted phylogenetic trees.
+- [TikzQTrees.jl](<https://github.com/dharasim/TikzQTrees.jl>) — plots trees with TikzPictures and the LaTeX tikz-qtree package.
+- [TimeTrees.jl](<https://github.com/tgvaughan/TimeTrees.jl>) — plots fully resolved phylogenetic time trees in interactive Julia sessions.
+- [TreeRecipe.jl](<https://github.com/JuliaAI/TreeRecipe.jl>) — plots tree types that implement the AbstractTrees interface.
+
+[]{#comparing-trees}
+
+### Comparing phylogenies {#compare-phylogenies}
+
+- [Gotree\_jll.jl](<https://github.com/JuliaBinaryWrappers/Gotree_jll.jl>) [binary wrapper]{.package-kind} — installs Gotree for comparing phylogenetic trees from the command line.
+- [NewickTreeTools.jl](<https://github.com/aramanlab/NewickTreeTools.jl>) — computes network, patristic, and traversal distances from Newick trees.
+- [PhyloClustering.jl](<https://github.com/solislemuslab/PhyloClustering.jl>) — clusters phylogenetic trees with K-means, hierarchical clustering, Gaussian mixtures, or DBSCAN.
+- [PhyloDistances.jl](<https://github.com/cvigilv/PhyloDistances.jl>) — computes tree distances and similarities, including Robinson-Foulds variants, quartet distance, Nye similarity, and Jaccard-Robinson-Foulds.
+- [PhylogeneticDistance.jl](<https://github.com/JingZhai63/PhylogeneticDistance.jl>) — computes unweighted, weighted, variance-adjusted, and generalized UniFrac distance matrices.
+- [PhyloNetworks.jl](<https://github.com/JuliaPhylo/PhyloNetworks.jl>) [JuliaPhylo]{.package-kind} — compare phylogenetic trees and networks with dissimilarity measures.
+- [SymbolicQuartetCF.jl](<https://github.com/sungsik-kong/SymbolicQuartetCF.jl>) — studies identifiability of tree and network parameters with quartet concordance factors.
+- [TreeTools.jl](<https://github.com/PierreBarrat/TreeTools.jl>) — computes metrics for rooted phylogenetic and genealogical trees.
+
+
+### Summarizing phylogenies {#summarize-phylogenies}
+
+- [Diversity.jl](<https://github.com/EcoJulia/Diversity.jl>) — measures and partitions alpha, beta, and gamma diversity using phylogenetic or other similarities.
+- [Gotree\_jll.jl](<https://github.com/JuliaBinaryWrappers/Gotree_jll.jl>) [binary wrapper]{.package-kind} — installs Gotree for summarizing phylogenetic trees from the command line.
+- [Nodiv.jl](<https://github.com/mkborregaard/Nodiv.jl>) — compares descendant-clade richness at every internal node against a null model.
+- [PhyloClustering.jl](<https://github.com/solislemuslab/PhyloClustering.jl>) — summarizes structure among collections of phylogenetic trees with unsupervised learning.
+- [PhylogeneticDistance.jl](<https://github.com/JingZhai63/PhylogeneticDistance.jl>) — returns UniFrac distance or kernel matrices for microbiome comparisons.
+- [PhyloNetworks.jl](<https://github.com/JuliaPhylo/PhyloNetworks.jl>) [JuliaPhylo]{.package-kind} — summarize samples of phylogenetic networks; calculate network features.
+- [QuartetNetworkGoodnessFit.jl](<https://github.com/JuliaPhylo/QuartetNetworkGoodnessFit.jl>) [JuliaPhylo]{.package-kind} — measures the goodness of fit of a phylogenetic network to data on four-taxon subsets.
+- [TractableTimeTreeDistributions.jl](<https://github.com/tochsner/TractableTimeTreeDistributions.jl>) — calculates likelihoods, samples, credible regions, and point estimates for time-tree distributions.
+- [TreeOfLife.jl](<https://github.com/Mikumikunisiteageru/TreeOfLife.jl>) — calculates phylogenetic diversity, MRCA, and monophyly statistics.
+
+
+## Data for phylogenetics {#data-for-phylogenetics}
+
+
+[]{#reading-alignments}
+
+### Reading alignments and matrices {#read-alignments}
+
+- [BioAlignments.jl](<https://github.com/BioJulia/BioAlignments.jl>) — provides sequence-alignment algorithms and data structures.
+- [BioSequenceMappings.jl](<https://github.com/PierreBarrat/BioSequenceMappings.jl>) — manipulates alignments, calculates Hamming distances, and reads or writes FASTA files.
+- [BioSequences.jl](<https://github.com/BioJulia/BioSequences.jl>) — provides DNA, RNA, and amino-acid sequence types for biological sequence data.
+- [BioStockholm.jl](<https://github.com/marcom/BioStockholm.jl>) — parses Stockholm-format protein, RNA, and DNA multiple alignments.
+- [ClustalO\_jll.jl](<https://github.com/JuliaBinaryWrappers/ClustalO_jll.jl>) [binary wrapper]{.package-kind} — installs Clustal Omega, which reads sequences and profiles, writes multiple alignments in several formats, and reads or writes distance matrices and guide trees.
+- [FAMSA\_jll.jl](<https://github.com/JuliaBinaryWrappers/FAMSA_jll.jl>) [binary wrapper]{.package-kind} — installs FAMSA, which reads FASTA inputs for multiple-sequence or profile-profile alignment and can import or export Newick guide trees and CSV distance matrices.
+- [FastaIO.jl](<https://github.com/carlobaldassi/FastaIO.jl>) — provides utilities for reading and writing FASTA files.
+- [FASTX.jl](<https://github.com/BioJulia/FASTX.jl>) — reads and writes FASTA and FASTQ files and provides utilities for those formats.
+- [Goalign\_jll.jl](<https://github.com/JuliaBinaryWrappers/Goalign_jll.jl>) [binary wrapper]{.package-kind} — installs Goalign for processing, converting, filtering, sampling, and summarizing multiple sequence alignments.
+- [kalign\_jll.jl](<https://github.com/JuliaBinaryWrappers/kalign_jll.jl>) [binary wrapper]{.package-kind} — installs Kalign, which reads unaligned or aligned sequences and writes FASTA, MSF, or Clustal alignments.
+- [KmerGMA.jl](<https://github.com/Qile0317/KmerGMA.jl>) — searches FASTA databases for homologues of a reference gene family or sequence using k-mers.
+- [MIToS.jl](<https://github.com/diegozea/MIToS.jl>) — works with protein multiple-sequence alignments and their evolutionary information.
+- [MUSCLE\_jll.jl](<https://github.com/JuliaBinaryWrappers/MUSCLE_jll.jl>) [binary wrapper]{.package-kind} — installs MUSCLE for multiple alignment of biological sequences and alternative alignment ensembles for comparing downstream tree predictions.
+- [Patchwork](<https://github.com/fethalen/Patchwork>) — retrieves and concatenates phylogenetic markers and searches for homologues in distantly related taxa.
+- [ProgressiveAligner.jl](<https://github.com/latticetower/ProgressiveAligner.jl>) — builds a guide tree with neighbor joining, UPGMA, or WPGMA and progressively aligns protein sequences.
+
+
+### Summary statistics {#summary-statistics}
+
+- [PhyloNetworks.jl](<https://github.com/JuliaPhylo/PhyloNetworks.jl>) [JuliaPhylo]{.package-kind} — calculate data expectations from phylogenetic models.
+
+[]{#tree-building}
+
+## Phylogeny building {#phylogeny-building}
+
+
+[]{#simulating-trees}
+
+### Simulating phylogenies {#simulate-phylogenies}
+
+- [BirthDeathSimulation.jl](<https://github.com/kopperud/BirthDeathSimulation.jl>) — simulates rooted time trees under a birth-death-shift process.
+- [Coalescent.jl](<https://github.com/emvolz/Coalescent.jl>) — simulates coalescent genealogical histories conditioned on flexible demographic histories.
+- [CoalescentTrees.jl](<https://github.com/michaeltmeehan/CoalescentTrees.jl>) — simulates coalescent genealogies under standard and bounded models with heterochronous sampling support.
+- [Phylo.jl](<https://github.com/EcoJulia/Phylo.jl>) — generates random phylogenetic trees.
+- [PhyloCoalSimulations.jl](<https://github.com/JuliaPhylo/PhyloCoalSimulations.jl>) [JuliaPhylo]{.package-kind} — simulates phylogenies under the network multispecies coalescent with possible inheritance correlation.
+- [TreeProcesses.jl](<https://github.com/skleinbo/TreeProcesses.jl>) — simulates forward birth-death and Yule trees and backward coalescent trees.
+- [TreeTools.jl](<https://github.com/PierreBarrat/TreeTools.jl>) — generates random trees with birth-death, Kingman, Yule, and simple-shape processes.
+
+[]{#inferring-trees}
+
+### Inferring phylogenies {#infer-phylogenies}
+
+- [CAOS.jl](<https://github.com/JuliaHealth/CAOS.jl>) — generates characteristic-attribute rules from Newick or Nexus phylogenetic trees for sequence classification.
+- [DeadBird.jl](<https://github.com/arzwa/DeadBird.jl>) — performs Bayesian and maximum-likelihood inference for phylogenetic birth-death models of gene families.
+- [EvolutionModels.jl](<https://github.com/mashu/EvolutionModels.jl>) — provides experimental DNA and protein CTMC models, simulation, likelihoods, and distances, but its README warns that results are unvalidated and not ready for production use.
+- [FastME\_jll.jl](<https://github.com/JuliaBinaryWrappers/FastME_jll.jl>) [binary wrapper]{.package-kind} — installs FastME for distance-based phylogeny reconstruction.
+- [FourLeafMLE.jl](<https://github.com/max-hill/FourLeafMLE.jl>) — estimates a four-leaf phylogenetic tree from DNA sequence data.
+- [InPhyNet.jl](<https://github.com/NathanKolbow/InPhyNet.jl>) — combines level-1 phylogenetic networks into a larger inferred network.
+- [MCPhylo.jl](<https://github.com/erathorn/MCPhylo.jl>) — extends Mamba's Markov chain Monte Carlo sampling for Bayesian phylogenetic computations.
+- [MolecularEvolution.jl](<https://github.com/MurrellGroup/MolecularEvolution.jl>) — performs branch-length and topology optimization for trees under user-defined evolutionary models.
+- [MrBayes\_jll.jl](<https://github.com/JuliaBinaryWrappers/MrBayes_jll.jl>) [binary wrapper]{.package-kind} — Bayesian inference and model choice across a wide range of phylogenetic and evolutionary models. Home page: NBISweden.github.io/MrBayes/
+- [NeighborJoining.jl](<https://github.com/BenjaminDoran/NeighborJoining.jl>) — reconstructs phylogenetic trees from pairwise distance matrices with regular, fast, or dynamic neighbor joining and converts results to Newick strings.
+- [PhyLiNC.jl](<https://github.com/JuliaPhylo/PhyLiNC.jl>) [JuliaPhylo]{.package-kind} — estimates phylogenetic networks from DNA sequences assuming sites evolve independently, but the method has not been thoroughly tested and NetRAX is recommended instead.
+- [PhyloDiamond.jl](<https://github.com/solislemuslab/PhyloDiamond.jl>) — learns four-node hybridization cycles in phylogenetic networks from concordance factors or gene trees.
+- [PhylogeneticTrees.jl](<https://github.com/juliayyan/PhylogeneticTrees.jl>) — fits admixture trees with a mixed-integer quadratic optimization algorithm.
+- [PhyloModels.jl](<https://github.com/jangevaare/PhyloModels.jl>) — calculates phylogenetic tree likelihoods with Felsenstein's pruning algorithm.
+- [PhyloNetworks.jl](<https://github.com/JuliaPhylo/PhyloNetworks.jl>) [JuliaPhylo]{.package-kind} — build the Neighbor-Joining tree
+- [PhyML\_jll.jl](<https://github.com/JuliaBinaryWrappers/PhyML_jll.jl>) [binary wrapper]{.package-kind} — installs PhyML for maximum-likelihood tree inference from nucleotide or amino-acid alignments.
+- [PhyNEST.jl](<https://github.com/sungsik-kong/PhyNEST.jl>) — reads multilocus alignments and estimates maximum-composite-likelihood species networks from four-taxon site patterns.
+- [ProgressiveAligner.jl](<https://github.com/latticetower/ProgressiveAligner.jl>) — builds neighbor-joining, UPGMA, or WPGMA guide trees while progressively aligning protein sequences.
+- [RAxML\_jll.jl](<https://github.com/JuliaBinaryWrappers/RAxML_jll.jl>) [binary wrapper]{.package-kind} — installs standard RAxML v8 binaries for phylogenetic analysis and post-analysis of large phylogenies.
+- [SNaQ.jl](<https://github.com/JuliaPhylo/SNaQ.jl>) [JuliaPhylo]{.package-kind} — estimates level-1 phylogenetic networks using maximum pseudolikelihood with numerical optimization of branch lengths and inheritance probabilities.
+- [SubstitutionModels.jl](<https://github.com/BioJulia/SubstitutionModels.jl>) — provides biological-sequence substitution models for sequence evolution, phylogenetics, and simulation.
+- [SymbolicQuartetCF.jl](<https://github.com/sungsik-kong/SymbolicQuartetCF.jl>) — studies identifiability of phylogenetic tree and network parameters with quartet concordance factors.
+- [SymbolicQuartetNetworkCoal.jl](<https://github.com/akenglander/SymbolicQuartetNetworkCoal.jl>) — derives quartet concordance-factor formulas under the network multispecies coalescent for identifiability studies.
+- [Whale.jl](<https://github.com/arzwa/Whale.jl>) — jointly infers gene-tree topologies and their reconciliations to a species tree.
+
+[]{#time-dimension}
+
+### Phylogenies with time {#phylogenies-with-time}
+
+- [BirthDeathSimulation.jl](<https://github.com/kopperud/BirthDeathSimulation.jl>) — represents rooted phylogenetic trees in units of time and simulates birth-death-shift trees.
+- [TimeTrees.jl](<https://github.com/tgvaughan/TimeTrees.jl>) — represents fully resolved phylogenetic time trees, including trees with non-contemporaneous leaves.
+- [TractableTimeTreeDistributions.jl](<https://github.com/tochsner/TractableTimeTreeDistributions.jl>) — approximates time-tree distributions from MCMC posterior samples.
+- [TreeOfLife.jl](<https://github.com/Mikumikunisiteageru/TreeOfLife.jl>) — defines chronogram data types for time-scaled phylogenetic trees.
+
+[]{#comparative-methods}
+
+## Phylogenetic comparative methods {#phylogenetic-comparative-methods}
+
+
+
+### Trait evolution {#trait-evolution}
+
+- [AncestralSequenceReconstruction.jl](<https://github.com/PierreBarrat/AncestralSequenceReconstruction.jl>) — reconstructs ancestral protein sequences with autoregressive generative and profile models.
+- [EvoTraits.jl](<https://github.com/wyx619/EvoTraits.jl>) — performs ancestral reconstruction for continuous and discrete phylogenetic trait models.; fits continuous and discrete phylogenetic trait models and supports SIMMAP-aware analysis and model comparison.
+- [MolecularEvolution.jl](<https://github.com/MurrellGroup/MolecularEvolution.jl>) — performs ancestral inference under user-defined evolutionary models.
+- [Pagel.jl](<https://github.com/porterjamesj/Pagel.jl>) — implements correlated-evolution analysis for discrete characters, but its README warns that it is a research prototype.
+- [Phylo.jl](<https://github.com/EcoJulia/Phylo.jl>) — evolves continuous and discrete traits on generated phylogenies.
+- [PhyloGaussianBeliefProp.jl](<https://github.com/JuliaPhylo/PhyloGaussianBeliefProp.jl>) [JuliaPhylo]{.package-kind} — analyzes Gaussian models on phylogenetic networks and admixture graphs using belief propagation.
+- [PhyloInference.jl](<https://github.com/jmkloos/PhyloInference.jl>) — performs Bayesian inference for trait evolution on phylogenetic trees.; provides Bayesian inference for trait evolution on phylogenetic trees.
+- [PhyloTraits.jl](<https://github.com/JuliaPhylo/PhyloTraits.jl>) [JuliaPhylo]{.package-kind} — analyzes continuous and discrete trait evolution on phylogenetic trees and networks.
+- [Tapestree.jl](<https://github.com/ignacioq/Tapestree.jl>) — analyzes diversification, trait, and biogeographic dynamics on phylogenies.
+
+[]{#trait-simulations}
+
+### Trait simulation {#trait-simulation}
+
+- [EvolutionModels.jl](<https://github.com/mashu/EvolutionModels.jl>) — simulates DNA and protein sequences with experimental continuous-time Markov models.
+- [EvoTraits.jl](<https://github.com/wyx619/EvoTraits.jl>) — simulates continuous and discrete traits under its comparative models.
+- [Genie.jl](<https://github.com/spqb/Genie.jl>) — simulates amino-acid or codon evolutionary trajectories with epistasis, codon bias, and selection.
+- [MolecularEvolution.jl](<https://github.com/MurrellGroup/MolecularEvolution.jl>) — simulates evolutionary states along trees under user-defined models.
+- [Phylo.jl](<https://github.com/EcoJulia/Phylo.jl>) — evolves continuous and discrete traits on phylogenetic trees.
+- [PhyloModels.jl](<https://github.com/jangevaare/PhyloModels.jl>) — simulates genetic sequences along specified phylogenetic trees.
+- [PottsEvolver.jl](<https://github.com/PierreBarrat/PottsEvolver.jl>) — simulates protein evolution with a Potts model along lineages or tree branches.
+- [SeqEvol](<https://github.com/matteobisardi/SeqEvol>) — evolves protein alignments with DCA-based Gibbs sampling and controllable selection pressure.
+- [SeqGen\_jll.jl](<https://github.com/JuliaBinaryWrappers/SeqGen_jll.jl>) [binary wrapper]{.package-kind} — installs Seq-Gen for Monte Carlo simulation of molecular sequence evolution along phylogenetic trees.
+- [SeqSim.jl](<https://github.com/michaeltmeehan/SeqSim.jl>) — simulates sequences and alignments along trees and writes FASTA, Nexus, and PHYLIP output.
+- [SubstitutionModels.jl](<https://github.com/BioJulia/SubstitutionModels.jl>) — supplies sequence-substitution models for evolutionary simulation.
+
+
+### Diversification analysis {#diversification}
+
+- [DeadBird.jl](<https://github.com/arzwa/DeadBird.jl>) — models comparative genomic count data with phylogenetic birth-death processes.
+- [PANDA.jl](<https://github.com/hmorlon/PANDA.jl>) — implements macroevolutionary analyses on phylogenetic trees.
+- [Pesto.jl](<https://github.com/kopperud/Pesto.jl>) — fits state-dependent speciation and extinction models on reconstructed phylogenetic trees.
+- [PhyBEARS.jl](<https://github.com/nmatzke/PhyBEARS.jl>) — implements biogeographic state-dependent speciation and extinction models.
+- [Tapestree.jl](<https://github.com/ignacioq/Tapestree.jl>) — fits constant, diffused, fossilized, and occurrence birth-death models.
+
+[]{#specific-fields}
+
+## Phylogenetics in specific fields {#phylogenetics-in-specific-fields}
+
+
+
+### Gene trees and species trees {#genetree-speciestree}
+
+- [InPhyNet.jl](<https://github.com/NathanKolbow/InPhyNet.jl>) — merges level-1 phylogenetic networks into a combined network.
+- [PhyloCoalSimulations.jl](<https://github.com/JuliaPhylo/PhyloCoalSimulations.jl>) [JuliaPhylo]{.package-kind} — simulates phylogenies under the network multispecies coalescent with possible inheritance correlation.
+- [PhyloDiamond.jl](<https://github.com/solislemuslab/PhyloDiamond.jl>) — learns four-node hybridization cycles from concordance factors or gene-tree files.
+- [PhylogeneticTrees.jl](<https://github.com/juliayyan/PhylogeneticTrees.jl>) — fits admixture trees using mixed-integer quadratic optimization.
+- [PhyloPickMe.jl](<https://github.com/jrusinko/PhyloPickMe.jl>) — selects samples for inclusion in species-tree analyses.
+- [PhyNEST.jl](<https://github.com/sungsik-kong/PhyNEST.jl>) — estimates maximum-composite-likelihood species networks from multilocus alignments and site patterns.
+- [QuartetNetworkGoodnessFit.jl](<https://github.com/JuliaPhylo/QuartetNetworkGoodnessFit.jl>) [JuliaPhylo]{.package-kind} — checks the fit of a phylogenetic network to data from four-taxon subsets.
+- [SNaQ.jl](<https://github.com/JuliaPhylo/SNaQ.jl>) [JuliaPhylo]{.package-kind} — estimates level-1 phylogenetic networks using maximum pseudolikelihood under incomplete lineage sorting.
+- [SymbolicQuartetCF.jl](<https://github.com/sungsik-kong/SymbolicQuartetCF.jl>) — studies identifiability of tree and network parameters from quartet concordance factors.
+- [SymbolicQuartetNetworkCoal.jl](<https://github.com/akenglander/SymbolicQuartetNetworkCoal.jl>) — derives quartet concordance-factor formulas under the network multispecies coalescent.
+- [Whale.jl](<https://github.com/arzwa/Whale.jl>) — jointly infers gene trees and their reconciliation to a species tree.
+
+
+### Species delimitation {#species-delimitation}
+
+No packages currently listed.
+
+
+
+### Gene duplications {#gene-duplications}
+
+- [DeadBird.jl](<https://github.com/arzwa/DeadBird.jl>) — infers gene-family duplication, loss, and gain processes on phylogenies.
+
+
+### Morphometrics {#morphometrics}
+
+No packages currently listed.
+
+
+[]{#paleontology}
+
+### Time series and paleontology {#time-series-and-paleontology}
+
+- [PaleobiologyDB.jl](<https://github.com/jeetsukumaran/PaleobiologyDB.jl>) — accesses fossil occurrences and taxonomy trees through the Paleobiology Database API.
+- [Tapestree.jl](<https://github.com/ignacioq/Tapestree.jl>) — fits fossilized and occurrence birth-death models for phylogenies with fossil information.
+
+[]{#community-ecology}
+
+### Community and microbial ecology {#community-and-microbial-ecology}
+
+- [AssignTaxonomy.jl](<https://github.com/EvoArt/AssignTaxonomy.jl>) — assigns taxonomic classifications to DNA sequences with an all-Julia RDP naive Bayesian classifier.
+- [Diversity.jl](<https://github.com/EcoJulia/Diversity.jl>) — calculates phylogenetic diversity and partitions alpha, beta, and gamma diversity.
+- [Nodiv.jl](<https://github.com/mkborregaard/Nodiv.jl>) — compares descendant-clade richness across cells against a null model at each internal phylogenetic node.
+- [PhylogeneticDistance.jl](<https://github.com/JingZhai63/PhylogeneticDistance.jl>) — computes UniFrac matrices for comparing microbiome taxonomic composition.
+
+[]{#phyloclimatic}
+
+### Phyloclimatic modeling {#phyloclimatic-modeling}
+
+No packages currently listed.
+
+
+
+### Population genetics {#population-genetics}
+
+- [GenomicDiversity.jl](<https://github.com/darreni/GenomicDiversity.jl>) — calculates genomic diversity, genetic distance, and population differentiation within and among populations.
+- [LocalAncestry.jl](<https://github.com/BgroveP/LocalAncestry.jl>) — infers local ancestry from phased VCFs, reference ancestries, and a hidden Markov model.
+- [OpenADMIXTURE.jl](<https://github.com/OpenMendel/OpenADMIXTURE.jl>) — estimates ancestry by maximum likelihood from large SNP genotype datasets.
+- [PopGen.jl](<https://github.com/BioJulia/PopGen.jl>) — provides population-genetics analysis in Julia.
+- [PopGenCore.jl](<https://github.com/BioJulia/PopGenCore.jl>) — provides population-genetics data types and file I/O used by PopGen.jl.
+- [PopGenSims.jl](<https://github.com/pdimens/PopGenSims.jl>) — simulates related and unrelated individuals from population-specific allele frequencies.
+
+[]{#biogeography}
+
+### Phylogeography and biogeography {#phylogeography-and-biogeography}
+
+- [PhyBEARS.jl](<https://github.com/nmatzke/PhyBEARS.jl>) — models biogeographic state-dependent speciation and extinction with systems of ODEs.
+- [Tapestree.jl](<https://github.com/ignacioq/Tapestree.jl>) — fits models of biogeographic dynamics on phylogenies.
+
+
+### Epidemiology {#epidemiology}
+
+- [Coalescent.jl](<https://github.com/emvolz/Coalescent.jl>) — simulates pathogen genealogical histories under flexible demographic and sampling histories.
+- [glOpqua](<https://github.com/pablocarderam/glOpqua>) — simulates pathogen epidemiology and evolution across scales.
+- [Outbreaks.jl](<https://github.com/epirecipes/Outbreaks.jl>) — provides curated outbreak datasets, including contacts and pathogen DNA data.
+- [Pathogen.jl](<https://github.com/jangevaare/Pathogen.jl>) — fits individual-level infectious-disease models and infers who-infected-whom transmission pathways.
+- [TreeKnit.jl](<https://github.com/PierreBarrat/TreeKnit.jl>) — infers ancestral reassortment graphs for segmented genomes such as human influenza.
+- [TreeSim.jl](<https://github.com/michaeltmeehan/TreeSim.jl>) — provides a rooted-tree layer for outbreak-modeling workflows.
+
+
+### Omics {#omics}
+
+- [ArDCA.jl](<https://github.com/pagnani/ArDCA.jl>) — learns autoregressive protein models with generalized logistic regression.
+- [CodonMolecularEvolution.jl](<https://github.com/MurrellGroup/CodonMolecularEvolution.jl>) — is a descendant of MolecularEvolution.jl specializing in codon models, with a dN/dS catalogue currently consisting of FUBAR and difFUBAR.
+- [DeadBird.jl](<https://github.com/arzwa/DeadBird.jl>) — models comparative genomic count data, most commonly gene families, with phylogenetic birth-death processes.
+- [Genie.jl](<https://github.com/spqb/Genie.jl>) — simulates amino-acid or codon sequence trajectories with mutation, epistasis, and selection.
+- [KmerGMA.jl](<https://github.com/Qile0317/KmerGMA.jl>) — searches for homologous genes or sequences with a k-mer approach.
+- [MIToS.jl](<https://github.com/diegozea/MIToS.jl>) — extracts evolutionary information from protein multiple-sequence alignments.
+- [MolecularEvolution.jl](<https://github.com/MurrellGroup/MolecularEvolution.jl>) — provides likelihood and ancestral analyses for user-defined molecular evolutionary models.
+- [Patchwork](<https://github.com/fethalen/Patchwork>) — retrieves and concatenates phylogenetic markers from whole-genome sequence data.
+- [PhyloModels.jl](<https://github.com/jangevaare/PhyloModels.jl>) — simulates genetic sequences and calculates phylogenetic tree likelihoods.
+- [PottsEvolver.jl](<https://github.com/PierreBarrat/PottsEvolver.jl>) — simulates protein evolution along lineages or tree branches with Potts models.
+- [SeqEvol](<https://github.com/matteobisardi/SeqEvol>) — evolves protein multiple-sequence alignments with DCA-based Gibbs sampling.
+- [SubstitutionModels.jl](<https://github.com/BioJulia/SubstitutionModels.jl>) — defines DNA and protein substitution models for sequence evolution and phylogenetics.
+- [Whale.jl](<https://github.com/arzwa/Whale.jl>) — performs Bayesian gene-tree reconciliation and whole-genome duplication inference.
+
+[]{#external-software}
+
+## Interactions with external software and databases {#interact-with-external-resources}
+
+- [AssignTaxonomy.jl](<https://github.com/EvoArt/AssignTaxonomy.jl>) — assigns taxonomy to DNA sequences with an all-Julia RDP naive Bayesian classifier.
+- [ClustalO\_jll.jl](<https://github.com/JuliaBinaryWrappers/ClustalO_jll.jl>) [binary wrapper]{.package-kind} — installs the Clustal Omega command-line executable.
+- [FAMSA\_jll.jl](<https://github.com/JuliaBinaryWrappers/FAMSA_jll.jl>) [binary wrapper]{.package-kind} — installs the FAMSA command-line executable.
+- [FastME\_jll.jl](<https://github.com/JuliaBinaryWrappers/FastME_jll.jl>) [binary wrapper]{.package-kind} — installs the FastME phylogeny-reconstruction executable.
+- [Goalign\_jll.jl](<https://github.com/JuliaBinaryWrappers/Goalign_jll.jl>) [binary wrapper]{.package-kind} — installs the Goalign command-line alignment utility.
+- [Gotree\_jll.jl](<https://github.com/JuliaBinaryWrappers/Gotree_jll.jl>) [binary wrapper]{.package-kind} — installs the Gotree command-line tree utility.
+- [kalign\_jll.jl](<https://github.com/JuliaBinaryWrappers/kalign_jll.jl>) [binary wrapper]{.package-kind} — provides the Kalign executable and library.
+- [MrBayes\_jll.jl](<https://github.com/JuliaBinaryWrappers/MrBayes_jll.jl>) [binary wrapper]{.package-kind} — install the MrBayes phylogenetic-inference executable.
+- [MUSCLE\_jll.jl](<https://github.com/JuliaBinaryWrappers/MUSCLE_jll.jl>) [binary wrapper]{.package-kind} — installs the MUSCLE command-line executable.
+- [NCBIDatasets\_jll.jl](<https://github.com/JuliaBinaryWrappers/NCBIDatasets_jll.jl>) [binary wrapper]{.package-kind} — installs the NCBI Datasets commands for finding and downloading sequence, annotation, and metadata for genes, genomes, viruses, and taxonomies.
+- [NCBITaxonomy.jl](<https://github.com/PoisotLab/NCBITaxonomy.jl>) — provides an interface to the NCBI Taxonomy and downloads the latest taxonomy files from the NCBI FTP service when installed.
+- [Outbreaks.jl](<https://github.com/epirecipes/Outbreaks.jl>) — provides curated disease-outbreak datasets for Julia.
+- [PaleobiologyDB.jl](<https://github.com/jeetsukumaran/PaleobiologyDB.jl>) — accesses fossil occurrences and taxonomic trees through the Paleobiology Database API.
+- [PhyloPlots.jl](<https://github.com/JuliaPhylo/PhyloPlots.jl>) [JuliaPhylo]{.package-kind} — plots PhyloNetworks trees and networks through R via RCall.
+- [PhyML\_jll.jl](<https://github.com/JuliaBinaryWrappers/PhyML_jll.jl>) [binary wrapper]{.package-kind} — installs sequential and MPI PhyML executables.
+- [RAxML\_jll.jl](<https://github.com/JuliaBinaryWrappers/RAxML_jll.jl>) [binary wrapper]{.package-kind} — installs standard RAxML v8 executables.
+- [SeqGen\_jll.jl](<https://github.com/JuliaBinaryWrappers/SeqGen_jll.jl>) [binary wrapper]{.package-kind} — installs the Seq-Gen sequence-simulation executable.
+- [Taxonomy.jl](<https://github.com/banhbio/Taxonomy.jl>) — handles the NCBI Taxonomy database with taxon traversal, name lookup, lineage, rank, and lowest-common-ancestor queries.
+
+## Alphabetical index
+
+Descriptions and dates below report the supplied inventory data.
+A recorded code update is an observation about the software repository,
+not a live activity check or the date this page was generated.
+
+### Julia packages {#package-index}
+
+- [AbstractTrees.jl](<https://github.com/JuliaCollections/AbstractTrees.jl>) — Provides child and descendant access plus preorder, postorder, and leaf traversal for tree-like structures. *Recorded code update: 2026-06-22.*
+- [AncestralSequenceReconstruction.jl](<https://github.com/PierreBarrat/AncestralSequenceReconstruction.jl>) — Reconstructs ancestral protein sequences with autoregressive generative and profile models. *Recorded code update: 2026-10-09.*
+- [ArDCA.jl](<https://github.com/pagnani/ArDCA.jl>) — Learns autoregressive protein models with generalized logistic regression. *Recorded code update: 2025-02-27.*
+- [AsciiTrees.jl](<https://github.com/Mikumikunisiteageru/AsciiTrees.jl>) — Reads Newick phylogenetic trees and expands them as plain text. *Recorded code update: 2022-01-28.*
+- [AssignTaxonomy.jl](<https://github.com/EvoArt/AssignTaxonomy.jl>) — Assigns taxonomic classifications to DNA sequences with an all-Julia RDP naive Bayesian classifier. *Recorded code update: 2026-11-23.*
+- [BasicTreePlots.jl](<https://github.com/BenjaminDoran/BasicTreePlots.jl>) — Provides Makie recipes for trees that implement the AbstractTrees interface. *Recorded code update: 2026-11-16.*
+- [BEASTDataPrep.jl](<https://github.com/Julia-BEAST-utils/BEASTDataPrep.jl>) — Standard data cleaning tools prior to generating BEAST xml file *Recorded code update: 2022-05-13.*
+- [BeastUtils.jl](<https://github.com/gabehassler/BeastUtils.jl>) — No package description recorded. *Recorded code update: 2022-11-01.*
+- [BEASTXMLConstructor.jl](<https://github.com/Julia-BEAST-utils/BEASTXMLConstructor.jl>) — No package description recorded. *Recorded code update: 2023-03-29.*
+- [BioAlignments.jl](<https://github.com/BioJulia/BioAlignments.jl>) — Provides sequence-alignment algorithms and data structures. *Recorded code update: 2026-03-18.*
+- [BioSequenceMappings.jl](<https://github.com/PierreBarrat/BioSequenceMappings.jl>) — Manipulates alignments, calculates Hamming distances, and reads or writes FASTA files. *Recorded code update: 2026-01-14.*
+- [BioSequences.jl](<https://github.com/BioJulia/BioSequences.jl>) — Provides DNA, RNA, and amino-acid sequence types for biological sequence data. *Recorded code update: 2026-11-10.*
+- [BioStockholm.jl](<https://github.com/marcom/BioStockholm.jl>) — Parses Stockholm-format protein, RNA, and DNA multiple alignments. *Recorded code update: 2024-01-17.*
+- [BirthDeathPhylo.jl](<https://github.com/AITHM/BirthDeathPhylo.jl>) — Tools for simulating birth-death processes and phylogenetic trees *Recorded code update: 2024-05-01.*
+- [BirthDeathShiftSim.jl](<https://github.com/kopperud/BirthDeathShiftSim.jl>) — No package description recorded. *Recorded code update: 2025-11-20.*
+- [BirthDeathSimulation.jl](<https://github.com/kopperud/BirthDeathSimulation.jl>) — Simulates rooted time trees under a birth-death-shift process. *Recorded code update: 2023-12-12.*
+- [CAOS.jl](<https://github.com/JuliaHealth/CAOS.jl>) — Generates characteristic-attribute rules from Newick or Nexus phylogenetic trees for sequence classification. *Recorded code update: 2020-02-09.*
+- [ClustalO\_jll.jl](<https://github.com/JuliaBinaryWrappers/ClustalO_jll.jl>) [binary wrapper]{.package-kind} — Installs Clustal Omega, which reads sequences and profiles, writes multiple alignments in several formats, and reads or writes distance matrices and guide trees. *Recorded code update: 2023-07-07.*
+- [Coalescent.jl](<https://github.com/emvolz/Coalescent.jl>) — Simulates coalescent genealogical histories conditioned on flexible demographic histories. *Recorded code update: 2026-10-26.*
+- [CoalescentTrees.jl](<https://github.com/michaeltmeehan/CoalescentTrees.jl>) — Simulates coalescent genealogies under standard and bounded models with heterochronous sampling support. *Recorded code update: 2025-03-26.*
+- [CodonMolecularEvolution.jl](<https://github.com/MurrellGroup/CodonMolecularEvolution.jl>) — Is a descendant of MolecularEvolution.jl specializing in codon models, with a dN/dS catalogue currently consisting of FUBAR and difFUBAR. *Recorded code update: 2025-08-13.*
+- [D3Trees.jl](<https://github.com/sisl/D3Trees.jl>) — Provides interactive D3 visualization for large trees with styles, tooltips, expansion, and lazy loading. *Recorded code update: 2026-02-28.*
+- [DeadBird.jl](<https://github.com/arzwa/DeadBird.jl>) — Performs Bayesian and maximum-likelihood inference for phylogenetic birth-death models of gene families. *Recorded code update: 2022-01-27.*
+- [Dendrogram.jl](<https://github.com/isangfeng/Dendrogram.jl>) — Drawing dendrogram with julia. *Recorded code update: 2023-12-25.*
+- [Diversity.jl](<https://github.com/EcoJulia/Diversity.jl>) — Measures and partitions alpha, beta, and gamma diversity using phylogenetic or other similarities. *Recorded code update: 2026-11-09.*
+- [EpiPhylo](<https://github.com/michaeltmeehan/EpiPhylo>) — Algorithms for simulating and analyzing transmission and phylogenetic trees generated by general epidemiological models *Recorded code update: 2022-04-03.*
+- [EvolutionModels.jl](<https://github.com/mashu/EvolutionModels.jl>) — Provides experimental DNA and protein CTMC models, simulation, likelihoods, and distances, but its README warns that results are unvalidated and not ready for production use. *Recorded code update: 2026-02-03.*
+- [EvoTraits.jl](<https://github.com/wyx619/EvoTraits.jl>) — Performs ancestral reconstruction for continuous and discrete phylogenetic trait models. *Recorded code update: 2026-11-23.*
+- [FAMSA\_jll.jl](<https://github.com/JuliaBinaryWrappers/FAMSA_jll.jl>) [binary wrapper]{.package-kind} — Installs FAMSA, which reads FASTA inputs for multiple-sequence or profile-profile alignment and can import or export Newick guide trees and CSV distance matrices. *Recorded code update: 2023-04-26.*
+- [FastaIO.jl](<https://github.com/carlobaldassi/FastaIO.jl>) — Provides utilities for reading and writing FASTA files. *Recorded code update: 2024-08-30.*
+- [FastME\_jll.jl](<https://github.com/JuliaBinaryWrappers/FastME_jll.jl>) [binary wrapper]{.package-kind} — Installs FastME for distance-based phylogeny reconstruction. *Recorded code update: 2022-04-20.*
+- [FastTree\_jll.jl](<https://github.com/JuliaBinaryWrappers/FastTree_jll.jl>) [binary wrapper]{.package-kind} — No package description recorded. *Recorded code update: 2023-06-18.*
+- [FASTX.jl](<https://github.com/BioJulia/FASTX.jl>) — Reads and writes FASTA and FASTQ files and provides utilities for those formats. *Recorded code update: 2026-11-07.*
+- [figtree\_jll.jl](<https://github.com/JuliaBinaryWrappers/figtree_jll.jl>) [binary wrapper]{.package-kind} — No package description recorded. *Recorded code update: 2020-08-02.*
+- [FourLeafMLE.jl](<https://github.com/max-hill/FourLeafMLE.jl>) — Estimates a four-leaf phylogenetic tree from DNA sequence data. *Recorded code update: 2024-06-09.*
+- [Genie.jl](<https://github.com/spqb/Genie.jl>) — Simulates amino-acid or codon evolutionary trajectories with epistasis, codon bias, and selection. *Recorded code update: 2025-01-29.*
+- [GenomicDiversity.jl](<https://github.com/darreni/GenomicDiversity.jl>) — Calculates genomic diversity, genetic distance, and population differentiation within and among populations. *Recorded code update: 2025-10-30.*
+- [glOpqua](<https://github.com/pablocarderam/glOpqua>) — Simulates pathogen epidemiology and evolution across scales. *Recorded code update: 2024-12-01.*
+- [Goalign\_jll.jl](<https://github.com/JuliaBinaryWrappers/Goalign_jll.jl>) [binary wrapper]{.package-kind} — Installs Goalign for processing, converting, filtering, sampling, and summarizing multiple sequence alignments. *Recorded code update: 2022-03-28.*
+- [Gotree\_jll.jl](<https://github.com/JuliaBinaryWrappers/Gotree_jll.jl>) [binary wrapper]{.package-kind} — Installs Gotree for working with phylogenetic trees in formats including Newick, Nexus, and PhyloXML. *Recorded code update: 2022-04-07.*
+- [InPhyNet.jl](<https://github.com/NathanKolbow/InPhyNet.jl>) — Combines level-1 phylogenetic networks into a larger inferred network. *Recorded code update: 2026-08-20.*
+- [kalign\_jll.jl](<https://github.com/JuliaBinaryWrappers/kalign_jll.jl>) [binary wrapper]{.package-kind} — Installs Kalign, which reads unaligned or aligned sequences and writes FASTA, MSF, or Clustal alignments. *Recorded code update: 2023-12-13.*
+- [KmerGMA.jl](<https://github.com/Qile0317/KmerGMA.jl>) — Searches FASTA databases for homologues of a reference gene family or sequence using k-mers. *Recorded code update: 2023-04-24.*
+- [LineagesIO.jl](<https://github.com/jeetsukumaran/LineagesIO.jl>) — Reads rooted trees and networks from Newick and phylogeny CSV sources. *Recorded code update: 2026-05-10.*
+- [LineagesMakie.jl](<https://github.com/jeetsukumaran/LineagesMakie.jl>) — Draws rooted lineage graphs with Makie using layouts, labels, clade annotations, and scale bars. *Recorded code update: 2026-05-07.*
+- [LocalAncestry.jl](<https://github.com/BgroveP/LocalAncestry.jl>) — Infers local ancestry from phased VCFs, reference ancestries, and a hidden Markov model. *Recorded code update: 2026-11-19.*
+- [MAFFT\_jll.jl](<https://github.com/JuliaBinaryWrappers/MAFFT_jll.jl>) [binary wrapper]{.package-kind} — No package description recorded. *Recorded code update: 2025-06-19.*
+- [MCPhylo.jl](<https://github.com/erathorn/MCPhylo.jl>) — Extends Mamba's Markov chain Monte Carlo sampling for Bayesian phylogenetic computations. *Recorded code update: 2024-03-06.*
+- [MCPhyloTree.jl](<https://github.com/erathorn/MCPhyloTree.jl>) — Supplies basic tree functionality for MCPhylo.jl. *Recorded code update: 2024-03-07.*
+- [MetaPhylo.jl](<https://github.com/banhbio/MetaPhylo.jl>) — Parses Newick into phylogenetic tree structures built with Graphs and AbstractTrees. *Recorded code update: 2023-01-22.*
+- [MIToS.jl](<https://github.com/diegozea/MIToS.jl>) — Works with protein multiple-sequence alignments and their evolutionary information. *Recorded code update: 2026-10-07.*
+- [MolecularEvolution.jl](<https://github.com/MurrellGroup/MolecularEvolution.jl>) — Performs branch-length and topology optimization for trees under user-defined evolutionary models. *Recorded code update: 2025-07-07.*
+- [MrBayes\_jll.jl](<https://github.com/JuliaBinaryWrappers/MrBayes_jll.jl>) [binary wrapper]{.package-kind} — Install MrBayes for Bayesian inference of phylogeny.
+- [MUSCLE\_jll.jl](<https://github.com/JuliaBinaryWrappers/MUSCLE_jll.jl>) [binary wrapper]{.package-kind} — Installs MUSCLE for multiple alignment of biological sequences and alternative alignment ensembles for comparing downstream tree predictions. *Recorded code update: 2026-09-17.*
+- [NCBIDatasets\_jll.jl](<https://github.com/JuliaBinaryWrappers/NCBIDatasets_jll.jl>) [binary wrapper]{.package-kind} — Installs the NCBI Datasets commands for finding and downloading sequence, annotation, and metadata for genes, genomes, viruses, and taxonomies. *Recorded code update: 2026-09-23.*
+- [NCBITaxonomy.jl](<https://github.com/PoisotLab/NCBITaxonomy.jl>) — Provides an interface to the NCBI Taxonomy and downloads the latest taxonomy files from the NCBI FTP service when installed. *Recorded code update: 2025-06-30.*
+- [NeighborJoining.jl](<https://github.com/BenjaminDoran/NeighborJoining.jl>) — Reconstructs phylogenetic trees from pairwise distance matrices with regular, fast, or dynamic neighbor joining and converts results to Newick strings. *Recorded code update: 2026-08-18.*
+- [Newick.jl](<https://github.com/CiaranOMara/Newick.jl>) — No package description recorded. *Recorded code update: 2020-04-29.*
+- [NewickTree.jl](<https://github.com/arzwa/NewickTree.jl>) — Parses Newick strings into tree structures and writes those trees back to Newick. *Recorded code update: 2026-05-19.*
+- [NewickTreeTools.jl](<https://github.com/aramanlab/NewickTreeTools.jl>) — Reads Newick trees for traversal, distance calculations, clustering, and output. *Recorded code update: 2023-05-16.*
+- [Nodiv.jl](<https://github.com/mkborregaard/Nodiv.jl>) — Compares descendant-clade richness at every internal node against a null model. *Recorded code update: 2026-09-26.*
+- [norMD\_jll.jl](<https://github.com/JuliaBinaryWrappers/norMD_jll.jl>) [binary wrapper]{.package-kind} — No package description recorded. *Recorded code update: 2026-01-09.*
+- [OpenADMIXTURE.jl](<https://github.com/OpenMendel/OpenADMIXTURE.jl>) — Estimates ancestry by maximum likelihood from large SNP genotype datasets. *Recorded code update: 2025-02-18.*
+- [Outbreaks.jl](<https://github.com/epirecipes/Outbreaks.jl>) — Provides curated outbreak datasets, including contacts and pathogen DNA data. *Recorded code update: 2026-05-05.*
+- [Pagel.jl](<https://github.com/porterjamesj/Pagel.jl>) — Implements correlated-evolution analysis for discrete characters, but its README warns that it is a research prototype. *Recorded code update: 2013-12-13.*
+- [PaleobiologyDB.jl](<https://github.com/jeetsukumaran/PaleobiologyDB.jl>) — Accesses fossil occurrences and taxonomy trees through the Paleobiology Database API. *Recorded code update: 2026-09-20.*
+- [PalmTree.jl](<https://github.com/arzwa/PalmTree.jl>) — Draws and annotates NewickTree trees with Luxor. *Recorded code update: 2020-07-16.*
+- [PANDA.jl](<https://github.com/hmorlon/PANDA.jl>) — Implements macroevolutionary analyses on phylogenetic trees. *Recorded code update: 2024-07-09.*
+- [Patchwork](<https://github.com/fethalen/Patchwork>) — Retrieves and concatenates phylogenetic markers and searches for homologues in distantly related taxa. *Recorded code update: 2026-07-24.*
+- [Pathogen.jl](<https://github.com/jangevaare/Pathogen.jl>) — Fits individual-level infectious-disease models and infers who-infected-whom transmission pathways. *Recorded code update: 2026-10-20.*
+- [Pesto.jl](<https://github.com/kopperud/Pesto.jl>) — Fits state-dependent speciation and extinction models on reconstructed phylogenetic trees. *Recorded code update: 2026-08-05.*
+- [PhyBEARS.jl](<https://github.com/nmatzke/PhyBEARS.jl>) — Implements biogeographic state-dependent speciation and extinction models. *Recorded code update: 2026-11-16.*
+- [PhyLiNC.jl](<https://github.com/JuliaPhylo/PhyLiNC.jl>) [JuliaPhylo]{.package-kind} — Estimates phylogenetic networks from DNA sequences assuming sites evolve independently, but the method has not been thoroughly tested and NetRAX is recommended instead. *Recorded code update: 2024-09-12.*
+- [PHYLIP\_jll.jl](<https://github.com/JuliaBinaryWrappers/PHYLIP_jll.jl>) [binary wrapper]{.package-kind} — No package description recorded. *Recorded code update: 2022-11-17.*
+- [Phylo.jl](<https://github.com/EcoJulia/Phylo.jl>) — Reads phylogenetic trees from Newick and Nexus files. *Recorded code update: 2026-11-09.*
+- [PhyloBits.jl](<https://github.com/nmatzke/PhyloBits.jl>) — Provides phylogenetic tree tables and a dependency-light PhyloNetworks tree reader. *Recorded code update: 2024-06-26.*
+- [PhyloClustering.jl](<https://github.com/solislemuslab/PhyloClustering.jl>) — Clusters phylogenetic trees with K-means, hierarchical clustering, Gaussian mixtures, or DBSCAN. *Recorded code update: 2026-11-06.*
+- [PhyloCoalSimulations.jl](<https://github.com/JuliaPhylo/PhyloCoalSimulations.jl>) [JuliaPhylo]{.package-kind} — Simulates phylogenies under the network multispecies coalescent with possible inheritance correlation. *Recorded code update: 2026-06-22.*
+- [PhyloDiamond.jl](<https://github.com/solislemuslab/PhyloDiamond.jl>) — Learns four-node hybridization cycles in phylogenetic networks from concordance factors or gene trees. *Recorded code update: 2026-11-20.*
+- [PhyloDistances.jl](<https://github.com/cvigilv/PhyloDistances.jl>) — Computes tree distances and similarities, including Robinson-Foulds variants, quartet distance, Nye similarity, and Jaccard-Robinson-Foulds. *Recorded code update: 2026-09-16.*
+- [PhyloGaussianBeliefProp.jl](<https://github.com/JuliaPhylo/PhyloGaussianBeliefProp.jl>) [JuliaPhylo]{.package-kind} — Analyzes Gaussian models on phylogenetic networks and admixture graphs using belief propagation. *Recorded code update: 2025-03-13.*
+- [PhylogeneticDistance.jl](<https://github.com/JingZhai63/PhylogeneticDistance.jl>) — Computes unweighted, weighted, variance-adjusted, and generalized UniFrac distance matrices. *Recorded code update: 2018-07-18.*
+- [PhylogeneticFactorAnalysis.jl](<https://github.com/gabehassler/PhylogeneticFactorAnalysis.jl>) — Julia package for automating phylogenetic factor analysis model selection *Recorded code update: 2026-10-16.*
+- [PhylogeneticTrees.jl](<https://github.com/juliayyan/PhylogeneticTrees.jl>) — Fits admixture trees with a mixed-integer quadratic optimization algorithm. *Recorded code update: 2020-02-24.*
+- [Phylogenies.jl](<https://github.com/BioJulia/Phylogenies.jl>) — Defines an abstract phylogeny interface, a concrete implementation, and higher-level methods. *Recorded code update: 2018-06-22.*
+- [PhyloInference.jl](<https://github.com/jmkloos/PhyloInference.jl>) — Performs Bayesian inference for trait evolution on phylogenetic trees. *Recorded code update: 2019-06-04.*
+- [PhyloMakie.jl](<https://github.com/JuliaPhylo/PhyloMakie.jl>) [JuliaPhylo]{.package-kind} — Plots PhyloNetworks trees and networks with Makie and supports edge-length scaling, gamma display, tip labels, colors, and widths. *Recorded code update: 2026-11-21.*
+- [PhyloModels.jl](<https://github.com/jangevaare/PhyloModels.jl>) — Calculates phylogenetic tree likelihoods with Felsenstein's pruning algorithm. *Recorded code update: 2026-09-30.*
+- [PhyloNetworks.jl](<https://github.com/JuliaPhylo/PhyloNetworks.jl>) [JuliaPhylo]{.package-kind} — Utilities for handling and manipulating phylogenetic trees and networks.
+- [PhyloPickMe.jl](<https://github.com/jrusinko/PhyloPickMe.jl>) — Selects samples for inclusion in species-tree analyses. *Recorded code update: 2024-10-08.*
+- [PhyloPlots.jl](<https://github.com/JuliaPhylo/PhyloPlots.jl>) [JuliaPhylo]{.package-kind} — Plots PhyloNetworks trees and networks via R through RCall. *Recorded code update: 2026-07-10.*
+- [PhyloPOMP.jl](<https://github.com/kingaa/PhyloPOMP.jl>) — Phylodynamics for partially observed Markov processes in Julia *Recorded code update: 2026-11-20.*
+- [PhyloSummaries.jl](<https://github.com/JuliaPhylo/PhyloSummaries.jl>) [JuliaPhylo]{.package-kind} — package to summarize features of a phylogenetic network, or features shared across a set of phylogenetic networks *Recorded code update: 2026-11-19.*
+- [PhyloTools.jl](<https://github.com/shaul-pollak/PhyloTools.jl>) — Reads Newick trees for rooting, clustering, and plotting workflows. *Recorded code update: 2025-03-14.*
+- [PhyloTraits.jl](<https://github.com/JuliaPhylo/PhyloTraits.jl>) [JuliaPhylo]{.package-kind} — Analyzes continuous and discrete trait evolution on phylogenetic trees and networks. *Recorded code update: 2026-07-26.*
+- [PhyloTrees.jl](<https://github.com/jangevaare/PhyloTrees.jl>) — Provides tools for working with rooted phylogenetic trees. *Recorded code update: 2026-09-29.*
+- [PhyloVI](<https://github.com/savmasse/PhyloVI>) — Variational inference for phylogenetics *Recorded code update: 2019-12-06.*
+- [PhyML\_jll.jl](<https://github.com/JuliaBinaryWrappers/PhyML_jll.jl>) [binary wrapper]{.package-kind} — Installs PhyML for maximum-likelihood tree inference from nucleotide or amino-acid alignments. *Recorded code update: 2022-08-04.*
+- [PhyNEST.jl](<https://github.com/sungsik-kong/PhyNEST.jl>) — Reads multilocus alignments and estimates maximum-composite-likelihood species networks from four-taxon site patterns. *Recorded code update: 2024-06-03.*
+- [PopGen.jl](<https://github.com/BioJulia/PopGen.jl>) — Provides population-genetics analysis in Julia. *Recorded code update: 2026-07-14.*
+- [PopGenCore.jl](<https://github.com/BioJulia/PopGenCore.jl>) — Provides population-genetics data types and file I/O used by PopGen.jl. *Recorded code update: 2026-07-14.*
+- [PopGenSims.jl](<https://github.com/pdimens/PopGenSims.jl>) — Simulates related and unrelated individuals from population-specific allele frequencies. *Recorded code update: 2026-07-14.*
+- [PottsEvolver.jl](<https://github.com/PierreBarrat/PottsEvolver.jl>) — Simulates protein evolution with a Potts model along lineages or tree branches. *Recorded code update: 2026-11-19.*
+- [ProgressiveAligner.jl](<https://github.com/latticetower/ProgressiveAligner.jl>) — Builds a guide tree with neighbor joining, UPGMA, or WPGMA and progressively aligns protein sequences. *Recorded code update: 2016-10-04.*
+- [QuartetNetworkGoodnessFit.jl](<https://github.com/JuliaPhylo/QuartetNetworkGoodnessFit.jl>) [JuliaPhylo]{.package-kind} — Measures the goodness of fit of a phylogenetic network to data on four-taxon subsets. *Recorded code update: 2026-06-22.*
+- [RAxML\_jll.jl](<https://github.com/JuliaBinaryWrappers/RAxML_jll.jl>) [binary wrapper]{.package-kind} — Installs standard RAxML v8 binaries for phylogenetic analysis and post-analysis of large phylogenies. *Recorded code update: 2022-08-03.*
+- [SeqEvol](<https://github.com/matteobisardi/SeqEvol>) — Evolves protein alignments with DCA-based Gibbs sampling and controllable selection pressure. *Recorded code update: 2023-02-03.*
+- [SeqGen\_jll.jl](<https://github.com/JuliaBinaryWrappers/SeqGen_jll.jl>) [binary wrapper]{.package-kind} — Installs Seq-Gen for Monte Carlo simulation of molecular sequence evolution along phylogenetic trees. *Recorded code update: 2022-03-16.*
+- [SeqSim.jl](<https://github.com/michaeltmeehan/SeqSim.jl>) — Simulates sequences and alignments along trees and writes FASTA, Nexus, and PHYLIP output. *Recorded code update: 2026-04-16.*
+- [SequenceMutationDistance.jl](<https://github.com/MurrellGroup/SequenceMutationDistance.jl>) — SequenceMutationDistance.jl: *Recorded code update: 2018-08-28.*
+- [SNaQ.jl](<https://github.com/JuliaPhylo/SNaQ.jl>) [JuliaPhylo]{.package-kind} — Estimates level-1 phylogenetic networks using maximum pseudolikelihood with numerical optimization of branch lengths and inheritance probabilities. *Recorded code update: 2026-09-10.*
+- [SubstitutionModels.jl](<https://github.com/BioJulia/SubstitutionModels.jl>) — Provides biological-sequence substitution models for sequence evolution, phylogenetics, and simulation. *Recorded code update: 2026-09-30.*
+- [SymbolicQuartetCF.jl](<https://github.com/sungsik-kong/SymbolicQuartetCF.jl>) — Studies identifiability of tree and network parameters with quartet concordance factors. *Recorded code update: 2026-06-04.*
+- [SymbolicQuartetNetworkCoal.jl](<https://github.com/akenglander/SymbolicQuartetNetworkCoal.jl>) — Derives quartet concordance-factor formulas under the network multispecies coalescent for identifiability studies. *Recorded code update: 2025-04-14.*
+- [Tapestree.jl](<https://github.com/ignacioq/Tapestree.jl>) — Analyzes diversification, trait, and biogeographic dynamics on phylogenies. *Recorded code update: 2026-07-01.*
+- [Taxonomies.jl](<https://github.com/EcoJulia/Taxonomies.jl>) — a prototype of a taxonomy system in julia *Recorded code update: 2021-05-25.*
+- [Taxonomy.jl](<https://github.com/banhbio/Taxonomy.jl>) — Handles the NCBI Taxonomy database with taxon traversal, name lookup, lineage, rank, and lowest-common-ancestor queries. *Recorded code update: 2026-07-09.*
+- [TikzQTrees.jl](<https://github.com/dharasim/TikzQTrees.jl>) — Plots trees with TikzPictures and the LaTeX tikz-qtree package. *Recorded code update: 2018-11-27.*
+- [TimeTrees.jl](<https://github.com/tgvaughan/TimeTrees.jl>) — Represents and manipulates fully resolved phylogenetic time trees, including non-contemporaneous leaves. *Recorded code update: 2016-04-08.*
+- [TractableTimeTreeDistributions.jl](<https://github.com/tochsner/TractableTimeTreeDistributions.jl>) — Calculates likelihoods, samples, credible regions, and point estimates for time-tree distributions. *Recorded code update: 2025-03-31.*
+- [TreeKnit.jl](<https://github.com/PierreBarrat/TreeKnit.jl>) — Infers ancestral reassortment graphs for segmented genomes such as human influenza. *Recorded code update: 2025-02-18.*
+- [TreeOfLife.jl](<https://github.com/Mikumikunisiteageru/TreeOfLife.jl>) — Parses and serializes cladograms and chronograms in Newick format. *Recorded code update: 2024-05-22.*
+- [TreeProcesses.jl](<https://github.com/skleinbo/TreeProcesses.jl>) — Simulates forward birth-death and Yule trees and backward coalescent trees. *Recorded code update: 2026-01-11.*
+- [TreeRecipe.jl](<https://github.com/JuliaAI/TreeRecipe.jl>) — Plots tree types that implement the AbstractTrees interface. *Recorded code update: 2023-11-02.*
+- [TreeSim.jl](<https://github.com/michaeltmeehan/TreeSim.jl>) — Represents, validates, traverses, and summarizes rooted trees for outbreak-modeling workflows. *Recorded code update: 2026-04-16.*
+- [TreeTools.jl](<https://github.com/PierreBarrat/TreeTools.jl>) — Reads and writes rooted phylogenetic or genealogical trees in Newick format. *Recorded code update: 2026-10-09.*
+- [Whale.jl](<https://github.com/arzwa/Whale.jl>) — Jointly infers gene-tree topologies and their reconciliations to a species tree. *Recorded code update: 2025-04-29.*
+
+## Other resources
+
+- [CRAN Phylogenetics Task View](https://cran.r-project.org/web/views/Phylogenetics.html)
+- [JuliaBioinformaticsJLLs catalogue](https://github.com/diegozea/JuliaBioinformaticsJLLs)
+- [JuliaPhylo organization](https://github.com/JuliaPhylo)
+- [JuliaPhylo analysis pipelines](https://juliaphylo.github.io/PhyloUtilities/)
+- [Comparative methods on networks tutorial](https://juliaphylo.github.io/networkPCM-tutorial/)
+
+[Back to the package overview](index.qmd#packages).

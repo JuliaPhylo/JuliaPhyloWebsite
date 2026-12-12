@@ -1,0 +1,58 @@
+{{# The generator supplies ordered sections and Markdown-safe package entries. #}}
+This index covers Julia packages and binary wrappers related to phylogenetics,
+organized by the task assignments recorded in the package inventory.
+The [CRAN Phylogenetics Task View](https://cran.r-project.org/web/views/Phylogenetics.html)
+provided the starting point for the task vocabulary.
+
+## Overview
+
+The inventory contains {{{ inventory_count }}} packages and binary wrappers.
+A package can appear under several tasks and is counted once in the alphabetical index.
+
+The [JuliaPhylo]{.package-kind} label identifies packages that belong
+to the [JuliaPhylo organization](https://github.com/JuliaPhylo).
+The [binary wrapper]{.package-kind} label identifies JLL packages
+(which allow Julia users to seamlessly use external libraries, such as RAxML,
+without needing to install and compile them from source).
+
+## Scope
+
+The focus is on Julia software and command-line programs packaged as Julia artifacts that support modeling and analyses for phylogenetics and phylogeny-based evolutionary studies.
+
+{{% for section in sections %}}
+{{% for alias_anchor in section.alias_anchors %}}
+{{{ alias_anchor }}}
+{{% end %}}
+
+{{{ section.heading_prefix }}} {{{ section.heading }}} {{{ section.anchor }}}
+
+{{% if section.is_leaf && isempty(section.entries) %}}
+No packages currently listed.
+
+{{% end %}}
+{{% for entry in section.entries %}}
+- {{{ entry.link }}}{{{ entry.badges }}} — {{% if isempty(entry.description) %}}No task description recorded.{{% else %}}{{{ entry.description }}}{{% end +%}}
+{{% end %}}
+
+{{% end %}}
+## Alphabetical index
+
+Descriptions and dates below report the supplied inventory data.
+A recorded code update is an observation about the software repository,
+not a live activity check or the date this page was generated.
+
+### Julia packages {#package-index}
+
+{{% for entry in packages %}}
+- {{{ entry.link }}}{{{ entry.badges }}} — {{% if isempty(entry.description) %}}No package description recorded.{{% else %}}{{{ entry.description }}}{{% end %}}{{% if !isempty(entry.activity) %}} *{{{ entry.activity }}}*{{% end +%}}
+{{% end %}}
+
+## Other resources
+
+- [CRAN Phylogenetics Task View](https://cran.r-project.org/web/views/Phylogenetics.html)
+- [JuliaBioinformaticsJLLs catalogue](https://github.com/diegozea/JuliaBioinformaticsJLLs)
+- [JuliaPhylo organization](https://github.com/JuliaPhylo)
+- [JuliaPhylo analysis pipelines](https://juliaphylo.github.io/PhyloUtilities/)
+- [Comparative methods on networks tutorial](https://juliaphylo.github.io/networkPCM-tutorial/)
+
+[Back to the package overview](index.qmd#packages).

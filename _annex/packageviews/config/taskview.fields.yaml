@@ -1,0 +1,149 @@
+fields:
+  - field: title
+    description: Full software name, including .jl where applicable.
+  - field: type
+    description: Inventory kind, either package or jll.
+  - field: message
+    description: General package description; null or empty means missing.
+  - field: url
+    description: Canonical software URL.
+  - field: version
+    description: Recorded software version, as a string or number.
+  - field: date-released
+    description: Recorded release date; 0000-00-00 means not officially released.
+  - field: registered
+    description: Whether the software is registered in Julia General.
+  - field: uuid
+    description: Package UUID, or notregistered when no registered UUID is available.
+  - field: task
+    description: Task assignments using the heading-bearing vocabulary below.
+  - field: date-curated
+    description: Human review date of this record; 0000-00-00 means not yet human-curated.
+  - field: date-updated
+    description: Recorded codebase update date, not a record edit or generation date.
+  - field: source-url
+    description: Original source URL for a binary wrapper.
+  - field: authors
+    description: Optional CFF-style author information.
+  - field: abstract
+    description: Optional longer package description.
+  - field: graphtype
+    description: Optional list of graph types supported by the software.
+
+  - field: phylogenies
+    description: Reading, manipulating, visualizing, comparing, and summarizing phylogenies.
+    task-view-heading: Phylogenies
+    children:
+      - field: read-phylogenies
+        description: Reading phylogenetic trees and networks.
+        task-view-heading: Reading phylogenies
+        aliases: [reading-trees]
+      - field: manipulate-phylogenies
+        description: Manipulating phylogenetic trees and networks.
+        task-view-heading: Manipulating phylogenies
+        aliases: [manipulating-trees]
+      - field: visualize-phylogenies
+        description: Visualizing phylogenetic trees and networks.
+        task-view-heading: Visualizing phylogenies
+        aliases: [visualizing-trees]
+      - field: compare-phylogenies
+        description: Comparing phylogenetic trees and networks.
+        task-view-heading: Comparing phylogenies
+        aliases: [comparing-trees]
+      - field: summarize-phylogenies
+        description: Summarizing phylogenies and samples of phylogenies.
+        task-view-heading: Summarizing phylogenies
+
+  - field: data-for-phylogenetics
+    description: Reading and summarizing data for phylogenetic analysis.
+    task-view-heading: Data for phylogenetics
+    children:
+      - field: read-alignments
+        description: Reading sequence alignments and matrices.
+        task-view-heading: Reading alignments and matrices
+        aliases: [reading-alignments]
+      - field: summary-statistics
+        description: Summary statistics for phylogenetic data.
+        task-view-heading: Summary statistics
+
+  - field: phylogeny-building
+    description: Simulating and inferring phylogenetic trees and networks.
+    task-view-heading: Phylogeny building
+    aliases: [tree-building]
+    children:
+      - field: simulate-phylogenies
+        description: Simulating phylogenetic trees and networks.
+        task-view-heading: Simulating phylogenies
+        aliases: [simulating-trees]
+      - field: infer-phylogenies
+        description: Inferring phylogenies from data.
+        task-view-heading: Inferring phylogenies
+        aliases: [inferring-trees]
+      - field: phylogenies-with-time
+        description: Estimating and using time on phylogenies.
+        task-view-heading: Phylogenies with time
+        aliases: [time-dimension]
+
+  - field: phylogenetic-comparative-methods
+    description: Studying traits and diversification with phylogenetic comparative methods.
+    task-view-heading: Phylogenetic comparative methods
+    aliases: [comparative-methods]
+    children:
+      - field: trait-evolution
+        description: Modeling and inferring trait evolution.
+        task-view-heading: Trait evolution
+      - field: trait-simulation
+        description: Simulating trait evolution on phylogenies.
+        task-view-heading: Trait simulation
+        aliases: [trait-simulations]
+      - field: diversification
+        description: Studying diversification using phylogenies.
+        task-view-heading: Diversification analysis
+
+  - field: phylogenetics-in-specific-fields
+    description: Applications of phylogenetics to particular research fields.
+    task-view-heading: Phylogenetics in specific fields
+    aliases: [specific-fields]
+    children:
+      - field: genetree-speciestree
+        description: Gene tree and species tree relationships.
+        task-view-heading: Gene trees and species trees
+      - field: species-delimitation
+        description: Delimiting species using phylogenetic information.
+        task-view-heading: Species delimitation
+      - field: gene-duplications
+        description: Studying gene duplication and gene family evolution.
+        task-view-heading: Gene duplications
+      - field: morphometrics
+        description: Morphometric analyses using phylogenetic information.
+        task-view-heading: Morphometrics
+      - field: time-series-and-paleontology
+        description: Time series and paleontological applications.
+        task-view-heading: Time series and paleontology
+        aliases: [paleontology]
+      - field: community-and-microbial-ecology
+        description: Community and microbial ecology applications.
+        task-view-heading: Community and microbial ecology
+        aliases: [community-ecology]
+      - field: phyloclimatic-modeling
+        description: Phyloclimatic modeling applications.
+        task-view-heading: Phyloclimatic modeling
+        aliases: [phyloclimatic]
+      - field: population-genetics
+        description: Population genetics applications.
+        task-view-heading: Population genetics
+      - field: phylogeography-and-biogeography
+        description: Phylogeographic and biogeographic applications.
+        task-view-heading: Phylogeography and biogeography
+        aliases: [biogeography]
+      - field: epidemiology
+        description: Epidemiological applications of phylogenetics.
+        task-view-heading: Epidemiology
+      - field: omics
+        description: Phylogenetic tools for omics research.
+        task-view-heading: Omics
+
+  - field: interact-with-external-resources
+    description: Interactions with external software and databases.
+    task-view-heading: Interactions with external software and databases
+    aliases: [external-software]
