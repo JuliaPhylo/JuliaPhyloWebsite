@@ -18,55 +18,62 @@ There are three steps to publish a new version of the website:
 3. Publish the website. 
 
 
-1. Edit the package records in [packagedata/](./packagedata/),
-   then regenerate `task-view.qmd`
-   with the Julia project in `_annex/packageviews/`. Its field vocabulary,
-   body template, and front matter template are editable inputs.
-   Package data fields are documented in
-   [packagedata-notes.md](./_annex/packageviews/docs/packagedata-notes.md)
-   and formalized in
-   [taskview.fields.yaml](./_annex/packageviews/config/taskview.fields.yaml).
-   Edit those inputs instead of the generated page.
+### Edit the package records
 
-   Install Julia 1.13.4 and instantiate the committed environment once:
+Edit the package records in [packagedata/](./packagedata/),
+then regenerate `task-view.qmd`
+with the Julia project in `_annex/packageviews/`. Its field vocabulary,
+body template, and front matter template are editable inputs.
+Package data fields are documented in
+[packagedata-notes.md](./_annex/packageviews/docs/packagedata-notes.md)
+and formalized in
+[taskview.fields.yaml](./_annex/packageviews/config/taskview.fields.yaml).
+Edit those inputs instead of the generated page.
 
-   ```sh
-   julia --project=_annex/packageviews/ -e 'using Pkg; Pkg.instantiate()'
-   ```
+Install Julia 1.13.4 and instantiate the committed environment once:
 
-   Generate the page from the repository root:
+```sh
+julia --project=_annex/packageviews/ -e 'using Pkg; Pkg.instantiate()'
+```
 
-   ```sh
-   julia --project=_annex/packageviews/ _annex/packageviews/src/generate_taskview.jl
-   ```
+Generate the page from the repository root:
 
-   Generation uses local files and makes no network requests.
-   The default log level is Info (`-vv`); use `-vvv` for Debug.
-   For identical bytes across runs, supply the same explicit local timestamp
-   with `--date-generated YYYY-MM-DDTHH:mm:ss`.
-   See [the template and vocabulary reference](_annex/packageviews/docs/taskview-template-schemes.md)
-   for path overrides, template syntax, field definitions, and publication counts.
+```sh
+julia --project=_annex/packageviews/ _annex/packageviews/src/generate_taskview.jl
+```
 
-2. Render the site locally to check that it's how you want it to be.
-   For this, run
+Generation uses local files and makes no network requests.
+The default log level is Info (`-vv`); use `-vvv` for Debug.
+For identical bytes across runs, supply the same explicit local timestamp
+with `--date-generated YYYY-MM-DDTHH:mm:ss`.
+See [the template and vocabulary reference](_annex/packageviews/docs/taskview-template-schemes.md)
+for path overrides, template syntax, field definitions, and publication counts.
 
-   ```sh
-   quarto render
-   ```
+### Render the site locally
 
-   This will create (or update) a `_site/` folder
-   (which should *not* be committed on the main branch).
-   Check it out by opening `_site/index.html` and `_site/task-view.html` in a browser.
+Render the site locally to check that it's how you want it to be.
+For this, run
 
-   Commit the `task-view.qmd` created in step 1 once you are happy
-   (on the main branch).
+```sh
+quarto render
+```
 
-3. When ready to publish a new version of the website, make
-   sure you are on the main branch then run:
-   ```sh
-   quarto publish gh-pages
-   ```
+This will create (or update) a `_site/` folder
+(which should *not* be committed on the main branch).
+Check it out by opening `_site/index.html` and `_site/task-view.html` in a browser.
 
+Commit the `task-view.qmd` created in step 1 once you are happy
+(on the main branch).
+
+### Publish
+
+When ready to publish a new version of the website, make
+sure you are on the main branch then run:
+```sh
+quarto publish gh-pages
+```
+
+<!--
 ## Verify generator changes
 
 Instantiate the test environment once, then run the suite:
@@ -82,3 +89,4 @@ Check Julia formatting with the pinned Runic version:
 julia --project=_annex/packageviews/test/ -m Runic --check \
   _annex/packageviews/src/ _annex/packageviews/test/
 ```
+-->
