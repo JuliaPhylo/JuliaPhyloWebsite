@@ -8,7 +8,6 @@ registered: true
 uuid: "2e4ec7c6-185f-4bfd-8419-ce336ea983f6"
 task:
   - phylogenies:
-    - compare-phylogenies: "clusters phylogenetic trees with K-means, hierarchical clustering, Gaussian mixtures, or DBSCAN."
-    - summarize-phylogenies: "summarizes structure among collections of phylogenetic trees with unsupervised learning."
-date-curated: "0000-00-00"
-date-updated: "2026-11-06"
+    - summarize-phylogenies: "summarizes a collection of phylogenetic trees with unsupervised learning, by clustering methods."
+date-curated: "2026-12-12"
+date-updated: "2026-12-03"
