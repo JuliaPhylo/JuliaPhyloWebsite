@@ -12,7 +12,7 @@ body:
     id: title
     attributes:
       label: Software Title
-      description: The official name of the software.
+      description: The official name of the software, including the ending `.jl`.
       placeholder: e.g., MyPackage.jl
     validations:
       required: true
@@ -34,14 +34,14 @@ body:
       options:
         - package
         - jll
-        - Other/not listed
+        - other (not included in the task view at the moment)
     validations:
       required: true
 
   - type: input
     id: url
     attributes:
-      label: URL where the software is located
+      label: URL where the software source code is located
       description: Must start with https://, http://, ftp://, or sftp://.
     validations:
       required: true
@@ -59,7 +59,7 @@ body:
     id: date-released
     attributes:
       label: Release Date
-      description: Date the software at this version was released. Format `YYYY-MM-DD`.
+      description: Date when the software was released, at this version above. Format `YYYY-MM-DD`.
     validations:
       required: true
 
@@ -88,8 +88,13 @@ body:
       value: |
         ---
         ## Task Classifications
-        For each relevant task category below, list the subtasks and their one-line descriptions. Leave blank if the software does not perform tasks in that category.
-        Each subtask and one-line description should be its own line with the formatting `sub-task: "description"`. For example:
+        For each relevant task category below, list the relevant subtask(s) and a one-line description. Leave blank if the software does not perform tasks in that category.
+        Each subtask and one-line description should be on its own line with the formatting
+
+        `sub-task: "description"`
+
+        For example:
+
         `manipulate-phylogenies`: "read and write trees and networks"
         
         If a specific subtask is not listed in the "current subtasks" please include it and maintainers will review the subtask.
@@ -175,8 +180,7 @@ body:
         - label: network
         - label: split network
         - label: admixture graph
-        - label: ARG
-        - label: ancestral recombination graph
+        - label: ancestral recombination graph (ARG)
         - label: mutation tree
         - label: transmission tree
         - label: unrooted
@@ -189,7 +193,7 @@ body:
     attributes:
       label: Abstract
       description: A longer summary of what the software does, complementing the one-line message.
-      placeholder: Provide a detailed summary of features, algorithms, or empirical applications...
+      placeholder: Optional summary of features, algorithms, or empirical applications...
     validations:
       required: false
 
@@ -197,7 +201,7 @@ body:
     id: source-url
     attributes:
       label: Source URL 
-      description: For binary wrappers (jll), enter the URL of the source code from which binaries are built.
+      description: For binary wrappers (jll), enter the URL of the source code from which binaries are built (optional but highly desirable).
     validations:
       required: false
 
