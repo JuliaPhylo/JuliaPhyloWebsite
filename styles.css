@@ -295,6 +295,20 @@ h1, h2, h3 {
   white-space: nowrap;
 }
 
+.package-date {
+  display: inline-block;
+  margin: 0 0.14rem;
+  padding: 0.04rem 0.43rem;
+  color: #705224;
+  background: #fff8e8;
+  border: 1px solid #e9d4a6;
+  border-radius: 4px;
+  font-size: 0.74em;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
 .package-inactive {
   color: #705224;
   background: #fff8e8;

@@ -22,7 +22,8 @@ end
 function prepare_entry(record::R, description::Union{Nothing, AbstractString} = record.description)::PackageEntry{R} where {R <: PackageRecord}
     marker = "<!-- packageviews:$(record.id) -->"
     link = marker * "[$(markdown_text(record.title))](<$(markdown_url(record.url))>)"
-    badges = record.kind == "jll" ? " [binary wrapper]{.package-kind}" : ""
+    badges  = (isnothing(record.date_released) ? "" : " [$(record.date_released)]{.package-date}")
+    badges *= record.kind == "jll" ? " [binary wrapper]{.package-kind}" : ""
     occursin(r"^https?://github\.com/JuliaPhylo/"i, record.url) &&
         (badges *= " [JuliaPhylo]{.package-kind}")
     activity = record.date_updated === nothing || record.date_updated == "0000-00-00" ?

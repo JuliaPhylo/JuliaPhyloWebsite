@@ -9,6 +9,9 @@ provided the starting point for the task vocabulary.
 The inventory contains {{{ inventory_count }}} packages and binary wrappers.
 A package can appear under several tasks and is counted once in the alphabetical index.
 
+The [date]{.package-date} gives the date of the last package release.
+If not date is given, the package is still under development without
+a first release (or it is unknown).
 The [JuliaPhylo]{.package-kind} label identifies packages that belong
 to the [JuliaPhylo organization](https://github.com/JuliaPhylo).
 The [binary wrapper]{.package-kind} label identifies JLL packages

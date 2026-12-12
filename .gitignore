@@ -109,7 +109,7 @@ poetry.lock
 # For packages or "dynamic replicability";
 # For full static replicable snapshot running,
 # this needs to be committed
-Manifest.toml
+**/Manifest.toml
 
 # Julia compiled packages (cache)
 .julia/compiled/

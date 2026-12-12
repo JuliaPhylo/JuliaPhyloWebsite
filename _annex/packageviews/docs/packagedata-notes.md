@@ -46,7 +46,8 @@ Other required fields:
 - `date-released`: date the software (at that version) was released.
   format: "yyyy-mm-dd".
   "0000-00-00" if the version is still in development and not officially released.
-  Null means the release date is not recorded.
+  Null means the release date is not recorded,
+  or that there is no official release yet (equivalent to "0000-00-00").
 - `registered`: boolean.
   true if the software is in the general julia registry, which is here:
   "https://github.com/JuliaRegistries/General"
