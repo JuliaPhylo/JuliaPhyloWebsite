@@ -30,7 +30,7 @@ and formalized in
 [taskview.fields.yaml](./_annex/packageviews/config/taskview.fields.yaml).
 Edit those inputs instead of the generated page.
 
-Install Julia 1.13.4 and instantiate the committed environment once:
+Install Julia if needed, and then instantiate the committed environment once:
 
 ```sh
 julia --project=_annex/packageviews/ -e 'using Pkg; Pkg.instantiate()'
