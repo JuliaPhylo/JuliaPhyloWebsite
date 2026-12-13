@@ -1,13 +1,19 @@
 {{# The generator supplies ordered sections and Markdown-safe package entries. #}}
+
+### Scope
+
 This index covers Julia packages and binary wrappers related to phylogenetics,
-organized by the task assignments recorded in the package inventory.
+organized by tasks that each package can perform.
 The [CRAN Phylogenetics Task View](https://cran.r-project.org/web/views/Phylogenetics.html)
 provided the starting point for the task vocabulary.
 
-## Overview
+The focus is on Julia software and command-line programs packaged as Julia artifacts that support modeling and analyses for phylogenetics and phylogeny-based evolutionary studies.
+
+### Overview
 
 The inventory contains {{{ inventory_count }}} packages and binary wrappers.
-A package can appear under several tasks and is counted once in the alphabetical index.
+A package can appear under several tasks,
+and each package is listed once in the alphabetical index.
 
 The [date]{.package-date} gives the date of the last package release.
 If not date is given, the package is still under development without
@@ -18,9 +24,7 @@ The [binary wrapper]{.package-kind} label identifies JLL packages
 (which allow Julia users to seamlessly use external libraries, such as RAxML,
 without needing to install and compile them from source).
 
-## Scope
-
-The focus is on Julia software and command-line programs packaged as Julia artifacts that support modeling and analyses for phylogenetics and phylogeny-based evolutionary studies.
+## Listing by tasks
 
 {{% for section in sections %}}
 {{% for alias_anchor in section.alias_anchors %}}
@@ -38,6 +42,7 @@ No packages currently listed.
 {{% end %}}
 
 {{% end %}}
+
 ## Alphabetical index
 
 Descriptions and dates below report the supplied inventory data.

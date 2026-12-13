@@ -36,7 +36,7 @@ function prepare_entry(record::R, description::Union{Nothing, AbstractString} = 
     )
 end
 
-function prepare_sections(fields::AbstractVector{FieldSpec}, records::AbstractVector{R}, level::Int = 2)::Vector{TaskSection{R}} where {R <: PackageRecord}
+function prepare_sections(fields::AbstractVector{FieldSpec}, records::AbstractVector{R}, level::Int = 3)::Vector{TaskSection{R}} where {R <: PackageRecord}
     sections = TaskSection{R}[]
     for field in fields
         field.heading === nothing && continue
