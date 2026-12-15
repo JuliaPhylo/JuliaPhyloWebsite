@@ -1,6 +1,6 @@
 # Task view generation
 
-The Julia project in `_annex/packageviews/` generates `task-view.qmd` directly.
+The Julia project in `_websiteadmin/packageviews/` generates `task-view.qmd` directly.
 Documenter.jl is not involved; Quarto renders the resulting document.
 
 ## Command and inputs
@@ -8,16 +8,16 @@ Documenter.jl is not involved; Quarto renders the resulting document.
 From the repository root:
 
 ```sh
-julia --project=_annex/packageviews/ _annex/packageviews/src/generate_taskview.jl [options]
+julia --project=_websiteadmin/packageviews/ _websiteadmin/packageviews/src/generate_taskview.jl [options]
 ```
 
 | Option | Default |
 | --- | --- |
 | `--output` | `task-view.qmd` |
 | `--data-source` | `packagedata/` |
-| `--fields-config` | `_annex/packageviews/config/taskview.fields.yaml` |
-| `--body-template` | `_annex/packageviews/templates/_task-view.qmd` |
-| `--frontmatter-template` | `_annex/packageviews/templates/_task-view.frontmatter.yaml` |
+| `--fields-config` | `_websiteadmin/config/taskview.fields.yaml` |
+| `--body-template` | `_websiteadmin/packageviews/templates/_task-view.qmd` |
+| `--frontmatter-template` | `_websiteadmin/packageviews/templates/_task-view.frontmatter.yaml` |
 | `--date-generated` | Current local time, to the second |
 | `-v`, `-vv`, `-vvv` | `-vv`, Info logging |
 | `--quiet` | Disabled; enables error-only logging |

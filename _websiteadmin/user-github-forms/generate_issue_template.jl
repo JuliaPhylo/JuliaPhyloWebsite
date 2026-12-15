@@ -2,7 +2,7 @@
 
 using YAML
 
-const VOCAB_PATH = "_annex/packageviews/config/taskview.fields.yaml"
+const VOCAB_PATH = "_websiteadmin/config/taskview.fields.yaml"
 const OUTPUT_PATH = ".github/ISSUE_TEMPLATE/software.yml"
 
 struct VocabField

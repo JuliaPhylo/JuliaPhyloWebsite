@@ -29,13 +29,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.julia
-          key: julia-${{ runner.os }}-${{ hashFiles('_annex/packageviews/Manifest.toml') }}
+          key: julia-${{ runner.os }}-${{ hashFiles('_websiteadmin/packageviews/Manifest.toml') }}
           restore-keys: |
             julia-${{ runner.os }}-
 
       - name: Install dependencies
         run: |
-          cd _annex/packageviews
+          cd _websiteadmin/packageviews
           julia --project -e 'using Pkg; Pkg.instantiate()'
 
       - name: Fetch issue form responses
@@ -72,7 +72,7 @@ jobs:
       - name: Generate software YAML
         run: |
           cd ${{ github.workspace }}
-          julia --project=_annex/packageviews scripts/generate_software_yaml.jl
+          julia --project=_websiteadmin/packageviews _websiteadmin/user-github-forms/generate_software_yaml.jl
 
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v5

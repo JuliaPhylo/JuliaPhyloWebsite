@@ -124,7 +124,7 @@ function build_task_hierarchy(fields::Vector{VocabField})
 end
 
 function main()
-    vocab_path = get(ENV, "VOCAB_PATH", "_annex/packageviews/config/taskview.fields.yaml")
+    vocab_path = get(ENV, "VOCAB_PATH", "_websiteadmin/config/taskview.fields.yaml")
     fields, graphtype_keywords = load_vocabulary(vocab_path)
     leaf_tasks, parent_to_children, field_to_heading = build_task_hierarchy(fields)
 

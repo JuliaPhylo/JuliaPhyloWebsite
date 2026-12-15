@@ -22,31 +22,31 @@ There are three steps to publish a new version of the website:
 
 Edit the package records in [packagedata/](./packagedata/),
 then regenerate `task-view.qmd`
-with the Julia project in `_annex/packageviews/`. Its field vocabulary,
+with the Julia project in `_websiteadmin/packageviews/`. Its field vocabulary,
 body template, and front matter template are editable inputs.
 Package data fields are documented in
-[packagedata-notes.md](./_annex/packageviews/docs/packagedata-notes.md)
+[packagedata-notes.md](./_websiteadmin/packageviews/docs/packagedata-notes.md)
 and formalized in
-[taskview.fields.yaml](./_annex/packageviews/config/taskview.fields.yaml).
+[taskview.fields.yaml](./_websiteadmin/config/taskview.fields.yaml).
 Edit those inputs instead of the generated page.
 
 Install Julia if needed, and then instantiate the committed environment once:
 
 ```sh
-julia --project=_annex/packageviews/ -e 'using Pkg; Pkg.instantiate()'
+julia --project=_websiteadmin/packageviews/ -e 'using Pkg; Pkg.instantiate()'
 ```
 
 Generate the page from the repository root:
 
 ```sh
-julia --project=_annex/packageviews/ _annex/packageviews/src/generate_taskview.jl
+julia --project=_websiteadmin/packageviews/ _websiteadmin/packageviews/src/generate_taskview.jl
 ```
 
 Generation uses local files and makes no network requests.
 The default log level is Info (`-vv`); use `-vvv` for Debug.
 For identical bytes across runs, supply the same explicit local timestamp
 with `--date-generated YYYY-MM-DDTHH:mm:ss`.
-See [the template and vocabulary reference](_annex/packageviews/docs/taskview-template-schemes.md)
+See [the template and vocabulary reference](_websiteadmin/packageviews/docs/taskview-template-schemes.md)
 for path overrides, template syntax, field definitions, and publication counts.
 
 ### Render the site locally
@@ -79,14 +79,14 @@ quarto publish gh-pages
 Instantiate the test environment once, then run the suite:
 
 ```sh
-julia --project=_annex/packageviews/test/ -e 'using Pkg; Pkg.instantiate()'
-julia --project=_annex/packageviews/test/ _annex/packageviews/test/runtests.jl
+julia --project=_websiteadmin/packageviews/test/ -e 'using Pkg; Pkg.instantiate()'
+julia --project=_websiteadmin/packageviews/test/ _websiteadmin/packageviews/test/runtests.jl
 ```
 
 Check Julia formatting with the pinned Runic version:
 
 ```sh
-julia --project=_annex/packageviews/test/ -m Runic --check \
-  _annex/packageviews/src/ _annex/packageviews/test/
+julia --project=_websiteadmin/packageviews/test/ -m Runic --check \
+  _websiteadmin/packageviews/src/ _websiteadmin/packageviews/test/
 ```
 -->
