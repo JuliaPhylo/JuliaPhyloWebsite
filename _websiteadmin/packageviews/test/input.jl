@@ -4,10 +4,11 @@
     @test_throws ArgumentError PackageViews.parse_yaml_mapping("- a\n", "sequence")
     @test PackageViews.parse_yaml_mapping("date: 0000-00-00\n", "date")["date"] == "0000-00-00"
     fields = PackageViews.load_fields(FIELDS_PATH)
-    task_fields = filter(field -> field.heading !== nothing, fields)
-    @test first(task_fields).field == "phylogenies"
-    @test first(first(task_fields).children).field == "read-phylogenies"
-    @test last(task_fields).field == "interact-with-external-resources"
+    # Filter for parent tasks (those with children), excluding graphtype which has heading but no children
+    parent_tasks = filter(field -> field.heading !== nothing && !isempty(field.children), fields)
+    @test first(parent_tasks).field == "phylogenies"
+    @test first(first(parent_tasks).children).field == "read-phylogenies"
+    @test last(parent_tasks).field == "phylogenetics-in-specific-fields"
     mktempdir() do directory
         config = joinpath(directory, "fields.yaml")
         for invalid in [

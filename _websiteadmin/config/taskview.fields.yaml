@@ -29,31 +29,7 @@ fields:
     description: Optional longer package description.
   - field: graphtype
     description: Optional list of graph types supported by the software.
-    children:
-      - field: tree
-        description: Standard bifurcating phylogenetic tree.
-      - field: network
-        description: Phylogenetic network with reticulation events.
-      - field: split-network
-        description: Split network representing conflicting phylogenetic signals.
-      - field: admixture-graph
-        description: Admixture graph modeling population mixtures.
-      - field: arg
-        description: Ancestral recombination graph.
-      - field: ancestral-recombination-graph
-        description: Ancestral recombination graph (full name).
-      - field: mutation-tree
-        description: Mutation tree for somatic evolution.
-      - field: transmission-tree
-        description: Transmission tree for epidemiological inference.
-      - field: unrooted
-        description: Unrooted tree or network.
-      - field: semidirected
-        description: Semidirected graph (partially rooted).
-      - field: rooted
-        description: Rooted tree or network with ancestral direction.
-      - field: multirooted
-        description: Multiple roots (e.g., multiple independent lineages).
+    task-view-heading: Graph Types
 
   - field: phylogenies
     description: Reading, manipulating, visualizing, comparing, and summarizing phylogenies.

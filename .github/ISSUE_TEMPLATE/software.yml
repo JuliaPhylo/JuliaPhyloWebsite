@@ -118,44 +118,16 @@ body:
       description: "Comma or newline separated author names"
       placeholder: "Jane Doe, John Smith"
 
-  - type: checkboxes
-    id: graph-types
+  - type: markdown
     attributes:
-      label: "Graph Types Handled"
-      description: "Select the types of graphs the software can handle"
-      options:
-        - label: "tree"
-        - label: "network"
-        - label: "split-network"
-        - label: "admixture-graph"
-        - label: "arg"
-        - label: "ancestral-recombination-graph"
-        - label: "mutation-tree"
-        - label: "transmission-tree"
-        - label: "unrooted"
-        - label: "semidirected"
-        - label: "rooted"
-        - label: "multirooted"
+      value: |
+        ## Tasks and Subtasks
+        Select the tasks your software performs. Each section below corresponds to a task category from the Phylogenetics task view vocabulary. Enter a description for each task your software handles.
 
   - type: markdown
     attributes:
       value: |
-        ## Additional Tasks / Graph Types
-        If your software handles tasks or graph types not listed above, describe them here. This will be included in the PR for reviewer consideration.
-
-  - type: textarea
-    id: additional-tasks
-    attributes:
-      label: "Additional Tasks / Graph Types"
-      description: "Describe any tasks or graph types not covered by the vocabulary above"
-      placeholder: "e.g., Custom tree reconciliation method; handles phylogenetic networks with branch lengths..."
-    validations:
-      required: false
-
-  - type: markdown
-    attributes:
-      value: |
-        ## Phylogenies
+        ### Phylogenies
 
   - type: textarea
     id: read-phylogenies
@@ -205,7 +177,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        ## Data for phylogenetics
+        ### Data for phylogenetics
 
   - type: textarea
     id: read-alignments
@@ -228,7 +200,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        ## Phylogeny building
+        ### Phylogeny building
 
   - type: textarea
     id: simulate-phylogenies
@@ -260,7 +232,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        ## Phylogenetic comparative methods
+        ### Phylogenetic comparative methods
 
   - type: textarea
     id: trait-evolution
@@ -292,7 +264,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        ## Phylogenetics in specific fields
+        ### Phylogenetics in specific fields
 
   - type: textarea
     id: genetree-speciestree
@@ -396,7 +368,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        ## Interactions with external software and databases
+        ### Interactions with external software and databases
 
   - type: textarea
     id: interact-with-external-resources
@@ -404,6 +376,61 @@ body:
       label: "Interactions with external software and databases"
       description: "Interactions with external software and databases."
       placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Additional Tasks / Subtasks
+        If your software performs tasks or subtasks not listed above, describe them here. Use one line per task. Format: "Task category: Description of what the software does"
+
+  - type: textarea
+    id: additional-tasks
+    attributes:
+      label: "Additional Tasks / Subtasks"
+      description: "Enter any tasks or subtasks not covered by the vocabulary above, one per line"
+      placeholder: "e.g., Custom tree reconciliation method; handles phylogenetic networks with branch lengths..."
+    validations:
+      required: false
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Graph Types Handled
+        Select the types of graphs the software can handle from the standard vocabulary below.
+
+  - type: checkboxes
+    id: graph-types
+    attributes:
+      label: "Graph Types Handled"
+      description: "Select all graph types the software supports from the standard vocabulary"
+      options:
+        - label: "tree — Standard bifurcating phylogenetic tree"
+        - label: "network — Phylogenetic network with reticulation events"
+        - label: "split-network — Split network representing conflicting phylogenetic signals"
+        - label: "admixture-graph — Admixture graph modeling population mixtures"
+        - label: "arg — Ancestral recombination graph"
+        - label: "ancestral-recombination-graph — Ancestral recombination graph (full name)"
+        - label: "mutation-tree — Mutation tree for somatic evolution"
+        - label: "transmission-tree — Transmission tree for epidemiological inference"
+        - label: "unrooted — Unrooted tree or network"
+        - label: "semidirected — Semidirected graph (partially rooted)"
+        - label: "rooted — Rooted tree or network with ancestral direction"
+        - label: "multirooted — Multiple roots (e.g., multiple independent lineages)"
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Additional Graph Types
+        If your software handles graph types not in the standard vocabulary above, list them here as a comma-separated list.
+
+  - type: input
+    id: graph-types-open
+    attributes:
+      label: "Additional Graph Types"
+      description: "Comma-separated list of custom graph types not in the standard vocabulary"
+      placeholder: "e.g., phylogenetic-forest, gene-tree, custom-network-type"
     validations:
       required: false
 

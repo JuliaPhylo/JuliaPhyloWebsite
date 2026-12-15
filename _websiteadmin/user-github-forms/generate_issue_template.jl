@@ -1,8 +1,11 @@
 #!/usr/bin/env julia
 
 using YAML
+using CSV
+using DataFrames
 
 const VOCAB_PATH = "_websiteadmin/config/taskview.fields.yaml"
+const GRAPHTYPE_CSV_PATH = "_websiteadmin/config/graphtype_keywords.csv"
 const OUTPUT_PATH = ".github/ISSUE_TEMPLATE/software.yml"
 
 struct VocabField
@@ -26,14 +29,14 @@ end
 function load_vocabulary(path::String)
     data = YAML.load_file(path)
     fields = [parse_vocab_field(f) for f in data["fields"]]
-    # Extract graphtype keywords from the graphtype field's children
-    graphtype_idx = findfirst(f -> f.field == "graphtype", fields)
-    graphtype_keywords = if graphtype_idx !== nothing
-        [c.field for c in fields[graphtype_idx].children]
-    else
-        String[]
-    end
-    return fields, graphtype_keywords
+    return fields
+end
+
+function load_graphtype_keywords(path::String)
+    df = CSV.read(path, DataFrame)
+    keywords = df.keyword |> collect
+    descriptions = Dict(zip(df.keyword, df.description))
+    return keywords, descriptions
 end
 
 function collect_leaf_tasks(fields::Vector{VocabField})
@@ -62,7 +65,8 @@ function collect_standalone_leaf_tasks(fields::Vector{VocabField})
     standalone = VocabField[]
     for f in fields
         # Only consider top-level fields that have a heading but no children
-        if f.task_view_heading !== nothing && isempty(f.children)
+        # Exclude graphtype since it's handled separately via CSV
+        if f.task_view_heading !== nothing && isempty(f.children) && f.field != "graphtype"
             push!(standalone, f)
         end
         # Don't recurse into children - those are handled by parent_tasks
@@ -77,7 +81,8 @@ function escape_yaml_string(s::String)
 end
 
 function generate_issue_template()
-    fields, graphtype_keywords = load_vocabulary(VOCAB_PATH)
+    fields = load_vocabulary(VOCAB_PATH)
+    graphtype_keywords, graphtype_descriptions = load_graphtype_keywords(GRAPHTYPE_CSV_PATH)
     leaf_tasks = collect_leaf_tasks(fields)
     parent_tasks = collect_parent_tasks(fields)
     standalone_tasks = collect_standalone_leaf_tasks(fields)
@@ -205,37 +210,20 @@ function generate_issue_template()
     println(io, "      description: \"Comma or newline separated author names\"")
     println(io, "      placeholder: \"Jane Doe, John Smith\"")
     println(io, "")
-    println(io, "  - type: checkboxes")
-    println(io, "    id: graph-types")
-    println(io, "    attributes:")
-    println(io, "      label: \"Graph Types Handled\"")
-    println(io, "      description: \"Select the types of graphs the software can handle\"")
-    println(io, "      options:")
-     for kw in graphtype_keywords
-         println(io, "        - label: \"$(escape_yaml_string(kw))\"")
-     end
-     println(io, "")
-     println(io, "  - type: markdown")
-     println(io, "    attributes:")
-     println(io, "      value: |")
-     println(io, "        ## Additional Tasks / Graph Types")
-     println(io, "        If your software handles tasks or graph types not listed above, describe them here. This will be included in the PR for reviewer consideration.")
-     println(io, "")
-     println(io, "  - type: textarea")
-     println(io, "    id: additional-tasks")
-     println(io, "    attributes:")
-     println(io, "      label: \"Additional Tasks / Graph Types\"")
-     println(io, "      description: \"Describe any tasks or graph types not covered by the vocabulary above\"")
-     println(io, "      placeholder: \"e.g., Custom tree reconciliation method; handles phylogenetic networks with branch lengths...\"")
-     println(io, "    validations:")
-     println(io, "      required: false")
-     println(io, "")
 
-     for (parent_key, parent_heading, children) in parent_tasks
+    # Tasks and Subtasks section
+    println(io, "  - type: markdown")
+    println(io, "    attributes:")
+    println(io, "      value: |")
+    println(io, "        ## Tasks and Subtasks")
+    println(io, "        Select the tasks your software performs. Each section below corresponds to a task category from the Phylogenetics task view vocabulary. Enter a description for each task your software handles.")
+    println(io, "")
+
+    for (parent_key, parent_heading, children) in parent_tasks
         println(io, "  - type: markdown")
         println(io, "    attributes:")
         println(io, "      value: |")
-        println(io, "        ## $(escape_yaml_string(parent_heading))")
+        println(io, "        ### $(escape_yaml_string(parent_heading))")
         println(io, "")
         for child in children
             println(io, "  - type: textarea")
@@ -254,7 +242,7 @@ function generate_issue_template()
         println(io, "  - type: markdown")
         println(io, "    attributes:")
         println(io, "      value: |")
-        println(io, "        ## $(escape_yaml_string(task.task_view_heading))")
+        println(io, "        ### $(escape_yaml_string(task.task_view_heading))")
         println(io, "")
         println(io, "  - type: textarea")
         println(io, "    id: $(task.field)")
@@ -266,6 +254,60 @@ function generate_issue_template()
         println(io, "      required: false")
         println(io, "")
     end
+
+    # Open-ended task/subtask entry
+    println(io, "  - type: markdown")
+    println(io, "    attributes:")
+    println(io, "      value: |")
+    println(io, "        ## Additional Tasks / Subtasks")
+    println(io, "        If your software performs tasks or subtasks not listed above, describe them here. Use one line per task. Format: \"Task category: Description of what the software does\"")
+    println(io, "")
+    println(io, "  - type: textarea")
+    println(io, "    id: additional-tasks")
+    println(io, "    attributes:")
+    println(io, "      label: \"Additional Tasks / Subtasks\"")
+    println(io, "      description: \"Enter any tasks or subtasks not covered by the vocabulary above, one per line\"")
+    println(io, "      placeholder: \"e.g., Custom tree reconciliation method; handles phylogenetic networks with branch lengths...\"")
+    println(io, "    validations:")
+    println(io, "      required: false")
+    println(io, "")
+
+    # Graph Type Checkboxes (from CSV)
+    println(io, "  - type: markdown")
+    println(io, "    attributes:")
+    println(io, "      value: |")
+    println(io, "        ## Graph Types Handled")
+    println(io, "        Select the types of graphs the software can handle from the standard vocabulary below.")
+    println(io, "")
+    println(io, "  - type: checkboxes")
+    println(io, "    id: graph-types")
+    println(io, "    attributes:")
+    println(io, "      label: \"Graph Types Handled\"")
+    println(io, "      description: \"Select all graph types the software supports from the standard vocabulary\"")
+    println(io, "      options:")
+    for kw in graphtype_keywords
+        desc = get(graphtype_descriptions, kw, "")
+        label = isempty(desc) ? kw : "$kw — $desc"
+        println(io, "        - label: \"$(escape_yaml_string(label))\"")
+    end
+    println(io, "")
+
+    # Open-ended graph type keywords
+    println(io, "  - type: markdown")
+    println(io, "    attributes:")
+    println(io, "      value: |")
+    println(io, "        ## Additional Graph Types")
+    println(io, "        If your software handles graph types not in the standard vocabulary above, list them here as a comma-separated list.")
+    println(io, "")
+    println(io, "  - type: input")
+    println(io, "    id: graph-types-open")
+    println(io, "    attributes:")
+    println(io, "      label: \"Additional Graph Types\"")
+    println(io, "      description: \"Comma-separated list of custom graph types not in the standard vocabulary\"")
+    println(io, "      placeholder: \"e.g., phylogenetic-forest, gene-tree, custom-network-type\"")
+    println(io, "    validations:")
+    println(io, "      required: false")
+    println(io, "")
 
     mkpath(dirname(OUTPUT_PATH))
     write(OUTPUT_PATH, String(take!(io)))

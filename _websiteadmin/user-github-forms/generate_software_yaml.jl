@@ -1,6 +1,8 @@
 #!/usr/bin/env julia
 
 using YAML
+using CSV
+using DataFrames
 
 function escape_yaml_str(s::AbstractString)
     s_clean = replace(String(s), "\\" => "\\\\", "\"" => "\\\"", "\r\n" => " ", "\n" => " ")
@@ -69,14 +71,13 @@ end
 function load_vocabulary(path::String)
     data = YAML.load_file(path)
     fields = [parse_vocab_field(f) for f in data["fields"]]
-    # Extract graphtype keywords from the graphtype field's children
-    graphtype_idx = findfirst(f -> f.field == "graphtype", fields)
-    graphtype_keywords = if graphtype_idx !== nothing
-        [c.field for c in fields[graphtype_idx].children]
-    else
-        String[]
-    end
-    return fields, graphtype_keywords
+    return fields
+end
+
+function load_graphtype_keywords(path::String)
+    df = CSV.read(path, DataFrame)
+    keywords = df.keyword |> collect
+    return keywords
 end
 
 function collect_leaf_tasks(fields::Vector{VocabField})
@@ -125,7 +126,9 @@ end
 
 function main()
     vocab_path = get(ENV, "VOCAB_PATH", "_websiteadmin/config/taskview.fields.yaml")
-    fields, graphtype_keywords = load_vocabulary(vocab_path)
+    graphtype_csv_path = get(ENV, "GRAPHTYPE_CSV_PATH", "_websiteadmin/config/graphtype_keywords.csv")
+    fields = load_vocabulary(vocab_path)
+    graphtype_keywords = load_graphtype_keywords(graphtype_csv_path)
     leaf_tasks, parent_to_children, field_to_heading = build_task_hierarchy(fields)
 
     # Read required fields from environment
@@ -161,7 +164,7 @@ function main()
     date_updated = clean_field(get(ENV, "INPUT_DATE-UPDATED", ""))
     authors = parse_authors(clean_field(get(ENV, "INPUT_AUTHORS", "")))
 
-    # Read graph types (checkboxes come as comma-separated or space-separated)
+    # Read graph types from checkboxes (comma-separated or space-separated)
     graph_types_raw = clean_field(get(ENV, "INPUT_GRAPH-TYPES", ""))
     graph_types = String[]
     if !isempty(graph_types_raw)
@@ -170,9 +173,23 @@ function main()
             !isempty(gt) && push!(graph_types, gt)
         end
     end
-    # Validate against known keywords
+
+    # Read additional graph types from open-ended field (comma-separated)
+    graph_types_open_raw = clean_field(get(ENV, "INPUT_GRAPH-TYPES-OPEN", ""))
+    graph_types_open = String[]
+    if !isempty(graph_types_open_raw)
+        for gt in split(graph_types_open_raw, ",")
+            gt = strip(gt)
+            !isempty(gt) && push!(graph_types_open, gt)
+        end
+    end
+
+    # Validate checkbox graph types against known keywords
     valid_graph_types = Set(graphtype_keywords)
     graph_types = filter(gt -> gt in valid_graph_types, graph_types)
+
+    # Combine checkbox and open-ended graph types (deduplicate)
+    all_graph_types = unique(vcat(graph_types, graph_types_open))
 
     # Read additional tasks (open-ended field)
     additional_tasks = clean_field(get(ENV, "INPUT_ADDITIONAL-TASKS", ""))
@@ -238,9 +255,9 @@ function main()
     if !isempty(abstract_text)
         push!(out_lines, "abstract: $(escape_yaml_str(abstract_text))")
     end
-    if !isempty(graph_types)
+    if !isempty(all_graph_types)
         push!(out_lines, "graphtype:")
-        for gt in graph_types
+        for gt in all_graph_types
             push!(out_lines, "  - $(escape_yaml_str(gt))")
         end
     end
@@ -249,6 +266,10 @@ function main()
         for author in authors
             push!(out_lines, "  - name: $(escape_yaml_str(author))")
         end
+    end
+
+    if !isempty(additional_tasks)
+        push!(out_lines, "additional-tasks: $(escape_yaml_str(additional_tasks))")
     end
 
     out_dir = get(ENV, "OUTPUT_DIR", ".")

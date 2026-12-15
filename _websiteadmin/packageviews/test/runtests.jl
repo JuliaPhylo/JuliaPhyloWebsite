@@ -4,7 +4,7 @@ using Logging: Debug, Error, Info, Warn, NullLogger, with_logger
 
 const PROJECT_HOME = dirname(@__DIR__)
 const REPOSITORY = normpath(joinpath(PROJECT_HOME, "..", ".."))
-const FIELDS_PATH = joinpath(PROJECT_HOME, "config", "taskview.fields.yaml")
+const FIELDS_PATH = joinpath(REPOSITORY, "_websiteadmin", "config", "taskview.fields.yaml")
 const BODY_PATH = joinpath(PROJECT_HOME, "templates", "_task-view.qmd")
 const FRONTMATTER_PATH = joinpath(PROJECT_HOME, "templates", "_task-view.frontmatter.yaml")
 const SCRIPT_PATH = joinpath(PROJECT_HOME, "src", "generate_taskview.jl")

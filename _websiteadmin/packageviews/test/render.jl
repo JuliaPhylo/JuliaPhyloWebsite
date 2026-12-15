@@ -88,7 +88,7 @@ end
         field.heading === nothing && continue
         @test occursin("{#$(field.field)}", document)
     end
-    index = split(split(document, "### Julia packages {#package-index}\n")[2], "### Other resources")[1]
+    index = split(split(document, "### Julia packages {#package-index}\n")[2], "## Other resources")[1]
     @test count(line -> startswith(line, "- ["), split(index, '\n')) == length(records)
     @test all(record -> occursin("](<$(PackageViews.markdown_url(record.url))>)", index), records)
 end

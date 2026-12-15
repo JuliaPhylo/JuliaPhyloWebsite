@@ -20,7 +20,7 @@ function parse_options(arguments::AbstractVector{String})::GenerationOptions
         default = joinpath(repository, "packagedata")
         "--fields-config"
         help = "Ordered field vocabulary"
-        default = joinpath(project_home, "config", "taskview.fields.yaml")
+        default = joinpath(repository, "_websiteadmin", "config", "taskview.fields.yaml")
         "--body-template"
         help = "Body template"
         default = joinpath(project_home, "templates", "_task-view.qmd")

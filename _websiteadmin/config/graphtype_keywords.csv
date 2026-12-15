@@ -1,0 +1,13 @@
+keyword,description
+tree,"Standard bifurcating phylogenetic tree"
+network,"Phylogenetic network with reticulation events"
+split-network,"Split network representing conflicting phylogenetic signals"
+admixture-graph,"Admixture graph modeling population mixtures"
+arg,"Ancestral recombination graph"
+ancestral-recombination-graph,"Ancestral recombination graph (full name)"
+mutation-tree,"Mutation tree for somatic evolution"
+transmission-tree,"Transmission tree for epidemiological inference"
+unrooted,"Unrooted tree or network"
+semidirected,"Semidirected graph (partially rooted)"
+rooted,"Rooted tree or network with ancestral direction"
+multirooted,"Multiple roots (e.g., multiple independent lineages)"

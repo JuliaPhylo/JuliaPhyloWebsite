@@ -137,7 +137,7 @@ end
 
 function parse_package(path::AbstractString, fields::AbstractVector{FieldSpec})::PackageRecord
     mapping = read_yaml_mapping(path)
-    known = Set(field.field for field in fields if field.heading === nothing)
+    known = Set(field.field for field in fields)
     unknown = setdiff(Set(keys(mapping)), known)
     isempty(unknown) ||
         throw(ArgumentError("$path: fields missing from vocabulary: $(join(sort!(collect(unknown)), ", "))"))
