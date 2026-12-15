@@ -1,4 +1,6 @@
-# scripts/generate_software_yaml.jl
+#!/usr/bin/env julia
+
+using YAML
 
 function escape_yaml_str(s::AbstractString)
     s_clean = replace(String(s), "\\" => "\\\\", "\"" => "\\\"", "\r\n" => " ", "\n" => " ")
@@ -13,63 +15,7 @@ function clean_field(val::AbstractString)
     return String(v)
 end
 
-function parse_issue_sections(body::AbstractString)
-    sections = Dict{String,String}()
-    current_label = nothing
-    current_lines = String[]
-
-    for raw_line in split(body, r"\r?\n")
-        m = match(r"^###\s+(.+)$", raw_line)
-        if m !== nothing
-            if current_label !== nothing
-                sections[current_label] = strip(join(current_lines, "\n"))
-            end
-            current_label = strip(m.captures[1])
-            empty!(current_lines)
-        elseif current_label !== nothing
-            push!(current_lines, raw_line)
-        end
-    end
-
-    if current_label !== nothing
-        sections[current_label] = strip(join(current_lines, "\n"))
-    end
-
-    return sections
-end
-
-function parse_checkboxes(raw::AbstractString)
-    selected = String[]
-    for line in split(raw, r"\r?\n")
-        m = match(r"^\s*-\s*\[[xX]\]\s+(.+)$", line)
-        if m !== nothing
-            push!(selected, strip(m.captures[1]))
-        end
-    end
-    return selected
-end
-
-function parse_subtasks(raw::AbstractString)
-    items = Tuple{String,String}[]
-    for line in split(raw, r"\r?\n")
-        s = strip(line)
-        isempty(s) && continue
-        # Matches: subtask-name: "description" or subtask-name: description
-        m = match(r"^`?([a-z0-9\-]+)`?\s*:\s*(.+)$", s)
-        if m !== nothing
-            key = strip(m.captures[1])
-            desc = strip(m.captures[2])
-            if startswith(desc, "\"") && endswith(desc, "\"") && length(desc) >= 2
-                desc = desc[2:prevind(desc, lastindex(desc))]
-            end
-            push!(items, (key, desc))
-        end
-    end
-    return items
-end
-
 function parse_authors(raw::AbstractString)
-    # Supports comma-separated or newline-separated author names
     parts = String[]
     for line in split(raw, r"\r?\n")
         for piece in split(line, ",")
@@ -89,7 +35,6 @@ function sanitize_slug(title::AbstractString)
 end
 
 function output_filename(title::AbstractString)
-    # Strips trailing .jl if present or keeps clean stem + .yaml (e.g. SNaQ.jl -> SNaQ.yaml)
     stem = replace(strip(title), r"\.jl$"i => "")
     stem = replace(stem, r"[^A-Za-z0-9._-]+" => "_")
     return "$(stem).yaml"
@@ -103,24 +48,95 @@ function write_github_env(key::AbstractString, value::AbstractString)
     end
 end
 
-function main()
-    issue_body = get(ENV, "ISSUE_BODY", "")
-    if isempty(strip(issue_body))
-        @error "ISSUE_BODY is empty."
-        exit(1)
+struct VocabField
+    field::String
+    description::String
+    task_view_heading::Union{String, Nothing}
+    children::Vector{VocabField}
+    aliases::Vector{String}
+end
+
+function parse_vocab_field(d::Dict)
+    return VocabField(
+        get(d, "field", ""),
+        get(d, "description", ""),
+        get(d, "task-view-heading", nothing),
+        [parse_vocab_field(c) for c in get(d, "children", [])],
+        get(d, "aliases", String[])
+    )
+end
+
+function load_vocabulary(path::String)
+    data = YAML.load_file(path)
+    fields = [parse_vocab_field(f) for f in data["fields"]]
+    # Extract graphtype keywords from the graphtype field's children
+    graphtype_idx = findfirst(f -> f.field == "graphtype", fields)
+    graphtype_keywords = if graphtype_idx !== nothing
+        [c.field for c in fields[graphtype_idx].children]
+    else
+        String[]
     end
+    return fields, graphtype_keywords
+end
 
-    fields = parse_issue_sections(issue_body)
-    get_val(label) = clean_field(get(fields, label, ""))
+function collect_leaf_tasks(fields::Vector{VocabField})
+    leaves = Dict{String, VocabField}()
+    for f in fields
+        if f.task_view_heading !== nothing && isempty(f.children)
+            leaves[f.field] = f
+        end
+        merge!(leaves, collect_leaf_tasks(f.children))
+    end
+    return leaves
+end
 
-    title = get_val("Software Title")
-    message = get_val("One-line Message")
-    sw_type = get_val("Software Type")
-    url = get_val("URL where the software is located")
-    version = get_val("Version")
-    date_released = get_val("Release Date")
-    registered_str = lowercase(get_val("Registered in General Julia Registry?"))
-    uuid_raw = get_val("UUID")
+function collect_parent_tasks(fields::Vector{VocabField})
+    parents = Dict{String, Tuple{String, Vector{VocabField}}}()  # parent_field -> (heading, children)
+    for f in fields
+        if f.task_view_heading !== nothing && !isempty(f.children)
+            parents[f.field] = (f.task_view_heading, f.children)
+        end
+        merge!(parents, collect_parent_tasks(f.children))
+    end
+    return parents
+end
+
+function build_task_hierarchy(fields::Vector{VocabField})
+    """Returns (leaf_tasks, parent_to_children, field_to_heading)"""
+    leaf_tasks = collect_leaf_tasks(fields)
+    parent_to_children = Dict{String, Vector{String}}()
+    field_to_heading = Dict{String, String}()
+
+    for f in fields
+        if f.task_view_heading !== nothing
+            field_to_heading[f.field] = f.task_view_heading
+        end
+        if f.task_view_heading !== nothing && !isempty(f.children)
+            parent_to_children[f.field] = [c.field for c in f.children]
+        end
+        # Recurse
+        child_leaves, child_parents, child_headings = build_task_hierarchy(f.children)
+        merge!(leaf_tasks, child_leaves)
+        merge!(parent_to_children, child_parents)
+        merge!(field_to_heading, child_headings)
+    end
+    return leaf_tasks, parent_to_children, field_to_heading
+end
+
+function main()
+    vocab_path = get(ENV, "VOCAB_PATH", "_annex/packageviews/config/taskview.fields.yaml")
+    fields, graphtype_keywords = load_vocabulary(vocab_path)
+    leaf_tasks, parent_to_children, field_to_heading = build_task_hierarchy(fields)
+
+    # Read required fields from environment
+    title = clean_field(get(ENV, "INPUT_SOFTWARE-TITLE", ""))
+    message = clean_field(get(ENV, "INPUT_ONE-LINE-MESSAGE", ""))
+    sw_type = clean_field(get(ENV, "INPUT_SOFTWARE-TYPE", ""))
+    url = clean_field(get(ENV, "INPUT_URL", ""))
+    version = clean_field(get(ENV, "INPUT_VERSION", ""))
+    date_released = clean_field(get(ENV, "INPUT_RELEASE-DATE", ""))
+    registered_str = lowercase(clean_field(get(ENV, "INPUT_REGISTERED", "")))
+    uuid_raw = clean_field(get(ENV, "INPUT_UUID", ""))
 
     for (req_label, req_val) in [
         ("Software Title", title),
@@ -139,34 +155,59 @@ function main()
     is_registered = registered_str == "true"
     uuid_val = is_registered ? uuid_raw : "notregistered"
 
-    task_map = [
-        ("Phylogenies", "phylogenies"),
-        ("Data for phylogenetics", "data-for-phylogenetics"),
-        ("Phylogeny building", "phylogeny-building"),
-        ("Phylogenetic comparative methods", "phylogenetic-comparative-methods"),
-        ("Phylogenetics in specific fields", "phylogenetics-in-specific-fields"),
-        ("Interactions with external resources", "interact-with-external-resources"),
-    ]
+    # Read optional metadata fields
+    abstract_text = clean_field(get(ENV, "INPUT_ABSTRACT", ""))
+    source_url = clean_field(get(ENV, "INPUT_SOURCE-URL", ""))
+    date_updated = clean_field(get(ENV, "INPUT_DATE-UPDATED", ""))
+    authors = parse_authors(clean_field(get(ENV, "INPUT_AUTHORS", "")))
 
-    task_blocks = String[]
-    for (label, yaml_key) in task_map
-        raw_task = get_val(label)
-        isempty(raw_task) && continue
-        subtasks = parse_subtasks(raw_task)
-        isempty(subtasks) && continue
-
-        lines = ["  - $(yaml_key):"]
-        for (sub_key, sub_desc) in subtasks
-            push!(lines, "    - $(sub_key): $(escape_yaml_str(sub_desc))")
+    # Read graph types (checkboxes come as comma-separated or space-separated)
+    graph_types_raw = clean_field(get(ENV, "INPUT_GRAPH-TYPES", ""))
+    graph_types = String[]
+    if !isempty(graph_types_raw)
+        for gt in split(graph_types_raw, r"[,\s]+")
+            gt = strip(gt)
+            !isempty(gt) && push!(graph_types, gt)
         end
-        push!(task_blocks, join(lines, "\n"))
+    end
+    # Validate against known keywords
+    valid_graph_types = Set(graphtype_keywords)
+    graph_types = filter(gt -> gt in valid_graph_types, graph_types)
+
+    # Read additional tasks (open-ended field)
+    additional_tasks = clean_field(get(ENV, "INPUT_ADDITIONAL-TASKS", ""))
+
+    # Build task block dynamically from vocabulary
+    task_blocks = String[]
+    for (parent_field, children) in parent_to_children
+        child_lines = String[]
+        for child_field in children
+            input_key = "INPUT_$(uppercase(child_field))"
+            sub_desc = clean_field(get(ENV, input_key, ""))
+            if !isempty(sub_desc)
+                push!(child_lines, "    - $(child_field): $(escape_yaml_str(sub_desc))")
+            end
+        end
+        if !isempty(child_lines)
+            push!(task_blocks, "  - $(parent_field):\n" * join(child_lines, "\n"))
+        end
     end
 
-    graphtypes = parse_checkboxes(get_val("Graph Types Handled"))
-    abstract_text = get_val("Abstract")
-    source_url = get_val("Source URL")
-    date_updated = get_val("Date Updated")
-    authors = parse_authors(get_val("Authors"))
+    # Also handle standalone leaf tasks (those with heading but no parent)
+    # These are leaf tasks not in any parent_to_children
+    all_child_fields = Set{String}()
+    for children in values(parent_to_children)
+        union!(all_child_fields, children)
+    end
+    for (leaf_field, leaf_info) in leaf_tasks
+        if leaf_field ∉ all_child_fields
+            input_key = "INPUT_$(uppercase(leaf_field))"
+            sub_desc = clean_field(get(ENV, input_key, ""))
+            if !isempty(sub_desc)
+                push!(task_blocks, "  - $(leaf_field): $(escape_yaml_str(sub_desc))")
+            end
+        end
+    end
 
     out_lines = String[
         "title: $(escape_yaml_str(title))",
@@ -197,9 +238,9 @@ function main()
     if !isempty(abstract_text)
         push!(out_lines, "abstract: $(escape_yaml_str(abstract_text))")
     end
-    if !isempty(graphtypes)
+    if !isempty(graph_types)
         push!(out_lines, "graphtype:")
-        for gt in graphtypes
+        for gt in graph_types
             push!(out_lines, "  - $(escape_yaml_str(gt))")
         end
     end
@@ -222,6 +263,7 @@ function main()
     write_github_env("SOFTWARE_TITLE", title)
     write_github_env("SOFTWARE_SLUG", slug)
     write_github_env("TARGET_FILE", normalized_rel_path)
+    write_github_env("ADDITIONAL_TASKS", additional_tasks)
 
     println("Generated $(normalized_rel_path)")
 end

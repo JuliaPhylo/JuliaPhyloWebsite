@@ -55,7 +55,9 @@ function parse_field(value::AbstractDict, source::AbstractString)::FieldSpec
     children = get(value, "children", [])
     children isa AbstractVector && all(x -> x isa AbstractDict, children) ||
         throw(ArgumentError("$source/$field: children must be a sequence of mappings"))
-    heading === nothing && (!isempty(children) || !isempty(aliases)) &&
+    # Allow graphtype field to have children for graph type keywords
+    is_graphtype = field == "graphtype"
+    heading === nothing && (!isempty(children) || !isempty(aliases)) && !is_graphtype &&
         throw(ArgumentError("$source/$field: only task sections may have children or aliases"))
     return FieldSpec(
         field, description, heading,
