@@ -1,0 +1,99 @@
+name: Software Submission
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+
+jobs:
+  generate-and-pr:
+    if: github.event.label.name == 'software-submission'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Julia
+        uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.13.4'
+
+      - name: Cache Julia packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.julia
+          key: julia-${{ runner.os }}-${{ hashFiles('_annex/packageviews/Manifest.toml') }}
+          restore-keys: |
+            julia-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: |
+          cd _annex/packageviews
+          julia --project -e 'using Pkg; Pkg.instantiate()'
+
+      - name: Fetch issue form responses
+        id: form-data
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issueNumber = ${{ github.event.issue.number }};
+            const query = `
+              query($owner: String!, $repo: String!, $number: Int!) {
+                repository(owner: $owner, name: $repo) {
+                  issue(number: $number) {
+                    formData {
+                      fieldName
+                      value
+                    }
+                  }
+                }
+              }
+            `;
+            const variables = {
+              owner: "${{ github.repository_owner }}",
+              repo: "${{ github.event.repository.name }}",
+              number: issueNumber
+            };
+            const result = await github.graphql(query, variables);
+            return result.repository.issue.formData;
+
+      - name: Export form responses to environment
+        if: steps.form-data.outputs.result != 'null'
+        run: |
+          echo "${{ steps.form-data.outputs.result }}" | jq -r '.[] | "INPUT_\(.fieldName | upper)=\(.value | @sh)"' >> $GITHUB_ENV
+
+      - name: Generate software YAML
+        run: |
+          cd ${{ github.workspace }}
+          julia --project=_annex/packageviews scripts/generate_software_yaml.jl
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "Add software: ${{ env.SOFTWARE_TITLE }}"
+          title: "Add software: ${{ env.SOFTWARE_TITLE }}"
+          body: |
+            This PR adds a new software entry generated from [issue #${{ github.event.issue.number }}](${{ github.event.issue.html_url }}).
+            
+            **Generated file:** `${{ env.TARGET_FILE }}`
+            
+            **Software:** ${{ env.SOFTWARE_TITLE }}
+            
+            **Submitter notes (tasks/graph types not in vocabulary):**
+            ${{ env.ADDITIONAL_TASKS != '' && env.ADDITIONAL_TASKS || 'None provided' }}
+            
+            ---
+            *This PR was automatically generated from a software submission issue.*
+          branch: software-submission/${{ env.SOFTWARE_SLUG }}
+          base: main
+          delete-branch: true
+          add-paths: |
+            ${{ env.TARGET_FILE }}
