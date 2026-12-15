@@ -54,8 +54,10 @@ h1, h2, h3 {
 }
 
 .site-hero {
+  --hero-logo-size: 330px;
+  --hero-circle-shift: calc(var(--hero-logo-size) * 0.15);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(160px, 260px);
+  grid-template-columns: minmax(0, 1fr) minmax(160px, var(--hero-logo-size));
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
   max-width: 1160px;
@@ -63,8 +65,8 @@ h1, h2, h3 {
   padding: clamp(2.5rem, 6vw, 5.5rem);
   color: #fff;
   background:
-    radial-gradient(circle at 90% 15%, rgb(116 164 109 / 30%) 0 9rem, transparent 9.2rem),
-    radial-gradient(circle at 75% 95%, rgb(112 75 130 / 45%) 0 12rem, transparent 12.2rem),
+    radial-gradient(circle at calc(90% + var(--hero-circle-shift)) 15%, rgb(116 164 109 / 30%) 0 9rem, transparent 9.2rem),
+    radial-gradient(circle at calc(75% + var(--hero-circle-shift)) 95%, rgb(112 75 130 / 45%) 0 12rem, transparent 12.2rem),
     linear-gradient(135deg, #183d43, #285b62);
   border-radius: 22px;
   overflow: hidden;
@@ -103,14 +105,36 @@ h1, h2, h3 {
   text-transform: uppercase;
 }
 
-.site-hero .hero-logo {
-  display: block;
-  width: min(100%, 220px);
+.site-hero .hero-logo-badge {
+  --hero-logo-border-width: 9px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, var(--hero-logo-size));
+  aspect-ratio: 1;
   margin: 0 auto;
-  padding: 2.2rem;
-  background: #fff;
+  padding: calc(2.25rem + var(--hero-logo-border-width));
+  transform: translate(calc(var(--hero-circle-shift) - 1.25rem), -1.25rem);
+}
+
+/* Size the circle independently of the logo and its layout space. */
+.site-hero .hero-logo-badge::before {
+  content: "";
+  position: absolute;
+  inset: 6.25%;
+  background: rgb(255 255 255 / 50%);
+  border: var(--hero-logo-border-width) solid rgb(255 255 255 / 18%);
   border-radius: 50%;
   box-shadow: 0 24px 55px rgb(0 0 0 / 18%);
+}
+
+.site-hero .hero-logo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
 }
 
 .hero-button,
@@ -271,6 +295,20 @@ h1, h2, h3 {
   white-space: nowrap;
 }
 
+.package-date {
+  display: inline-block;
+  margin: 0 0.14rem;
+  padding: 0.04rem 0.43rem;
+  color: #705224;
+  background: #fff8e8;
+  border: 1px solid #e9d4a6;
+  border-radius: 4px;
+  font-size: 0.74em;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
 .package-inactive {
   color: #705224;
   background: #fff8e8;
@@ -302,15 +340,15 @@ h1, h2, h3 {
 
 @media (max-width: 800px) {
   .site-hero {
-    grid-template-columns: 1fr;
+    --hero-logo-size: 195px;
+    grid-template-columns: minmax(0, 1fr);
     margin: 1rem 1rem 0;
   }
 
-  .site-hero .hero-logo {
-    grid-row: auto;
-    width: 130px;
-    margin: 0;
-    padding: 1.3rem;
+  .site-hero .hero-logo-badge {
+    --hero-logo-border-width: 6px;
+    padding: calc(1.3125rem + var(--hero-logo-border-width));
+    transform: translate(calc(var(--hero-circle-shift) - 0.5rem), -0.75rem);
   }
 
   .package-grid {

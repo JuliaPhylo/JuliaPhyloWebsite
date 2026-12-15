@@ -9,7 +9,7 @@ website:
   title: JuliaPhylo
   description: A software ecosystem for phylogenetics in Julia.
   navbar:
-    logo: assets/logo.png
+    logo: assets/logo.svg
     logo-alt: JuliaPhylo logo
     background: "#183d43"
     foreground: "#ffffff"

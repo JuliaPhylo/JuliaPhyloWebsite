@@ -17,7 +17,11 @@ Explore Julia tools for studying evolutionary trees and networks, and connect wi
 [Explore the task view](task-view.qmd){.hero-button} [Connect with the community](#community){.hero-link}
 :::
 
-<img src="assets/logo.png" class="hero-logo" alt="JuliaPhylo logo">
+```{=html}
+<div class="hero-logo-badge">
+  <img src="assets/logo.svg" class="hero-logo" alt="JuliaPhylo logo">
+</div>
+```
 :::
 
 ::: {.home-section .about-section}
