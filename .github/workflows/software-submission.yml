@@ -105,12 +105,25 @@ jobs:
             }
             flush();
 
-            return responses;
+            // Export each response as INPUT_<FIELD_ID>=<value> to $GITHUB_ENV.
+            // Written directly from JS to avoid shell-quoting breakage on values
+            // containing single quotes (e.g. "don't") or other special chars.
+            const fs = require('fs');
+            const envFile = process.env.GITHUB_ENV;
+            if (envFile) {
+              for (const r of responses) {
+                const name = 'INPUT_' + r.fieldName.toUpperCase();
+                const value = r.value;
+                if (value.includes('\n') || value.includes('\r')) {
+                  const delimiter = 'GE_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+                  fs.appendFileSync(envFile, `${name}<<${delimiter}\n${value}\n${delimiter}\n`);
+                } else {
+                  fs.appendFileSync(envFile, `${name}=${value}\n`);
+                }
+              }
+            }
 
-      - name: Export form responses to environment
-        if: steps.form-data.outputs.result != 'null'
-        run: |
-          echo "${{ steps.form-data.outputs.result }}" | jq -r '.[] | "INPUT_\(.fieldName | upper)=\(.value | @sh)"' >> $GITHUB_ENV
+            return responses;
 
       - name: Generate software YAML
         run: |
