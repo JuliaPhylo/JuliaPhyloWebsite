@@ -108,7 +108,6 @@ jobs:
             // Export each response as INPUT_<FIELD_ID>=<value> to $GITHUB_ENV.
             // Written directly from JS to avoid shell-quoting breakage on values
             // containing single quotes (e.g. "don't") or other special chars.
-            const fs = require('fs');
             const envFile = process.env.GITHUB_ENV;
             if (envFile) {
               for (const r of responses) {
