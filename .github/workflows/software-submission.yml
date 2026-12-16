@@ -43,26 +43,69 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const issueNumber = ${{ github.event.issue.number }};
-            const query = `
-              query($owner: String!, $repo: String!, $number: Int!) {
-                repository(owner: $owner, name: $repo) {
-                  issue(number: $number) {
-                    formData {
-                      fieldName
-                      value
-                    }
-                  }
+            const fs = require('fs');
+
+            // Read issue template to build label -> field ID mapping.
+            // Kept in sync automatically with .github/ISSUE_TEMPLATE/software.yml.
+            const templatePath = '.github/ISSUE_TEMPLATE/software.yml';
+            let labelToFieldId = {};
+            try {
+              const template = fs.readFileSync(templatePath, 'utf8');
+              let currentId = null;
+              let inAttributes = false;
+              let inOptions = false;
+              for (const line of template.split('\n')) {
+                if (line.match(/^\s+options:/)) { inOptions = true; inAttributes = false; }
+                else if (line.match(/^\s+attributes:/)) { inAttributes = true; inOptions = false; }
+                else if (line.match(/^\s+-\s+type:/)) { inAttributes = false; inOptions = false; currentId = null; }
+
+                const idMatch = line.match(/^\s+id:\s+(\S+)/);
+                if (idMatch) currentId = idMatch[1];
+
+                const labelMatch = line.match(/^\s+label:\s+"(.+)"/);
+                if (labelMatch && currentId && inAttributes && !inOptions) {
+                  labelToFieldId[labelMatch[1]] = currentId;
+                  currentId = null;
                 }
               }
-            `;
-            const variables = {
-              owner: "${{ github.repository_owner }}",
-              repo: "${{ github.event.repository.name }}",
-              number: issueNumber
-            };
-            const result = await github.graphql(query, variables);
-            return result.repository.issue.formData;
+            } catch (e) {
+              console.log("Could not read issue template:", e.message);
+            }
+
+            // Issue body is available directly in the webhook payload.
+            const body = context.payload.issue.body || "";
+
+            // Parse form responses: split by ### headings (label -> value sections).
+            const lines = body.split("\n");
+            const responses = [];
+            let currentLabel = null;
+            let currentValue = [];
+
+            function flush() {
+              if (currentLabel !== null) {
+                const fieldId = labelToFieldId[currentLabel.trim()];
+                if (fieldId) {
+                  responses.push({
+                    fieldName: fieldId,
+                    value: currentValue.join("\n").trim()
+                  });
+                }
+              }
+            }
+
+            for (const line of lines) {
+              const headingMatch = line.match(/^###\s+(.+)/);
+              if (headingMatch) {
+                flush();
+                currentLabel = headingMatch[1].trim();
+                currentValue = [];
+              } else if (currentLabel !== null) {
+                currentValue.push(line);
+              }
+            }
+            flush();
+
+            return responses;
 
       - name: Export form responses to environment
         if: steps.form-data.outputs.result != 'null'
