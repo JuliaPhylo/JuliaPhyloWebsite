@@ -91,7 +91,7 @@ function static_header_elements()
                  "description" => "Full software name. Use .jl suffix for packages (e.g., MyPackage.jl) or _jll suffix for JLL wrappers (e.g., MyPackage_jll).",
                  "placeholder" => "MyPackage.jl"),
              "validations" => Dict("required" => true)),
-        Dict("type" => "textarea", "id" => "one-line-message",
+        Dict("type" => "input", "id" => "one-line-message",
              "attributes" => Dict(
                  "label" => "One-line Message",
                  "description" => "Brief description of what the software does",
@@ -150,10 +150,10 @@ function static_header_elements()
                  "label" => "Date Updated",
                  "description" => "Date of last codebase update (yyyy-mm-dd)",
                  "placeholder" => "2024-12-01")),
-        Dict("type" => "textarea", "id" => "authors",
+        Dict("type" => "input", "id" => "authors",
              "attributes" => Dict(
                  "label" => "Authors",
-                 "description" => "Comma or newline separated author names",
+                 "description" => "Comma-separated author names",
                  "placeholder" => "Jane Doe, John Smith")),
     ]
 end
@@ -162,11 +162,11 @@ function static_mid_elements()
     # Elements between the task block and the graph block (kept static).
     return [
         Dict("type" => "markdown",
-             "attributes" => Dict("value" => "## Additional Tasks / Subtasks\nIf your software performs tasks or subtasks not listed above, describe them here. Use one line per task. Format: \"Task category: Description of what the software does\"")),
+             "attributes" => Dict("value" => "## Additional Tasks / Subtasks\nIf your software performs tasks or subtasks not listed above, describe them here.")),
         Dict("type" => "textarea", "id" => "additional-tasks",
              "attributes" => Dict(
                  "label" => "Additional Tasks / Subtasks",
-                 "description" => "Enter any tasks or subtasks not covered by the vocabulary above, one per line",
+                 "description" => "Enter any tasks or subtasks not covered by the vocabulary above",
                  "placeholder" => "e.g., Custom tree reconciliation method; handles phylogenetic networks with branch lengths..."),
              "validations" => Dict("required" => false)),
         Dict("type" => "markdown",
@@ -212,7 +212,6 @@ function build_task_block_elements(parent_tasks, standalone_tasks)
                 "id" => child.field,
                 "attributes" => Dict(
                     "label" => escape_yaml_string(child.task_view_heading),
-                    "description" => escape_yaml_string(child.description),
                     "placeholder" => "Enter description if this software performs this task..."
                 ),
                 "validations" => Dict("required" => false)
@@ -230,7 +229,6 @@ function build_task_block_elements(parent_tasks, standalone_tasks)
             "id" => task.field,
             "attributes" => Dict(
                 "label" => escape_yaml_string(task.task_view_heading),
-                "description" => escape_yaml_string(task.description),
                 "placeholder" => "Enter description if this software performs this task..."
             ),
             "validations" => Dict("required" => false)

@@ -18,7 +18,7 @@ body:
     validations:
       required: true
 
-  - type: textarea
+  - type: input
     id: one-line-message
     attributes:
       label: "One-line Message"
@@ -71,8 +71,8 @@ body:
       label: "Registered in General Julia Registry?"
       description: "Is the software in the Julia General registry?"
       options:
-        - "true"
-        - "false"
+        - true
+        - false
     validations:
       required: true
 
@@ -111,11 +111,11 @@ body:
       description: "Date of last codebase update (yyyy-mm-dd)"
       placeholder: "2024-12-01"
 
-  - type: textarea
+  - type: input
     id: authors
     attributes:
       label: "Authors"
-      description: "Comma or newline separated author names"
+      description: "Comma-separated author names"
       placeholder: "Jane Doe, John Smith"
 
   - type: markdown
@@ -133,7 +133,6 @@ body:
     id: read-phylogenies
     attributes:
       label: "Reading phylogenies"
-      description: "Reading phylogenetic trees and networks."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -141,7 +140,6 @@ body:
     id: manipulate-phylogenies
     attributes:
       label: "Manipulating phylogenies"
-      description: "Manipulating phylogenetic trees and networks."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -149,7 +147,6 @@ body:
     id: visualize-phylogenies
     attributes:
       label: "Visualizing phylogenies"
-      description: "Visualizing phylogenetic trees and networks."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -157,7 +154,6 @@ body:
     id: compare-phylogenies
     attributes:
       label: "Comparing phylogenies"
-      description: "Comparing phylogenetic trees and networks."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -165,7 +161,6 @@ body:
     id: summarize-phylogenies
     attributes:
       label: "Summarizing phylogenies"
-      description: "Summarizing phylogenies and samples of phylogenies."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -177,7 +172,6 @@ body:
     id: read-alignments
     attributes:
       label: "Reading alignments and matrices"
-      description: "Reading sequence alignments and matrices."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -185,7 +179,6 @@ body:
     id: summary-statistics
     attributes:
       label: "Summary statistics"
-      description: "Summary statistics for phylogenetic data."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -197,7 +190,6 @@ body:
     id: simulate-phylogenies
     attributes:
       label: "Simulating phylogenies"
-      description: "Simulating phylogenetic trees and networks."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -205,7 +197,6 @@ body:
     id: infer-phylogenies
     attributes:
       label: "Inferring phylogenies"
-      description: "Inferring phylogenies from data."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -213,7 +204,6 @@ body:
     id: phylogenies-with-time
     attributes:
       label: "Phylogenies with time"
-      description: "Estimating and using time on phylogenies."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -225,7 +215,6 @@ body:
     id: trait-evolution
     attributes:
       label: "Trait evolution"
-      description: "Modeling and inferring trait evolution."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -233,7 +222,6 @@ body:
     id: trait-simulation
     attributes:
       label: "Trait simulation"
-      description: "Simulating trait evolution on phylogenies."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -241,7 +229,6 @@ body:
     id: diversification
     attributes:
       label: "Diversification analysis"
-      description: "Studying diversification using phylogenies."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -253,7 +240,6 @@ body:
     id: genetree-speciestree
     attributes:
       label: "Gene trees and species trees"
-      description: "Gene tree and species tree relationships."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -261,7 +247,6 @@ body:
     id: species-delimitation
     attributes:
       label: "Species delimitation"
-      description: "Delimiting species using phylogenetic information."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -269,7 +254,6 @@ body:
     id: gene-duplications
     attributes:
       label: "Gene duplications"
-      description: "Studying gene duplication and gene family evolution."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -277,7 +261,6 @@ body:
     id: morphometrics
     attributes:
       label: "Morphometrics"
-      description: "Morphometric analyses using phylogenetic information."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -285,7 +268,6 @@ body:
     id: time-series-and-paleontology
     attributes:
       label: "Time series and paleontology"
-      description: "Time series and paleontological applications."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -293,7 +275,6 @@ body:
     id: community-and-microbial-ecology
     attributes:
       label: "Community and microbial ecology"
-      description: "Community and microbial ecology applications."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -301,7 +282,6 @@ body:
     id: phyloclimatic-modeling
     attributes:
       label: "Phyloclimatic modeling"
-      description: "Phyloclimatic modeling applications."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -309,7 +289,6 @@ body:
     id: population-genetics
     attributes:
       label: "Population genetics"
-      description: "Population genetics applications."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -317,7 +296,6 @@ body:
     id: phylogeography-and-biogeography
     attributes:
       label: "Phylogeography and biogeography"
-      description: "Phylogeographic and biogeographic applications."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -325,7 +303,6 @@ body:
     id: epidemiology
     attributes:
       label: "Epidemiology"
-      description: "Epidemiological applications of phylogenetics."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -333,7 +310,6 @@ body:
     id: omics
     attributes:
       label: "Omics"
-      description: "Phylogenetic tools for omics research."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -345,7 +321,6 @@ body:
     id: interact-with-external-resources
     attributes:
       label: "Interactions with external software and databases"
-      description: "Interactions with external software and databases."
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
@@ -353,13 +328,13 @@ body:
     attributes:
       value: |
         ## Additional Tasks / Subtasks
-        If your software performs tasks or subtasks not listed above, describe them here. Use one line per task. Format: "Task category: Description of what the software does"
+        If your software performs tasks or subtasks not listed above, describe them here.
 
   - type: textarea
     id: additional-tasks
     attributes:
       label: "Additional Tasks / Subtasks"
-      description: "Enter any tasks or subtasks not covered by the vocabulary above, one per line"
+      description: "Enter any tasks or subtasks not covered by the vocabulary above"
       placeholder: "e.g., Custom tree reconciliation method; handles phylogenetic networks with branch lengths..."
     validations:
       required: false
@@ -402,4 +377,3 @@ body:
       placeholder: "e.g., phylogenetic-forest, gene-tree, custom-network-type"
     validations:
       required: false
-
