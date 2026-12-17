@@ -208,7 +208,7 @@ function build_task_block_elements(parent_tasks, standalone_tasks)
         ))
         for child in children
             push!(elements, Dict(
-                "type" => "textarea",
+                "type" => "input",
                 "id" => child.field,
                 "attributes" => Dict(
                     "label" => escape_yaml_string(child.task_view_heading),
@@ -226,7 +226,7 @@ function build_task_block_elements(parent_tasks, standalone_tasks)
             "attributes" => Dict("value" => "### $(escape_yaml_string(task.task_view_heading))")
         ))
         push!(elements, Dict(
-            "type" => "textarea",
+            "type" => "input",
             "id" => task.field,
             "attributes" => Dict(
                 "label" => escape_yaml_string(task.task_view_heading),

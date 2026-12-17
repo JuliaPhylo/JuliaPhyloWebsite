@@ -129,7 +129,7 @@ body:
     attributes:
       value: |
         ### Phylogenies
-  - type: textarea
+  - type: input
     id: read-phylogenies
     attributes:
       label: "Reading phylogenies"
@@ -137,7 +137,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: manipulate-phylogenies
     attributes:
       label: "Manipulating phylogenies"
@@ -145,7 +145,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: visualize-phylogenies
     attributes:
       label: "Visualizing phylogenies"
@@ -153,7 +153,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: compare-phylogenies
     attributes:
       label: "Comparing phylogenies"
@@ -161,7 +161,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: summarize-phylogenies
     attributes:
       label: "Summarizing phylogenies"
@@ -173,7 +173,7 @@ body:
     attributes:
       value: |
         ### Data for phylogenetics
-  - type: textarea
+  - type: input
     id: read-alignments
     attributes:
       label: "Reading alignments and matrices"
@@ -181,7 +181,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: summary-statistics
     attributes:
       label: "Summary statistics"
@@ -193,7 +193,7 @@ body:
     attributes:
       value: |
         ### Phylogeny building
-  - type: textarea
+  - type: input
     id: simulate-phylogenies
     attributes:
       label: "Simulating phylogenies"
@@ -201,7 +201,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: infer-phylogenies
     attributes:
       label: "Inferring phylogenies"
@@ -209,7 +209,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: phylogenies-with-time
     attributes:
       label: "Phylogenies with time"
@@ -221,7 +221,7 @@ body:
     attributes:
       value: |
         ### Phylogenetic comparative methods
-  - type: textarea
+  - type: input
     id: trait-evolution
     attributes:
       label: "Trait evolution"
@@ -229,7 +229,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: trait-simulation
     attributes:
       label: "Trait simulation"
@@ -237,7 +237,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: diversification
     attributes:
       label: "Diversification analysis"
@@ -249,7 +249,7 @@ body:
     attributes:
       value: |
         ### Phylogenetics in specific fields
-  - type: textarea
+  - type: input
     id: genetree-speciestree
     attributes:
       label: "Gene trees and species trees"
@@ -257,7 +257,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: species-delimitation
     attributes:
       label: "Species delimitation"
@@ -265,7 +265,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: gene-duplications
     attributes:
       label: "Gene duplications"
@@ -273,7 +273,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: morphometrics
     attributes:
       label: "Morphometrics"
@@ -281,7 +281,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: time-series-and-paleontology
     attributes:
       label: "Time series and paleontology"
@@ -289,7 +289,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: community-and-microbial-ecology
     attributes:
       label: "Community and microbial ecology"
@@ -297,7 +297,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: phyloclimatic-modeling
     attributes:
       label: "Phyloclimatic modeling"
@@ -305,7 +305,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: population-genetics
     attributes:
       label: "Population genetics"
@@ -313,7 +313,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: phylogeography-and-biogeography
     attributes:
       label: "Phylogeography and biogeography"
@@ -321,7 +321,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: epidemiology
     attributes:
       label: "Epidemiology"
@@ -329,7 +329,7 @@ body:
       placeholder: "Enter description if this software performs this task..."
     validations:
       required: false
-  - type: textarea
+  - type: input
     id: omics
     attributes:
       label: "Omics"
@@ -341,7 +341,7 @@ body:
     attributes:
       value: |
         ### Interactions with external software and databases
-  - type: textarea
+  - type: input
     id: interact-with-external-resources
     attributes:
       label: "Interactions with external software and databases"
