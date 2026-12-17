@@ -170,6 +170,6 @@ jobs:
                 issue_number: ${{ github.event.issue.number }},
                 owner: '${{ github.repository_owner }}',
                 repo: '${{ github.event.repository.name }}',
-                body: `Thanks @${{ github.actor }}! An automated Pull Request has been generated for your software submission: ${prUrl} (#${prNumber}). Maintainers will review and merge it shortly.`
+                body: `Thanks @${{ github.actor }}! An automated Pull Request has been generated for your software submission: ${prUrl}. Maintainers will review it shortly.`
               });
             }
