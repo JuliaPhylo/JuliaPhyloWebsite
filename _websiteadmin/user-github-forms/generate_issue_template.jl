@@ -6,7 +6,7 @@ using DataFrames
 
 const VOCAB_PATH = "_websiteadmin/config/taskview.fields.yaml"
 const GRAPHTYPE_CSV_PATH = "_websiteadmin/config/graphtype_keywords.csv"
-const OUTPUT_PATH = ".github/ISSUE_TEMPLATE/software.yml"
+const OUTPUT_PATH = ".github/ISSUE_TEMPLATE/new-software.yml"
 
 struct VocabField
     field::String
@@ -75,6 +75,57 @@ function escape_yaml_string(s::String)
     s = replace(s, "\"" => "\\\"")
     s = replace(s, "\n" => "\\n")
     return s
+end
+
+# ---------------------------------------------------------------------------
+# Dynamic body-section generators (return vectors of body-element Dicts)
+# ---------------------------------------------------------------------------
+
+function build_task_block_elements(parent_tasks, standalone_tasks)
+    elements = Dict[]
+
+    push!(elements, Dict(
+        "type" => "markdown",
+        "attributes" => Dict(
+            "value" => "## Tasks and Subtasks\nSelect the tasks your software performs. Each section below corresponds to a task category from the Phylogenetics task view vocabulary. Enter a description for each task your software handles.\n\nLeave a text entry area blank if that task/subtask does not apply to your software."
+        )
+    ))
+
+    for (parent_key, parent_heading, children) in parent_tasks
+        push!(elements, Dict(
+            "type" => "markdown",
+            "attributes" => Dict("value" => "### $(escape_yaml_string(parent_heading))")
+        ))
+        for child in children
+            push!(elements, Dict(
+                "type" => "input",
+                "id" => child.field,
+                "attributes" => Dict(
+                    "label" => escape_yaml_string(child.task_view_heading),
+                    "placeholder" => "Enter description if this software performs this task..."
+                ),
+                "validations" => Dict("required" => false)
+            ))
+        end
+    end
+
+    for task in standalone_tasks
+        push!(elements, Dict(
+            "type" => "markdown",
+            "attributes" => Dict("value" => "### $(escape_yaml_string(task.task_view_heading))")
+        ))
+        push!(elements, Dict(
+            "type" => "input",
+            "id" => task.field,
+            "attributes" => Dict(
+                "label" => escape_yaml_string(task.task_view_heading),
+                "placeholder" => "Enter description if this software performs this task..."
+            ),
+            "validations" => Dict("required" => false)
+        ))
+    end
+
+    return elements
 end
 
 # ---------------------------------------------------------------------------
@@ -159,7 +210,6 @@ function static_header_elements()
 end
 
 function static_mid_elements()
-    # Elements between the task block and the graph block (kept static).
     return [
         Dict("type" => "markdown",
              "attributes" => Dict("value" => "## Additional Tasks / Subtasks\nIf your software performs tasks or subtasks not listed above, describe them here.")),
@@ -185,57 +235,6 @@ function static_tail_elements()
                  "placeholder" => "e.g., phylogenetic-forest, gene-tree, custom-network-type"),
              "validations" => Dict("required" => false)),
     ]
-end
-
-# ---------------------------------------------------------------------------
-# Dynamic body-section generators (return vectors of body-element Dicts)
-# ---------------------------------------------------------------------------
-
-function build_task_block_elements(parent_tasks, standalone_tasks)
-    elements = Dict[]
-
-    push!(elements, Dict(
-        "type" => "markdown",
-        "attributes" => Dict(
-            "value" => "## Tasks and Subtasks\nSelect the tasks your software performs. Each section below corresponds to a task category from the Phylogenetics task view vocabulary. Enter a description for each task your software handles.\n\nLeave a text entry area blank if that task/subtask does not apply to your software."
-        )
-    ))
-
-    for (parent_key, parent_heading, children) in parent_tasks
-        push!(elements, Dict(
-            "type" => "markdown",
-            "attributes" => Dict("value" => "### $(escape_yaml_string(parent_heading))")
-        ))
-        for child in children
-            push!(elements, Dict(
-                "type" => "input",
-                "id" => child.field,
-                "attributes" => Dict(
-                    "label" => escape_yaml_string(child.task_view_heading),
-                    "placeholder" => "Enter description if this software performs this task..."
-                ),
-                "validations" => Dict("required" => false)
-            ))
-        end
-    end
-
-    for task in standalone_tasks
-        push!(elements, Dict(
-            "type" => "markdown",
-            "attributes" => Dict("value" => "### $(escape_yaml_string(task.task_view_heading))")
-        ))
-        push!(elements, Dict(
-            "type" => "input",
-            "id" => task.field,
-            "attributes" => Dict(
-                "label" => escape_yaml_string(task.task_view_heading),
-                "placeholder" => "Enter description if this software performs this task..."
-            ),
-            "validations" => Dict("required" => false)
-        ))
-    end
-
-    return elements
 end
 
 function build_graph_checkbox_element(graphtype_keywords, graphtype_descriptions)
@@ -372,10 +371,10 @@ end
 
 function header_lines()
     return [
-        "name: \"Software Submission\"",
+        "name: \"New software submission\"",
         "description: \"Submit a new Julia package or JLL for the Phylogenetics task view\"",
         "title: \"[Software] \"",
-        "labels: [\"software-submission\"]",
+        "labels: [\"new-software-submission\"]",
         "body:",
     ]
 end

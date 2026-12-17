@@ -1,7 +1,7 @@
-name: "Software Submission"
+name: "New software submission"
 description: "Submit a new Julia package or JLL for the Phylogenetics task view"
 title: "[Software] "
-labels: ["software-submission"]
+labels: ["new-software-submission"]
 body:
   - type: markdown
     attributes:
@@ -355,14 +355,14 @@ body:
         - label: "network — Phylogenetic network with reticulation events"
         - label: "split-network — Split network representing conflicting phylogenetic signals"
         - label: "admixture-graph — Admixture graph modeling population mixtures"
-        - label: "arg — Ancestral recombination graph"
+        - label: "ARG — Ancestral recombination graph"
         - label: "ancestral-recombination-graph — Ancestral recombination graph (full name)"
         - label: "mutation-tree — Mutation tree for somatic evolution"
         - label: "transmission-tree — Transmission tree for epidemiological inference"
         - label: "unrooted — Unrooted tree or network"
-        - label: "semidirected — Semidirected graph (partially rooted)"
-        - label: "rooted — Rooted tree or network with ancestral direction"
-        - label: "multirooted — Multiple roots (e.g., multiple independent lineages)"
+        - label: "semidirected — Semidirected graph (partially directed, root unknown but partially constrained)"
+        - label: "rooted — Rooted tree or network, with directed edges (away from the root)"
+        - label: "multirooted — Graph with multiple roots"
   - type: markdown
     attributes:
       value: |
