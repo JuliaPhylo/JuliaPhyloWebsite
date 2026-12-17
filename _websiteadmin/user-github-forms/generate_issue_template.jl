@@ -6,7 +6,7 @@ using DataFrames
 
 const VOCAB_PATH = "_websiteadmin/config/taskview.fields.yaml"
 const GRAPHTYPE_CSV_PATH = "_websiteadmin/config/graphtype_keywords.csv"
-const OUTPUT_PATH = ".github/ISSUE_TEMPLATE/software.yml"
+const OUTPUT_PATH = ".github/ISSUE_TEMPLATE/new-software.yml"
 
 struct VocabField
     field::String
@@ -89,10 +89,10 @@ function generate_issue_template()
 
     io = IOBuffer()
 
-    println(io, "name: \"Software Submission\"")
+    println(io, "name: \"New software submission\"")
     println(io, "description: \"Submit a new Julia package or JLL for the Phylogenetics task view\"")
     println(io, "title: \"[Software] \"")
-    println(io, "labels: [\"software-submission\"]")
+    println(io, "labels: [\"new-software-submission\"]")
     println(io, "body:")
     println(io, "  - type: markdown")
     println(io, "    attributes:")

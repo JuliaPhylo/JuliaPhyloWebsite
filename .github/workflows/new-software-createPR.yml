@@ -1,4 +1,4 @@
-name: Software Submission
+name: new software submission
 
 on:
   issues:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   generate-and-pr:
-    if: github.event.label.name == 'software-submission'
+    if: github.event.label.name == 'new-software-submission'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -92,7 +92,7 @@ jobs:
             
             ---
             *This PR was automatically generated from a software submission issue.*
-          branch: software-submission/${{ env.SOFTWARE_SLUG }}
+          branch: new-software-submission/${{ env.SOFTWARE_SLUG }}
           base: main
           delete-branch: true
           add-paths: |

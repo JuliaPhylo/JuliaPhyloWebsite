@@ -3,6 +3,32 @@
 This directory contains the Quarto source for the JuliaPhylo website.  
 This `readme` file contains notes for website maintainers.
 
+## How to update the software issue templates
+
+The github issue templates in
+[new-software.yml](.github/ISSUE_TEMPLATE/new-software.yml) and
+[update-software.yml](.github/ISSUE_TEMPLATE/update-software.yml)
+help software developers request that their package be listed or updated
+in the task view.
+
+If either the list of tasks or subtasks in
+[taskview.fields.yaml](_websiteadmin/config/taskview.fields.yaml)
+or the list of keywords in
+[graphtype_keywords.csv](_websiteadmin/config/graphtype_keywords.csv)
+has changed, then re-generate these issue templates.
+To do so, install Julia if needed, then instantiate the
+committed environment once:
+
+```sh
+julia --project=_websiteadmin/user-github-forms/ -e 'using Pkg; Pkg.instantiate()'
+```
+
+then generate the issue templates from the repository root:
+
+```sh
+julia --project=_websiteadmin/user-github-forms/ _websiteadmin/user-github-forms/generate_issue_template.jl
+```
+
 ## How to render and publish the website
 
 Some website content is updated with a julia script.
@@ -13,7 +39,7 @@ See the quarto documentation on this
 To update + render the website locally, first install [quarto](https://quarto.org).
 There are three steps to publish a new version of the website:
 
-1. Create or update `task-view.qmd` by generating it.
+1. Update `task-view.qmd` by re-generating it, if package data has changed.
 2. Commit and push the document.
 3. Publish the website. 
 
