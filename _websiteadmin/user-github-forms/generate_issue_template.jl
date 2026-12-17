@@ -128,115 +128,6 @@ function build_task_block_elements(parent_tasks, standalone_tasks)
     return elements
 end
 
-# ---------------------------------------------------------------------------
-# Static body-section generators (return vectors of body-element Dicts)
-# ---------------------------------------------------------------------------
-
-function static_header_elements()
-    return [
-        Dict("type" => "markdown",
-             "attributes" => Dict("value" => "## Software Information\nPlease provide details about the software you'd like to add to the Julia Phylogenetics task view.")),
-        Dict("type" => "input", "id" => "software-title",
-             "attributes" => Dict(
-                 "label" => "Software Title",
-                 "description" => "Full software name. Use .jl suffix for packages (e.g., MyPackage.jl) or _jll suffix for JLL wrappers (e.g., MyPackage_jll).",
-                 "placeholder" => "MyPackage.jl"),
-             "validations" => Dict("required" => true)),
-        Dict("type" => "input", "id" => "one-line-message",
-             "attributes" => Dict(
-                 "label" => "One-line Message",
-                 "description" => "Brief description of what the software does",
-                 "placeholder" => "A package for doing phylogenetics..."),
-             "validations" => Dict("required" => true)),
-        Dict("type" => "dropdown", "id" => "software-type",
-             "attributes" => Dict(
-                 "label" => "Software Type",
-                 "description" => "Is this a Julia package or a JLL wrapper?",
-                 "options" => ["package", "jll"]),
-             "validations" => Dict("required" => true)),
-        Dict("type" => "input", "id" => "url",
-             "attributes" => Dict(
-                 "label" => "URL where the software is located",
-                 "description" => "Canonical software URL (GitHub repo, website, etc.)",
-                 "placeholder" => "https://github.com/user/MyPackage.jl"),
-             "validations" => Dict("required" => true)),
-        Dict("type" => "input", "id" => "version",
-             "attributes" => Dict(
-                 "label" => "Version",
-                 "description" => "Recorded software version",
-                 "placeholder" => "1.2.0"),
-             "validations" => Dict("required" => true)),
-        Dict("type" => "input", "id" => "release-date",
-             "attributes" => Dict(
-                 "label" => "Release Date",
-                 "description" => "Date the software was released (yyyy-mm-dd). Use 0000-00-00 if not officially released.",
-                 "placeholder" => "2024-01-15"),
-             "validations" => Dict("required" => true)),
-        Dict("type" => "dropdown", "id" => "registered",
-             "attributes" => Dict(
-                 "label" => "Registered in General Julia Registry?",
-                 "description" => "Is the software in the Julia General registry?",
-                 "options" => ["true", "false"]),
-             "validations" => Dict("required" => true)),
-        Dict("type" => "input", "id" => "uuid",
-             "attributes" => Dict(
-                 "label" => "UUID",
-                 "description" => "Package UUID (required if registered=true)",
-                 "placeholder" => "12345678-1234-1234-1234-123456789012"),
-             "validations" => Dict("required" => false)),
-        Dict("type" => "markdown",
-             "attributes" => Dict("value" => "## Optional Metadata")),
-        Dict("type" => "textarea", "id" => "abstract",
-             "attributes" => Dict(
-                 "label" => "Abstract",
-                 "description" => "Brief summary of what the software does (~50 words max)",
-                 "placeholder" => "Detailed description...")),
-        Dict("type" => "input", "id" => "source-url",
-             "attributes" => Dict(
-                 "label" => "Source URL (for JLLs)",
-                 "description" => "Original source URL for binary wrappers",
-                 "placeholder" => "https://github.com/original/repo")),
-        Dict("type" => "input", "id" => "date-updated",
-             "attributes" => Dict(
-                 "label" => "Date Updated",
-                 "description" => "Date of last codebase update (yyyy-mm-dd)",
-                 "placeholder" => "2024-12-01")),
-        Dict("type" => "input", "id" => "authors",
-             "attributes" => Dict(
-                 "label" => "Authors",
-                 "description" => "Comma-separated author names",
-                 "placeholder" => "Jane Doe, John Smith")),
-    ]
-end
-
-function static_mid_elements()
-    return [
-        Dict("type" => "markdown",
-             "attributes" => Dict("value" => "## Additional Tasks / Subtasks\nIf your software performs tasks or subtasks not listed above, describe them here.")),
-        Dict("type" => "textarea", "id" => "additional-tasks",
-             "attributes" => Dict(
-                 "label" => "Additional Tasks / Subtasks",
-                 "description" => "Enter any tasks or subtasks not covered by the vocabulary above",
-                 "placeholder" => "e.g., Custom tree reconciliation method; handles phylogenetic networks with branch lengths..."),
-             "validations" => Dict("required" => false)),
-        Dict("type" => "markdown",
-             "attributes" => Dict("value" => "## Graph Types Handled\nSelect the types of graphs the software can handle from the standard vocabulary below.")),
-    ]
-end
-
-function static_tail_elements()
-    return [
-        Dict("type" => "markdown",
-             "attributes" => Dict("value" => "## Additional Graph Types\nIf your software handles graph types not in the standard vocabulary above, list them here as a comma-separated list.")),
-        Dict("type" => "input", "id" => "graph-types-open",
-             "attributes" => Dict(
-                 "label" => "Additional Graph Types",
-                 "description" => "Comma-separated list of custom graph types not in the standard vocabulary",
-                 "placeholder" => "e.g., phylogenetic-forest, gene-tree, custom-network-type"),
-             "validations" => Dict("required" => false)),
-    ]
-end
-
 function build_graph_checkbox_element(graphtype_keywords, graphtype_descriptions)
     options = Dict[]
     for kw in graphtype_keywords
@@ -273,7 +164,7 @@ function attr_line(k::String, v, indent::Int)
             if isa(opt, AbstractDict)
                 push!(lines, "$(pad)  - label: \"$(escape_yaml_string(opt["label"]))\"")
             else
-                push!(lines, "$(pad)  - $(opt)")
+                push!(lines, "$(pad)  - \"$(opt)\"")
             end
         end
         return join(lines, "\n")
@@ -351,7 +242,7 @@ function regenerate_body(elems::Vector{String},
 
     if i_tasks_intro === nothing || i_add_tasks_intro === nothing ||
        i_graph_cb === nothing || i_add_graph_intro === nothing
-        return nothing
+        error("Could not find required section markers in existing template")
     end
 
     new_elems = String[]
@@ -369,27 +260,6 @@ function regenerate_body(elems::Vector{String},
     return new_elems
 end
 
-function header_lines()
-    return [
-        "name: \"New software submission\"",
-        "description: \"Submit a new Julia package or JLL for the Phylogenetics task view\"",
-        "title: \"[Software] \"",
-        "labels: [\"new-software-submission\"]",
-        "body:",
-    ]
-end
-
-function build_full_body_elements(parent_tasks, standalone_tasks,
-                                  graphtype_keywords, graphtype_descriptions)
-    elems = Dict[]
-    append!(elems, static_header_elements())
-    append!(elems, build_task_block_elements(parent_tasks, standalone_tasks))
-    append!(elems, static_mid_elements())
-    push!(elems, build_graph_checkbox_element(graphtype_keywords, graphtype_descriptions))
-    append!(elems, static_tail_elements())
-    return elems
-end
-
 function generate_issue_template()
     fields = load_vocabulary(VOCAB_PATH)
     graphtype_keywords, graphtype_descriptions = load_graphtype_keywords(GRAPHTYPE_CSV_PATH)
@@ -400,42 +270,24 @@ function generate_issue_template()
     task_block_elems = [serialize_elem(e) for e in task_block_dicts]
     graph_cb_elem = serialize_elem(build_graph_checkbox_element(graphtype_keywords, graphtype_descriptions))
 
-    if isfile(OUTPUT_PATH)
-        content = read(OUTPUT_PATH, String)
-        marker = "body:\n"
-        idx = findfirst(marker, content)
-        if idx !== nothing
-            header = content[1:idx.stop]
-            body_str = content[idx.stop+1:end]
-            elems = split_body_elements(body_str)
-            new_elems = regenerate_body(elems, task_block_elems, graph_cb_elem)
-            if new_elems !== nothing
-                new_body = join(new_elems, "\n")
-                mkpath(dirname(OUTPUT_PATH))
-                write(OUTPUT_PATH, header * new_body)
-                println("Partially regenerated $(OUTPUT_PATH)")
-                return
-            end
-        end
+    if !isfile(OUTPUT_PATH)
+        error("Template file not found at $OUTPUT_PATH. Cannot partially regenerate without existing template.")
     end
 
-    # Full generation (first run or markers missing)
-    full_elems = build_full_body_elements(parent_tasks, standalone_tasks,
-                                          graphtype_keywords, graphtype_descriptions)
-    body_elems = [serialize_elem(e) for e in full_elems]
-    mkpath(dirname(OUTPUT_PATH))
-    open(OUTPUT_PATH, "w") do io
-        for line in header_lines()
-            println(io, line)
-        end
-        for (i, elem_str) in enumerate(body_elems)
-            if i > 1
-                println(io)
-            end
-            println(io, elem_str)
-        end
+    content = read(OUTPUT_PATH, String)
+    marker = "body:\n"
+    idx = findfirst(marker, content)
+    if idx === nothing
+        error("Could not find 'body:' marker in template")
     end
-    println("Generated $(OUTPUT_PATH)")
+    header = content[1:idx.stop]
+    body_str = content[idx.stop+1:end]
+    elems = split_body_elements(body_str)
+    new_elems = regenerate_body(elems, task_block_elems, graph_cb_elem)
+    new_body = join(new_elems, "\n")
+    mkpath(dirname(OUTPUT_PATH))
+    write(OUTPUT_PATH, header * new_body)
+    println("Partially regenerated $(OUTPUT_PATH)")
 end
 
 generate_issue_template()
