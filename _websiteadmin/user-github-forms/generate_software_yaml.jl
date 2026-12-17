@@ -3,6 +3,7 @@
 using YAML
 using CSV
 using DataFrames
+using Random
 
 function escape_yaml_str(s::AbstractString)
     s_clean = replace(String(s), "\\" => "\\\\", "\"" => "\\\"", "\r\n" => " ", "\n" => " ")
@@ -46,7 +47,14 @@ function write_github_env(key::AbstractString, value::AbstractString)
     env_path = get(ENV, "GITHUB_ENV", "")
     isempty(env_path) && return
     open(env_path, "a") do io
-        println(io, "$(key)=$(value)")
+        if occursin("\n", value) || occursin("\r", value)
+            delim = "GITHUB_ENV_DELIM_$(randstring(12))"
+            println(io, "$(key)<<$(delim)")
+            println(io, value)
+            println(io, delim)
+        else
+            println(io, "$(key)=$(value)")
+        end
     end
 end
 
