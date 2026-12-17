@@ -93,17 +93,57 @@ jobs:
               }
             }
 
+            let inGraphTypesSection = false;
+            let graphTypesChecked = [];
+
             for (const line of lines) {
-              const headingMatch = line.match(/^###\s+(.+)/);
-              if (headingMatch) {
+              const heading3Match = line.match(/^###\s+(.+)/);
+              const heading2Match = line.match(/^##\s+(.+)/);
+              if (heading3Match) {
                 flush();
-                currentLabel = headingMatch[1].trim();
+                inGraphTypesSection = false;
+                currentLabel = heading3Match[1].trim();
                 currentValue = [];
+              } else if (heading2Match) {
+                flush();
+                const heading2Text = heading2Match[1].trim();
+                if (heading2Text === 'Graph Types Handled') {
+                  inGraphTypesSection = true;
+                  currentLabel = null;
+                  currentValue = [];
+                } else if (heading2Text === 'Additional Graph Types') {
+                  inGraphTypesSection = false;
+                  currentLabel = 'Additional Graph Types';
+                  currentValue = [];
+                } else if (heading2Text === 'Additional Tasks / Subtasks') {
+                  inGraphTypesSection = false;
+                  currentLabel = 'Additional Tasks / Subtasks';
+                  currentValue = [];
+                } else {
+                  inGraphTypesSection = false;
+                  currentLabel = null;
+                  currentValue = [];
+                }
+              } else if (inGraphTypesSection) {
+                const checkboxMatch = line.match(/^-\s+\[x\]\s+(.+)/);
+                if (checkboxMatch) {
+                  const fullLabel = checkboxMatch[1].trim();
+                  const keyword = fullLabel.split(' — ')[0].trim();
+                  graphTypesChecked.push(keyword);
+                }
               } else if (currentLabel !== null) {
                 currentValue.push(line);
               }
             }
             flush();
+
+            // Add collected graph types as a single field
+            if (graphTypesChecked.length > 0) {
+              responses.push({
+                fieldName: 'graph-types',
+                value: graphTypesChecked.join('\n')
+              });
+            }
 
             // Export each response as INPUT_<FIELD_ID>=<value> to $GITHUB_ENV.
             // Written directly from JS to avoid shell-quoting breakage on values
