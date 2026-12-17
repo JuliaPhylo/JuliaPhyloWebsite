@@ -268,10 +268,6 @@ function main()
         end
     end
 
-    if !isempty(additional_tasks)
-        push!(out_lines, "additional-tasks: $(escape_yaml_str(additional_tasks))")
-    end
-
     out_dir = get(ENV, "OUTPUT_DIR", ".")
     mkpath(out_dir)
     fname = output_filename(title)
@@ -285,6 +281,7 @@ function main()
     write_github_env("SOFTWARE_SLUG", slug)
     write_github_env("TARGET_FILE", normalized_rel_path)
     write_github_env("ADDITIONAL_TASKS", additional_tasks)
+    write_github_env("GRAPH_TYPES_OPEN", join(graph_types_open, ", "))
 
     println("Generated $(normalized_rel_path)")
 end

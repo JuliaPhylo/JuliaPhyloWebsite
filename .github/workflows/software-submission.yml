@@ -2,16 +2,16 @@ name: Software Submission
 
 on:
   issues:
-    types: [labeled]
+    types: [labeled, edited]
 
 permissions:
   contents: write
   pull-requests: write
-  issues: read
+  issues: write
 
 jobs:
   generate-and-pr:
-    if: github.event.label.name == 'software-submission'
+    if: github.event.label.name == 'software-submission' || (github.event.action == 'edited' && contains(github.event.issue.labels.*.name, 'software-submission'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -130,6 +130,7 @@ jobs:
           julia --project=_websiteadmin/user-github-forms _websiteadmin/user-github-forms/generate_software_yaml.jl
 
       - name: Create Pull Request
+        id: create-pr
         uses: peter-evans/create-pull-request@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -142,8 +143,13 @@ jobs:
             
             **Software:** ${{ env.SOFTWARE_TITLE }}
             
-            **Submitter notes (tasks/graph types not in vocabulary):**
+            **Submitter notes (tasks not in vocabulary):**
             ${{ env.ADDITIONAL_TASKS != '' && env.ADDITIONAL_TASKS || 'None provided' }}
+            
+            **Additional graph types requested:**
+            ${{ env.GRAPH_TYPES_OPEN != '' && env.GRAPH_TYPES_OPEN || 'None provided' }}
+            
+            Closes #${{ github.event.issue.number }}
             
             ---
             *This PR was automatically generated from a software submission issue.*
@@ -152,3 +158,18 @@ jobs:
           delete-branch: true
           add-paths: |
             ${{ env.TARGET_FILE }}
+
+      - name: Comment on Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const prUrl = '${{ steps.create-pr.outputs.pull-request-url }}';
+            const prNumber = '${{ steps.create-pr.outputs.pull-request-number }}';
+            if (prUrl) {
+              await github.rest.issues.createComment({
+                issue_number: ${{ github.event.issue.number }},
+                owner: '${{ github.repository_owner }}',
+                repo: '${{ github.event.repository.name }}',
+                body: `Thanks @${{ github.actor }}! An automated Pull Request has been generated for your software submission: ${prUrl} (#${prNumber}). Maintainers will review and merge it shortly.`
+              });
+            }
