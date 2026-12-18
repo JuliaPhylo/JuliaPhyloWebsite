@@ -70,6 +70,7 @@ jobs:
             
             **Additional graph types requested:**
             ${{ env.GRAPH_TYPES_OPEN != '' && env.GRAPH_TYPES_OPEN || 'None provided' }}
+            **Note:** These graphtype are listed in the yaml but not in the `taskview.fields.yaml`
             
             Closes #${{ github.event.issue.number }}
             
