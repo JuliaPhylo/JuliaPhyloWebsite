@@ -1,15 +1,5 @@
 #!/usr/bin/env julia
 
-#= script used by the github workflow in
-`.github/workflows/new-software-createPR.yml`
-after a github issue is submitted from the issue template in
-`.github/ISSUE_TEMPLATE/new-software.yml`
-to create a pull request that adds a new yaml file
-`packagedata/NewPackage.yaml` for a package named `NewPackage.jl`.
-
-fixit: OUTPUT_DIR is defined as ".". Shouldn't this be "packagedata" instead?
-=#
-
 using YAML
 using CSV
 using DataFrames
@@ -401,7 +391,7 @@ function main()
         end
     end
 
-    out_dir = get(ENV, "OUTPUT_DIR", ".")
+    out_dir = get(ENV, "OUTPUT_DIR", "packagedata")
     mkpath(out_dir)
     fname = output_filename(title)
     full_path = joinpath(out_dir, fname)
