@@ -1,0 +1,13 @@
+title: "PhyloClustering.jl"
+type: "package"
+message: "Clusters phylogenetic trees with K-means, hierarchical clustering, Gaussian mixtures, or DBSCAN."
+url: "https://github.com/solislemuslab/PhyloClustering.jl"
+version: "0.2.0"
+date-released: "2024-02-26"
+registered: true
+uuid: "2e4ec7c6-185f-4bfd-8419-ce336ea983f6"
+task:
+  - phylogenies:
+    - summarize-phylogenies: "summarizes a collection of phylogenetic trees with unsupervised learning, by clustering methods."
+date-curated: "2026-12-12"
+date-updated: "2026-12-03"

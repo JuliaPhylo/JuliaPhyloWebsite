@@ -1,0 +1,379 @@
+name: "New software submission"
+description: "Submit a new Julia package or JLL for the Phylogenetics task view"
+title: "[Software] "
+labels: ["new-software-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Software Information
+        Please provide details about the software you'd like to add to the Julia Phylogenetics task view.
+
+  - type: input
+    id: software-title
+    attributes:
+      label: "Software Title"
+      description: "Full software name. Use .jl suffix for packages (e.g., MyPackage.jl) or _jll suffix for JLL wrappers (e.g., MyPackage_jll)."
+      placeholder: "MyPackage.jl"
+    validations:
+      required: true
+
+  - type: input
+    id: one-line-message
+    attributes:
+      label: "One-line Message"
+      description: "Brief description of what the software does"
+      placeholder: "A package for doing phylogenetics..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: software-type
+    attributes:
+      label: "Software Type"
+      description: "Is this a Julia package or a JLL wrapper?"
+      options:
+        - "package"
+        - "jll"
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: "URL where the software is located"
+      description: "Canonical software URL (GitHub repo, website, etc.)"
+      placeholder: "https://github.com/user/MyPackage.jl"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: "Version"
+      description: "Recorded software version"
+      placeholder: "1.2.0"
+    validations:
+      required: true
+
+  - type: input
+    id: release-date
+    attributes:
+      label: "Release Date"
+      description: "Date the software was released (yyyy-mm-dd). Use 0000-00-00 if not officially released."
+      placeholder: "2024-01-15"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: registered
+    attributes:
+      label: "Registered in General Julia Registry?"
+      description: "Is the software in the Julia General registry?"
+      options:
+        - "true"
+        - "false"
+    validations:
+      required: true
+
+  - type: input
+    id: uuid
+    attributes:
+      label: "UUID"
+      description: "Package UUID (required if registered=true)"
+      placeholder: "12345678-1234-1234-1234-123456789012"
+    validations:
+      required: false
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Optional Metadata
+
+  - type: textarea
+    id: abstract
+    attributes:
+      label: "Abstract"
+      description: "Brief summary of what the software does (~50 words max)"
+      placeholder: "Detailed description..."
+
+  - type: input
+    id: source-url
+    attributes:
+      label: "Source URL (for JLLs)"
+      description: "Original source URL for binary wrappers"
+      placeholder: "https://github.com/original/repo"
+
+  - type: input
+    id: date-updated
+    attributes:
+      label: "Date Updated"
+      description: "Date of last codebase update (yyyy-mm-dd)"
+      placeholder: "2024-12-01"
+
+  - type: input
+    id: authors
+    attributes:
+      label: "Authors"
+      description: "Comma-separated author names"
+      placeholder: "Jane Doe, John Smith"
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Tasks and Subtasks
+        Select the tasks your software performs. Each section below corresponds to a task category from the Phylogenetics task view vocabulary. Enter a description for each task your software handles.
+        
+        Leave a text entry area blank if that task/subtask does not apply to your software.
+  - type: markdown
+    attributes:
+      value: |
+        ### Phylogenies
+  - type: input
+    id: read-phylogenies
+    attributes:
+      label: "Reading phylogenies"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: manipulate-phylogenies
+    attributes:
+      label: "Manipulating phylogenies"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: visualize-phylogenies
+    attributes:
+      label: "Visualizing phylogenies"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: compare-phylogenies
+    attributes:
+      label: "Comparing phylogenies"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: summarize-phylogenies
+    attributes:
+      label: "Summarizing phylogenies"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        ### Data for phylogenetics
+  - type: input
+    id: read-alignments
+    attributes:
+      label: "Reading alignments and matrices"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: summary-statistics
+    attributes:
+      label: "Summary statistics"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        ### Phylogeny building
+  - type: input
+    id: simulate-phylogenies
+    attributes:
+      label: "Simulating phylogenies"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: infer-phylogenies
+    attributes:
+      label: "Inferring phylogenies"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: phylogenies-with-time
+    attributes:
+      label: "Phylogenies with time"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        ### Phylogenetic comparative methods
+  - type: input
+    id: trait-evolution
+    attributes:
+      label: "Trait evolution"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: trait-simulation
+    attributes:
+      label: "Trait simulation"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: diversification
+    attributes:
+      label: "Diversification analysis"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        ### Phylogenetics in specific fields
+  - type: input
+    id: genetree-speciestree
+    attributes:
+      label: "Gene trees and species trees"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: species-delimitation
+    attributes:
+      label: "Species delimitation"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: gene-duplications
+    attributes:
+      label: "Gene duplications"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: morphometrics
+    attributes:
+      label: "Morphometrics"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: time-series-and-paleontology
+    attributes:
+      label: "Time series and paleontology"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: community-and-microbial-ecology
+    attributes:
+      label: "Community and microbial ecology"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: phyloclimatic-modeling
+    attributes:
+      label: "Phyloclimatic modeling"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: population-genetics
+    attributes:
+      label: "Population genetics"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: phylogeography-and-biogeography
+    attributes:
+      label: "Phylogeography and biogeography"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: epidemiology
+    attributes:
+      label: "Epidemiology"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: input
+    id: omics
+    attributes:
+      label: "Omics"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        ### Interactions with external software and databases
+  - type: input
+    id: interact-with-external-resources
+    attributes:
+      label: "Interactions with external software and databases"
+      placeholder: "Enter description if this software performs this task..."
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        ## Additional Tasks / Subtasks
+        If your software performs tasks or subtasks not listed above, describe them here.
+
+  - type: textarea
+    id: additional-tasks
+    attributes:
+      label: "Additional Tasks / Subtasks"
+      description: "Enter any tasks or subtasks not covered by the vocabulary above"
+      placeholder: "e.g., Custom tree reconciliation method; handles phylogenetic networks with branch lengths..."
+    validations:
+      required: false
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Graph Types Handled
+        Select the types of graphs the software can handle from the standard vocabulary below.
+
+  - type: checkboxes
+    id: graph-types
+    attributes:
+      label: "Graph Types Handled"
+      description: "Select all graph types the software supports from the standard vocabulary"
+      options:
+        - label: "tree — Standard bifurcating phylogenetic tree"
+        - label: "network — Phylogenetic network with reticulation events"
+        - label: "split-network — Split network representing conflicting phylogenetic signals"
+        - label: "admixture-graph — Admixture graph modeling population mixtures"
+        - label: "ARG — Ancestral recombination graph"
+        - label: "ancestral-recombination-graph — Ancestral recombination graph (full name)"
+        - label: "mutation-tree — Mutation tree for somatic evolution"
+        - label: "transmission-tree — Transmission tree for epidemiological inference"
+        - label: "unrooted — Unrooted tree or network"
+        - label: "semidirected — Semidirected graph (partially directed, root unknown but partially constrained)"
+        - label: "rooted — Rooted tree or network, with directed edges (away from the root)"
+        - label: "multirooted — Graph with multiple roots"
+  - type: markdown
+    attributes:
+      value: |
+        ## Additional Graph Types
+        If your software handles graph types not in the standard vocabulary above, list them here as a comma-separated list.
+
+  - type: input
+    id: graph-types-open
+    attributes:
+      label: "Additional Graph Types"
+      description: "Comma-separated list of custom graph types not in the standard vocabulary"
+      placeholder: "e.g., phylogenetic-forest, gene-tree, custom-network-type"
+    validations:
+      required: false
