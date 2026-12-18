@@ -66,6 +66,12 @@ struct VocabField
     aliases::Vector{String}
 end
 
+function load_vocabulary(path::String)
+    data = YAML.load_file(path)
+    fields = [parse_vocab_field(f) for f in data["fields"]]
+    return fields
+end
+
 function parse_vocab_field(d::Dict)
     return VocabField(
         get(d, "field", ""),
@@ -74,12 +80,6 @@ function parse_vocab_field(d::Dict)
         [parse_vocab_field(c) for c in get(d, "children", [])],
         get(d, "aliases", String[])
     )
-end
-
-function load_vocabulary(path::String)
-    data = YAML.load_file(path)
-    fields = [parse_vocab_field(f) for f in data["fields"]]
-    return fields
 end
 
 function load_graphtype_keywords(path::String)
@@ -235,178 +235,175 @@ function parse_issue_body(body::String, label_to_fieldid::Dict{String, String})
     return responses
 end
 
-function main()
-    vocab_path = get(ENV, "VOCAB_PATH", "_websiteadmin/config/taskview.fields.yaml")
-    graphtype_csv_path = get(ENV, "GRAPHTYPE_CSV_PATH", "_websiteadmin/config/graphtype_keywords.csv")
-    issue_body_file = get(ENV, "ISSUE_BODY_FILE", "")
-    template_path = ".github/ISSUE_TEMPLATE/new-software.yml"
+# Main flow
+vocab_path = get(ENV, "VOCAB_PATH", "_websiteadmin/config/taskview.fields.yaml")
+graphtype_csv_path = get(ENV, "GRAPHTYPE_CSV_PATH", "_websiteadmin/config/graphtype_keywords.csv")
+issue_body_file = get(ENV, "ISSUE_BODY_FILE", "")
+template_path = ".github/ISSUE_TEMPLATE/new-software.yml"
 
-    fields = load_vocabulary(vocab_path)
-    graphtype_keywords = load_graphtype_keywords(graphtype_csv_path)
-    leaf_tasks, parent_to_children, field_to_heading = build_task_hierarchy(fields)
+fields = load_vocabulary(vocab_path)
+graphtype_keywords = load_graphtype_keywords(graphtype_csv_path)
+leaf_tasks, parent_to_children, field_to_heading = build_task_hierarchy(fields)
 
-    # Parse issue body
-    if isempty(issue_body_file) || !isfile(issue_body_file)
-        @error "ISSUE_BODY_FILE not set or file not found"
+# Parse issue body
+if isempty(issue_body_file) || !isfile(issue_body_file)
+    @error "ISSUE_BODY_FILE not set or file not found"
+    exit(1)
+end
+body = read(issue_body_file, String)
+label_to_fieldid = load_label_to_fieldid(template_path)
+responses = parse_issue_body(body, label_to_fieldid)
+
+# Helper to get field value
+get_field(field_id::String) = clean_field(get(responses, field_id, ""))
+
+# Read required fields
+title = get_field("software-title")
+message = get_field("one-line-message")
+sw_type = get_field("software-type")
+url = get_field("url")
+version = get_field("version")
+date_released = get_field("release-date")
+registered_str = lowercase(get_field("registered"))
+uuid_raw = get_field("uuid")
+
+for (req_label, req_val) in [
+    ("Software Title", title),
+    ("One-line Message", message),
+    ("Software Type", sw_type),
+    ("URL where the software is located", url),
+    ("Version", version),
+    ("Release Date", date_released),
+]
+    if isempty(req_val)
+        @error "Missing required field: $(req_label)"
         exit(1)
     end
-    body = read(issue_body_file, String)
-    label_to_fieldid = load_label_to_fieldid(template_path)
-    responses = parse_issue_body(body, label_to_fieldid)
-
-    # Helper to get field value
-    get_field(field_id::String) = clean_field(get(responses, field_id, ""))
-
-    # Read required fields
-    title = get_field("software-title")
-    message = get_field("one-line-message")
-    sw_type = get_field("software-type")
-    url = get_field("url")
-    version = get_field("version")
-    date_released = get_field("release-date")
-    registered_str = lowercase(get_field("registered"))
-    uuid_raw = get_field("uuid")
-
-    for (req_label, req_val) in [
-        ("Software Title", title),
-        ("One-line Message", message),
-        ("Software Type", sw_type),
-        ("URL where the software is located", url),
-        ("Version", version),
-        ("Release Date", date_released),
-    ]
-        if isempty(req_val)
-            @error "Missing required field: $(req_label)"
-            exit(1)
-        end
-    end
-
-    is_registered = registered_str == "true"
-    uuid_val = is_registered ? uuid_raw : "notregistered"
-
-    # Read optional metadata fields
-    abstract_text = get_field("abstract")
-    source_url = get_field("source-url")
-    date_updated = get_field("date-updated")
-    authors = parse_authors(get_field("authors"))
-
-    # Read graph types from checkboxes
-    graph_types_raw = get_field("graph-types")
-    graph_types = String[]
-    if !isempty(graph_types_raw)
-        for gt in split(graph_types_raw, r"[\n,]+")
-            gt = strip(gt)
-            !isempty(gt) && push!(graph_types, gt)
-        end
-    end
-
-    # Read additional graph types from open-ended field
-    graph_types_open_raw = get_field("graph-types-open")
-    graph_types_open = String[]
-    if !isempty(graph_types_open_raw)
-        for gt in split(graph_types_open_raw, ",")
-            gt = strip(gt)
-            !isempty(gt) && push!(graph_types_open, gt)
-        end
-    end
-
-    # Validate checkbox graph types against known keywords
-    valid_graph_types = Set(graphtype_keywords)
-    graph_types = filter(gt -> gt in valid_graph_types, graph_types)
-
-    # Combine checkbox and open-ended graph types (deduplicate)
-    all_graph_types = unique(vcat(graph_types, graph_types_open))
-
-    # Read additional tasks (open-ended field)
-    additional_tasks = get_field("additional-tasks")
-
-    # Build task block dynamically from vocabulary
-    task_blocks = String[]
-    for (parent_field, children) in parent_to_children
-        child_lines = String[]
-        for child_field in children
-            sub_desc = get_field(child_field)
-            if !isempty(sub_desc)
-                push!(child_lines, "    - $(child_field): $(escape_yaml_str(sub_desc))")
-            end
-        end
-        if !isempty(child_lines)
-            push!(task_blocks, "  - $(parent_field):\n" * join(child_lines, "\n"))
-        end
-    end
-
-    # Also handle standalone leaf tasks (those with heading but no parent)
-    all_child_fields = Set{String}()
-    for children in values(parent_to_children)
-        union!(all_child_fields, children)
-    end
-    for (leaf_field, leaf_info) in leaf_tasks
-        if leaf_field ∉ all_child_fields
-            sub_desc = get_field(leaf_field)
-            if !isempty(sub_desc)
-                push!(task_blocks, "  - $(leaf_field): $(escape_yaml_str(sub_desc))")
-            end
-        end
-    end
-
-    out_lines = String[
-        "title: $(escape_yaml_str(title))",
-        "type: $(escape_yaml_str(sw_type))",
-        "message: $(escape_yaml_str(message))",
-        "url: $(escape_yaml_str(url))",
-        "version: $(escape_yaml_str(version))",
-        "date-released: $(escape_yaml_str(date_released))",
-        "registered: $(is_registered ? "true" : "false")",
-        "uuid: $(escape_yaml_str(uuid_val))",
-    ]
-
-    if !isempty(task_blocks)
-        push!(out_lines, "task:")
-        append!(out_lines, task_blocks)
-    else
-        push!(out_lines, "task: []")
-    end
-
-    push!(out_lines, "date-curated: \"0000-00-00\"")
-
-    if !isempty(date_updated)
-        push!(out_lines, "date-updated: $(escape_yaml_str(date_updated))")
-    end
-    if !isempty(source_url)
-        push!(out_lines, "source-url: $(escape_yaml_str(source_url))")
-    end
-    if !isempty(abstract_text)
-        push!(out_lines, "abstract: $(escape_yaml_str(abstract_text))")
-    end
-    if !isempty(all_graph_types)
-        push!(out_lines, "graphtype:")
-        for gt in all_graph_types
-            push!(out_lines, "  - $(escape_yaml_str(gt))")
-        end
-    end
-    if !isempty(authors)
-        push!(out_lines, "authors:")
-        for author in authors
-            push!(out_lines, "  - name: $(escape_yaml_str(author))")
-        end
-    end
-
-    out_dir = get(ENV, "OUTPUT_DIR", "packagedata")
-    mkpath(out_dir)
-    fname = output_filename(title)
-    full_path = joinpath(out_dir, fname)
-
-    write(full_path, join(out_lines, "\n") * "\n")
-
-    slug = sanitize_slug(title)
-    normalized_rel_path = replace(normpath(full_path), "\\" => "/")
-    write_github_env("SOFTWARE_TITLE", title)
-    write_github_env("SOFTWARE_SLUG", slug)
-    write_github_env("TARGET_FILE", normalized_rel_path)
-    write_github_env("ADDITIONAL_TASKS", additional_tasks)
-    write_github_env("GRAPH_TYPES_OPEN", join(graph_types_open, ", "))
-
-    println("Generated $(normalized_rel_path)")
 end
 
-main()
+is_registered = registered_str == "true"
+uuid_val = is_registered ? uuid_raw : "notregistered"
+
+# Read optional metadata fields
+abstract_text = get_field("abstract")
+source_url = get_field("source-url")
+date_updated = get_field("date-updated")
+authors = parse_authors(get_field("authors"))
+
+# Read graph types from checkboxes
+graph_types_raw = get_field("graph-types")
+graph_types = String[]
+if !isempty(graph_types_raw)
+    for gt in split(graph_types_raw, r"[\n,]+")
+        gt = strip(gt)
+        !isempty(gt) && push!(graph_types, gt)
+    end
+end
+
+# Read additional graph types from open-ended field
+graph_types_open_raw = get_field("graph-types-open")
+graph_types_open = String[]
+if !isempty(graph_types_open_raw)
+    for gt in split(graph_types_open_raw, ",")
+        gt = strip(gt)
+        !isempty(gt) && push!(graph_types_open, gt)
+    end
+end
+
+# Validate checkbox graph types against known keywords
+valid_graph_types = Set(graphtype_keywords)
+graph_types = filter(gt -> gt in valid_graph_types, graph_types)
+
+# Combine checkbox and open-ended graph types (deduplicate)
+all_graph_types = unique(vcat(graph_types, graph_types_open))
+
+# Read additional tasks (open-ended field)
+additional_tasks = get_field("additional-tasks")
+
+# Build task block dynamically from vocabulary
+task_blocks = String[]
+for (parent_field, children) in parent_to_children
+    child_lines = String[]
+    for child_field in children
+        sub_desc = get_field(child_field)
+        if !isempty(sub_desc)
+            push!(child_lines, "    - $(child_field): $(escape_yaml_str(sub_desc))")
+        end
+    end
+    if !isempty(child_lines)
+        push!(task_blocks, "  - $(parent_field):\n" * join(child_lines, "\n"))
+    end
+end
+
+# Also handle standalone leaf tasks (those with heading but no parent)
+all_child_fields = Set{String}()
+for children in values(parent_to_children)
+    union!(all_child_fields, children)
+end
+for (leaf_field, leaf_info) in leaf_tasks
+    if leaf_field ∉ all_child_fields
+        sub_desc = get_field(leaf_field)
+        if !isempty(sub_desc)
+            push!(task_blocks, "  - $(leaf_field): $(escape_yaml_str(sub_desc))")
+        end
+    end
+end
+
+out_lines = String[
+    "title: $(escape_yaml_str(title))",
+    "type: $(escape_yaml_str(sw_type))",
+    "message: $(escape_yaml_str(message))",
+    "url: $(escape_yaml_str(url))",
+    "version: $(escape_yaml_str(version))",
+    "date-released: $(escape_yaml_str(date_released))",
+    "registered: $(is_registered ? "true" : "false")",
+    "uuid: $(escape_yaml_str(uuid_val))",
+]
+
+if !isempty(task_blocks)
+    push!(out_lines, "task:")
+    append!(out_lines, task_blocks)
+else
+    push!(out_lines, "task: []")
+end
+
+push!(out_lines, "date-curated: \"0000-00-00\"")
+
+if !isempty(date_updated)
+    push!(out_lines, "date-updated: $(escape_yaml_str(date_updated))")
+end
+if !isempty(source_url)
+    push!(out_lines, "source-url: $(escape_yaml_str(source_url))")
+end
+if !isempty(abstract_text)
+    push!(out_lines, "abstract: $(escape_yaml_str(abstract_text))")
+end
+if !isempty(all_graph_types)
+    push!(out_lines, "graphtype:")
+    for gt in all_graph_types
+        push!(out_lines, "  - $(escape_yaml_str(gt))")
+    end
+end
+if !isempty(authors)
+    push!(out_lines, "authors:")
+    for author in authors
+        push!(out_lines, "  - name: $(escape_yaml_str(author))")
+    end
+end
+
+out_dir = get(ENV, "OUTPUT_DIR", "packagedata")
+mkpath(out_dir)
+fname = output_filename(title)
+full_path = joinpath(out_dir, fname)
+
+write(full_path, join(out_lines, "\n") * "\n")
+
+slug = sanitize_slug(title)
+normalized_rel_path = replace(normpath(full_path), "\\" => "/")
+write_github_env("SOFTWARE_TITLE", title)
+write_github_env("SOFTWARE_SLUG", slug)
+write_github_env("TARGET_FILE", normalized_rel_path)
+write_github_env("ADDITIONAL_TASKS", additional_tasks)
+write_github_env("GRAPH_TYPES_OPEN", join(graph_types_open, ", "))
+
+println("Generated $(normalized_rel_path)")
