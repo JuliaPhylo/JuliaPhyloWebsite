@@ -191,38 +191,35 @@ function parse_issue_body(body::String, label_to_fieldid::Dict{String, String})
     end
 
     for line in lines
-        # Match ### headings (field labels)
+        # Match ### headings - check for known section dividers first
         m3 = match(r"^###\s+(.+)", line)
         if m3 !== nothing
-            flush()
-            in_graph_types_section = false
-            current_label = strip(m3.captures[1])
-            current_value = String[]
-            continue
-        end
-
-        # Match ## headings (section dividers)
-        m2 = match(r"^##\s+(.+)", line)
-        if m2 !== nothing
-            flush()
-            heading = strip(m2.captures[1])
+            heading = strip(m3.captures[1])
+            # Known section dividers (GitHub renders ## as ### in issue body)
             if startswith(heading, "Graph Types Handled")
+                flush()
                 in_graph_types_section = true
                 current_label = nothing
                 current_value = String[]
+                continue
             elseif startswith(heading, "Additional Graph Types")
+                flush()
                 in_graph_types_section = false
                 current_label = "Additional Graph Types"
                 current_value = String[]
+                continue
             elseif startswith(heading, "Additional Tasks")
+                flush()
                 in_graph_types_section = false
                 current_label = "Additional Tasks / Subtasks"
                 current_value = String[]
-            else
-                in_graph_types_section = false
-                current_label = nothing
-                current_value = String[]
+                continue
             end
+            # Otherwise it's a field label
+            flush()
+            in_graph_types_section = false
+            current_label = heading
+            current_value = String[]
             continue
         end
 
