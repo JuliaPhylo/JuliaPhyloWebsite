@@ -59,18 +59,18 @@ jobs:
       - name: Validate generated template
         run: |
           cd "$GITHUB_WORKSPACE"
-          julia --project=_websiteadmin/user-github-forms -e 'using YAML; YAML.load_file(".github/ISSUE_TEMPLATE/software.yml")'
+          julia --project=_websiteadmin/user-github-forms -e 'using YAML; YAML.load_file(".github/ISSUE_TEMPLATE/add-update-software.yml")'
 
       - name: Check for template changes
         id: changes
         run: |
-          unexpected="$(git status --porcelain --untracked-files=no -- . ':!.github/ISSUE_TEMPLATE/software.yml')"
+          unexpected="$(git status --porcelain --untracked-files=no -- . ':!.github/ISSUE_TEMPLATE/add-update-software.yml')"
           if [ -n "$unexpected" ]; then
             echo "Unexpected changes outside the generated template:"
             printf '%s\n' "$unexpected"
             exit 1
           fi
-          if [ -n "$(git status --porcelain -- .github/ISSUE_TEMPLATE/software.yml)" ]; then
+          if [ -n "$(git status --porcelain -- .github/ISSUE_TEMPLATE/add-update-software.yml)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -82,7 +82,7 @@ jobs:
           {
             echo '### Generated template changes'
             echo '```diff'
-            git diff -- .github/ISSUE_TEMPLATE/software.yml
+            git diff -- .github/ISSUE_TEMPLATE/add-update-software.yml
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -94,7 +94,7 @@ jobs:
           commit-message: Update software issue template
           title: Update software issue template
           body: |
-            Regenerated `.github/ISSUE_TEMPLATE/software.yml` after changes to packagedata or task-view vocabulary on main.
+            Regenerated `.github/ISSUE_TEMPLATE/add-update-software.yml` after changes to packagedata or task-view vocabulary on main.
 
             Triggering commit: ${{ github.sha }}
 
@@ -104,4 +104,4 @@ jobs:
           branch: software-issue-template/auto-update
           base: main
           delete-branch: false
-          add-paths: .github/ISSUE_TEMPLATE/software.yml
+          add-paths: .github/ISSUE_TEMPLATE/add-update-software.yml

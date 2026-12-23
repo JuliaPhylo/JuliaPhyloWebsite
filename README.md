@@ -5,29 +5,36 @@ This `readme` file contains notes for website maintainers.
 
 ## How to update the software issue templates
 
-The github issue templates in
-[software.yml](.github/ISSUE_TEMPLATE/software.yml) and
-[update-software.yml](.github/ISSUE_TEMPLATE/update-software.yml)
-help software developers request that their package be listed or updated
+The GitHub issue template in
+[add-update-software.yml](.github/ISSUE_TEMPLATE/add-update-software.yml)
+helps software developers request that their package be listed or updated
 in the task view.
 
-If either the list of tasks or subtasks in
-[taskview.fields.yaml](_websiteadmin/config/taskview.fields.yaml)
-or the list of keywords in
-[graphtype_keywords.csv](_websiteadmin/config/graphtype_keywords.csv)
-has changed, then re-generate these issue templates.
-To do so, install Julia if needed, then instantiate the
-committed environment once:
+If the list of tasks or subtasks in [taskview.fields.yaml](_websiteadmin/config/taskview.fields.yaml),
+the list of keywords in [graphtype_keywords.csv](_websiteadmin/config/graphtype_keywords.csv),
+or the set of CFF records in [packagedata/](./packagedata/) has changed, the issue template should be regenerated.
+ On `main`, this happens automatically;
+ `.github/workflows/update-software-issue-template.yml` regenerates
+the template when those files change and opens a bot PR to `main`.
+ Manual regeneration (for local testing or a branch) is done from the repository root:
 
 ```sh
 julia --project=_websiteadmin/user-github-forms/ -e 'using Pkg; Pkg.instantiate()'
 ```
 
-then generate the issue templates from the repository root:
+then
 
 ```sh
 julia --project=_websiteadmin/user-github-forms/ _websiteadmin/user-github-forms/generate_issue_template.jl
 ```
+
+The generator normalizes CRLF line endings and rewrites only the dynamic sections
+(CFF source dropdown, task block, graph-type checkboxes); other sections are
+preserved.
+Direct manual edits to the generated template are not auto-corrected on
+`main` (the template is excluded from the workflow trigger), so edits belong in the
+vocabulary, keyword CSV, CFFs, or generator. Manual testing can use `workflow_dispatch`
+with the `dry_run` option, which regenerates and reports the diff without creating a PR.
 
 ## How to render and publish the website
 

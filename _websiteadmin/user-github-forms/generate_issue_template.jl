@@ -6,7 +6,7 @@ using DataFrames
 
 const VOCAB_PATH = "_websiteadmin/config/taskview.fields.yaml"
 const GRAPHTYPE_CSV_PATH = "_websiteadmin/config/graphtype_keywords.csv"
-const OUTPUT_PATH = ".github/ISSUE_TEMPLATE/software.yml"
+const OUTPUT_PATH = ".github/ISSUE_TEMPLATE/add-update-software.yml"
 
 struct VocabField
     field::String

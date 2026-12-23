@@ -321,7 +321,7 @@ end
 vocab_path = get(ENV, "VOCAB_PATH", "_websiteadmin/config/taskview.fields.yaml")
 graphtype_csv_path = get(ENV, "GRAPHTYPE_CSV_PATH", "_websiteadmin/config/graphtype_keywords.csv")
 issue_body_file = get(ENV, "ISSUE_BODY_FILE", "")
-template_path = ".github/ISSUE_TEMPLATE/software.yml"
+template_path = ".github/ISSUE_TEMPLATE/add-update-software.yml"
 
 fields = load_vocabulary(vocab_path)
 graphtype_keywords = load_graphtype_keywords(graphtype_csv_path)
