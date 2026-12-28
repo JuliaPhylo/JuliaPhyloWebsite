@@ -1,6 +1,6 @@
 title: "SNaQ.jl"
 type: "package"
-message: "Estimates level-1 phylogenetic networks using maximum pseudolikelihood with numerical optimization of branch lengths and inheritance probabilities."
+message: "Estimates phylogenetic networks from quartet concordance factors, using maximum pseudolikelihood under the multispecies coalescent model."
 url: "https://github.com/JuliaPhylo/SNaQ.jl"
 version: "1.2.1"
 date-released: "2026-09-10"
@@ -8,8 +8,8 @@ registered: true
 uuid: "c2bf7a07-44d2-4d11-b5e2-76dc5aa199d6"
 task:
   - phylogeny-building:
-    - infer-phylogenies: "estimates level-1 phylogenetic networks using maximum pseudolikelihood with numerical optimization of branch lengths and inheritance probabilities."
+    - infer-phylogenies: "estimates phylogenetic networks (with branch lengths and inheritance probabilities) from quartet concordance factors, using maximum pseudolikelihood."
   - phylogenetics-in-specific-fields:
-    - genetree-speciestree: "estimates level-1 phylogenetic networks using maximum pseudolikelihood under incomplete lineage sorting."
-date-curated: "0000-00-00"
+    - genetree-speciestree: "estimates phylogenetic trees and networks using maximum pseudolikelihood under incomplete lineage sorting."
+date-curated: "2026-12-28"
 date-updated: "2026-09-10"
