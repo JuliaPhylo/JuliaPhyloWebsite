@@ -6,6 +6,8 @@ version: "0.1.2"
 date-released: "2026-11-19"
 registered: true
 uuid: "431a9082-0c03-4c0b-a224-e592b0e14882"
-task: []
-date-curated: "0000-00-00"
+task:
+  - phylogenies:
+    - summarize-phylogenies: "summarize samples of phylogenetic networks; consensus graphs from supported features."
+date-curated: "2026-12-28"
 date-updated: "2026-11-19"
