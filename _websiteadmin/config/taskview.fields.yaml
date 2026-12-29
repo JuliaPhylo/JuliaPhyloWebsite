@@ -29,7 +29,6 @@ fields:
     description: Optional longer package description.
   - field: graphtype
     description: Optional list of graph types supported by the software.
-    task-view-heading: Graph Types
 
   - field: phylogenies
     description: Reading, manipulating, visualizing, comparing, and summarizing phylogenies.

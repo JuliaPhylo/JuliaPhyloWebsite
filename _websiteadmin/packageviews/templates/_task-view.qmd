@@ -24,6 +24,10 @@ The [binary wrapper]{.package-kind} label identifies JLL packages
 (which allow Julia users to seamlessly use external libraries, such as RAxML,
 without needing to install and compile them from source).
 
+If you know of a package that is missing from this task view,
+or needs its information to be updated,
+please open a "software submission" [issue](https://github.com/JuliaPhylo/JuliaPhyloWebsite/issues/new?template=add-update-software.yml).
+
 ## Listing by tasks
 
 {{% for section in sections %}}

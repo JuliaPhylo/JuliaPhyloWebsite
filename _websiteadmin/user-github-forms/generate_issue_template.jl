@@ -67,7 +67,7 @@ function build_cff_source_element(dir::String)
         "type" => "dropdown",
         "id" => "cff-source",
         "attributes" => Dict(
-            "label" => "Citation File (CFF) Source",
+            "label" => "Package data file source",
             "description" => "Select an existing software record to edit its fields, or supply a new one.",
             "options" => options
         ),
