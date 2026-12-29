@@ -1,0 +1,13 @@
+title: "PhylogeneticFactorAnalysis.jl"
+type: "package"
+message: "Bayesian phylogenetic factor analysis with automated model selection, based on the Java program BEAST"
+url: "https://github.com/gabehassler/PhylogeneticFactorAnalysis.jl"
+version: "1.0.0"
+date-released: "2022-11-02"
+registered: true
+uuid: "88e69f3b-d3b7-48b0-a205-c3c72d2ca7ac"
+task:
+  - phylogenetic-comparative-methods:
+    - trait-evolution: "Phylogenetic factor analysis to analyze high-dimensional data (multiple traits) assessing the evolutionary correlations between groups of traits, with automated model selection."
+date-curated: "2026-12-28"
+date-updated: "2026-10-16"

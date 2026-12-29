@@ -1,0 +1,15 @@
+title: "QuartetNetworkGoodnessFit.jl"
+type: "package"
+message: "Goodness-of-fit of a phylogenetic network to data on 4-taxon subsets, and other analyses using 4-taxon subsets."
+url: "https://github.com/JuliaPhylo/QuartetNetworkGoodnessFit.jl"
+version: "1.0.0"
+date-released: "2025-06-26"
+registered: true
+uuid: "1382f7fc-2744-4d9d-8ec6-1e3efdec0746"
+task:
+  - phylogenies:
+    - summarize-phylogenies: "goodness-of-fit of a phylogenetic network to data on 4-taxon subsets; quartet concordance factors expected from a network."
+  - phylogenetics-in-specific-fields:
+    - genetree-speciestree: "checks-the-fit of a phylogenetic network to data from 4-taxon subsets."
+date-curated: "2026-12-28"
+date-updated: "2026-06-22"
