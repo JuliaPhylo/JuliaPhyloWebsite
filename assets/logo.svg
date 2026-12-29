@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>JuliaPhylo logo</title>
+  <!-- The node centers lie on a circle of radius 48 centered at (64, 64).
+       Their outer radii are 16, giving equal clearance inside a circular badge. -->
+  <g fill="none" stroke="#000" stroke-width="6" stroke-linejoin="round">
+    <path d="M16 64H46L88 22.431M46 64L88 105.569"/>
+    <path d="M65 45.2C77 54 80 65 74 75" stroke-linecap="round"/>
+  </g>
+  <path d="M66 68L69.5 82L83.5 75Z" fill="#000"/>
+  <g stroke-width="3">
+    <circle cx="16" cy="64" r="14.5" fill="#d66661" stroke="#c93d39"/>
+    <circle cx="88" cy="22.431" r="14.5" fill="#6bab5b" stroke="#3b972e"/>
+    <circle cx="88" cy="105.569" r="14.5" fill="#aa7dc0" stroke="#945bb0"/>
+  </g>
+</svg>
